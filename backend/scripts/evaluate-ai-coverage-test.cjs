@@ -4,6 +4,7 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 const { createHash, randomUUID } = require('node:crypto');
 const { performance } = require('node:perf_hooks');
+const diagnostics = require('node:diagnostics_channel');
 const { cases } = require('./ai-coverage-cases.cjs');
 const sha = value => createHash('sha256').update(value).digest('hex');
 
@@ -14,6 +15,7 @@ async function run() {
   const { Database } = require('../dist/infrastructure/database.js');
   const database = new Database(target);
   let app, report, output, runtimeLocks;
+  const subscriptions = [];
   const save = () => { if (report) fs.writeFileSync(output, JSON.stringify(report, null, 2) + '\n', { mode: 0o600 }); };
   try {
     assert.deepEqual(await database.client.$queryRawUnsafe('SELECT current_database() AS db, current_user AS role'), [{ db: 'biblia_test', role: 'biblia_test' }]);
@@ -31,7 +33,20 @@ async function run() {
     assert.equal(sha(fixtureBytes), '40e759585755a5c3270d1181a796bc2899a2f57533e7a15c516ee67de6d263dc');
     report = { startedAt: new Date().toISOString(), result: 'IN_PROGRESS', semanticReview: 'PENDING', owner: `s10-coverage-${randomUUID()}`,
       sourceRevision: require('node:child_process').execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
-      profileSha256: sha(profileBytes), casesSha256: sha(fs.readFileSync(__dirname + '/ai-coverage-cases.cjs')), cases: [], studies: [], ownedResourcesClosed: false };
+      profileSha256: sha(profileBytes), casesSha256: sha(fs.readFileSync(__dirname + '/ai-coverage-cases.cjs')), cases: [], studies: [], ownedResourcesClosed: false,
+      memoryAtStart: { totalBytes: require('node:os').totalmem(), freeBytes: require('node:os').freemem() }, rpcEvents: [] };
+    if (process.env.S10_NATIVE_TRACE === '1') {
+      const requests = new WeakMap();
+      const observe = (name, callback) => { diagnostics.subscribe(name, callback); subscriptions.push([name, callback]); };
+      observe('undici:request:create', ({ request }) => {
+        const url = new URL(request.path, request.origin);
+        if (url.hostname !== '127.0.0.1' || !['/health', '/v1/chat/completions', '/v1/embeddings'].includes(url.pathname) || url.search) return;
+        const row = { path: url.pathname, port: url.port, startedMs: performance.now() }; requests.set(request, row); report.rpcEvents.push(row);
+      });
+      observe('undici:request:headers', ({ request, response }) => { const row = requests.get(request); if (row) { row.status = response.statusCode; row.headersAfterMs = Math.round(performance.now() - row.startedMs); } });
+      observe('undici:request:trailers', ({ request }) => { const row = requests.get(request); if (row) row.completedAfterMs = Math.round(performance.now() - row.startedMs); });
+      observe('undici:request:error', ({ request, error }) => { const row = requests.get(request); if (row) { row.errorCode = safeCode(error.code ?? error.name); row.failedAfterMs = Math.round(performance.now() - row.startedMs); } });
+    }
     save();
     app = await require('../dist/app.js').createApplication(config); await app.init();
     const { CanonLibrary } = require('../dist/modules/biblical-canon/application/canon-library.js');
@@ -58,18 +73,23 @@ async function run() {
         const started = performance.now(); const observation = { id: entry.id, result: 'IN_PROGRESS', semanticReview: 'PENDING' };
         report.cases.push(observation); save();
         try {
+          observation.stage = 'create-study';
           let study = studies.get(entry.reference);
           if (!study) {
             const created = await call('POST', '/studies', { translationId: 'porbr2018', reference: entry.reference });
+            observation.creationStatus = created.status; observation.creationCode = safeCode(created.view?.code ?? created.view?.error?.code);
             assert.equal(created.status, 201); study = created.view; studies.set(entry.reference, study); report.studies.push({ id: study.id, version: study.version, reference: entry.reference });
           }
+          observation.stage = 'source-access';
           const original = await app.get(SourceLibrary).getExcerpt(`josephus-antiquities-pg2848-en-local-ai-v1-b1-c1-p${entry.paragraph}`);
+          observation.stage = 'analysis-http';
           const actual = await call('POST', `/studies/${study.id}/ai-analyses`, { studyVersion: study.version, question: entry.question });
           observation.httpStatus = actual.status; observation.response = actual.view; observation.elapsedMs = Math.round(performance.now() - started); save();
           assert.equal(actual.status, 201);
+          observation.stage = 'deterministic-review';
           verify(entry, actual.view, study, original, profile);
           observation.result = 'PASS'; observation.deterministic = 'PASS';
-        } catch (error) { observation.result = 'FAIL'; observation.failureType = error.name; observation.elapsedMs = Math.round(performance.now() - started); }
+        } catch (error) { observation.result = 'FAIL'; observation.failureType = error.name; observation.failureCode = safeCode(error.code ?? error.cause?.code); observation.driverCode = safeCode(error.meta?.driverAdapterError?.cause?.code); observation.elapsedMs = Math.round(performance.now() - started); }
         save(); console.info(JSON.stringify({ component: 'native-ai-coverage', id: entry.id, result: observation.result, httpStatus: observation.httpStatus, elapsedMs: observation.elapsedMs }));
       }
     } finally {
@@ -93,9 +113,12 @@ async function run() {
     throw error;
   } finally {
     try { await app?.close(); } finally { await database.onModuleDestroy(); }
+    for (const [name, callback] of subscriptions) diagnostics.unsubscribe(name, callback);
     if (report) { report.ownedResourcesClosed = !!runtimeLocks && !runtimeLocks(); save(); }
   }
 }
+
+function safeCode(value) { return typeof value === 'string' && /^[A-Za-z0-9_]{1,64}$/.test(value) ? value : undefined; }
 
 function verify(entry, view, study, { source, excerpt }, profile) {
   assert.equal(view.studyId, study.id); assert.equal(view.studyVersion, study.version); assert.equal(view.question, entry.question);
