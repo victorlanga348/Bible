@@ -5,11 +5,13 @@ const assert = require('node:assert/strict');
 const { createHash, randomUUID } = require('node:crypto');
 const { performance } = require('node:perf_hooks');
 const diagnostics = require('node:diagnostics_channel');
-const { cases } = require('./ai-coverage-cases.cjs');
+const { cases: coverageCases, baselineCase } = require('./ai-coverage-cases.cjs');
 const sha = value => createHash('sha256').update(value).digest('hex');
 
 async function run() {
-  if (process.argv.length !== 2) throw new Error('No command-line overrides');
+  const probe = process.argv.length === 3 && process.argv[2] === '--probe';
+  if (!probe && process.argv.length !== 2) throw new Error('No command-line overrides');
+  const cases = Object.freeze(probe ? [baselineCase] : [baselineCase, ...coverageCases]);
   const { assertTestTarget, parseRuntimeConfig } = require('../dist/config/runtime-config.js');
   const target = assertTestTarget(process.env);
   const { Database } = require('../dist/infrastructure/database.js');
@@ -24,16 +26,16 @@ async function run() {
     const locks = () => ['.biblia-ai.lock', '.biblia-ai-operation.lock'].some(name => fs.existsSync(path.join(config.aiHome, name)));
     runtimeLocks = locks;
     assert.equal(locks(), false, 'Runtime already owned; never remove another operation locks');
-    const directory = fs.mkdtempSync(path.resolve('reports/s10-coverage-native-'));
+    const directory = fs.mkdtempSync(path.resolve(probe ? 'reports/s10-microbatch-probe-' : 'reports/s10-coverage-native-'));
     output = path.join(directory, 'report.json');
     const profileBytes = fs.readFileSync('admissions/local-extractive-v1.json');
     assert.equal(sha(profileBytes), 'cf12565112a0c5b84a7065200ee01362052f1ae3dee6296c16a8dccabbc5dc0f');
     const profile = JSON.parse(profileBytes);
     const fixtureBytes = fs.readFileSync('test/fixtures/ai-assistant/coverage-v1/canon.json');
     assert.equal(sha(fixtureBytes), '40e759585755a5c3270d1181a796bc2899a2f57533e7a15c516ee67de6d263dc');
-    report = { startedAt: new Date().toISOString(), result: 'IN_PROGRESS', semanticReview: 'PENDING', owner: `s10-coverage-${randomUUID()}`,
+    report = { startedAt: new Date().toISOString(), result: 'IN_PROGRESS', mode: probe ? 'probe' : 'full', plannedCaseIds: cases.map(row => row.id), semanticReview: 'PENDING', owner: `s10-coverage-${randomUUID()}`,
       sourceRevision: require('node:child_process').execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
-      profileSha256: sha(profileBytes), casesSha256: sha(fs.readFileSync(__dirname + '/ai-coverage-cases.cjs')), cases: [], studies: [], ownedResourcesClosed: false,
+      profileSha256: sha(profileBytes), casesSha256: sha(fs.readFileSync(__dirname + '/ai-coverage-cases.cjs')), runtimeImplementationSha256: sha(fs.readFileSync('dist/modules/ai-assistant/infrastructure/native-runtime.js')), cases: [], studies: [], ownedResourcesClosed: false,
       memoryAtStart: { totalBytes: require('node:os').totalmem(), freeBytes: require('node:os').freemem() }, rpcEvents: [] };
     if (process.env.S10_NATIVE_TRACE === '1') {
       const requests = new WeakMap();
@@ -70,7 +72,7 @@ async function run() {
     const studies = new Map();
     try {
       for (const entry of cases) {
-        const started = performance.now(); const observation = { id: entry.id, result: 'IN_PROGRESS', semanticReview: 'PENDING' };
+        const started = performance.now(); const observation = { id: entry.id, result: 'IN_PROGRESS', semanticReview: 'PENDING', memoryBeforeBytes: require('node:os').freemem() };
         report.cases.push(observation); save();
         try {
           observation.stage = 'create-study';
@@ -90,12 +92,12 @@ async function run() {
           verify(entry, actual.view, study, original, profile);
           observation.result = 'PASS'; observation.deterministic = 'PASS';
         } catch (error) { observation.result = 'FAIL'; observation.failureType = error.name; observation.failureCode = safeCode(error.code ?? error.cause?.code); observation.driverCode = safeCode(error.meta?.driverAdapterError?.cause?.code); observation.elapsedMs = Math.round(performance.now() - started); }
-        save(); console.info(JSON.stringify({ component: 'native-ai-coverage', id: entry.id, result: observation.result, httpStatus: observation.httpStatus, elapsedMs: observation.elapsedMs }));
+        save(); console.info(JSON.stringify({ component: 'native-ai-coverage', mode: report.mode, id: entry.id, result: observation.result, httpStatus: observation.httpStatus, elapsedMs: observation.elapsedMs }));
       }
     } finally {
       report.ownedStudiesDeleted = true;
       for (const study of studies.values()) {
-        try { assert.equal((await call('DELETE', `/studies/${study.id}`)).status, 204); }
+        try { assert.equal((await call('DELETE', `/workspace/studies/${study.id}`)).status, 204); }
         catch { report.ownedStudiesDeleted = false; }
       }
       save();
@@ -103,7 +105,7 @@ async function run() {
     await app.close(); app = undefined;
     report.ownedResourcesClosed = !locks();
     report.result = report.cases.length === cases.length && report.cases.every(row => row.result === 'PASS') && report.ownedResourcesClosed && report.ownedStudiesDeleted ? 'REVIEW' : 'FAIL';
-    save(); console.info(JSON.stringify({ component: 'native-ai-coverage-report', result: report.result, report: output }));
+    save(); console.info(JSON.stringify({ component: 'native-ai-coverage-report', mode: report.mode, result: report.result, report: output }));
     if (report.result !== 'REVIEW') process.exitCode = 1;
   } catch (error) {
     if (report) {

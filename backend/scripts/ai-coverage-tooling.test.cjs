@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const { createHash } = require('node:crypto');
 const { spawnSync } = require('node:child_process');
-const { cases } = require('./ai-coverage-cases.cjs');
+const { cases, baselineCase } = require('./ai-coverage-cases.cjs');
 const sha = file => createHash('sha256').update(readFileSync(file)).digest('hex');
 const fixture = 'test/fixtures/ai-assistant/coverage-v1/';
 
@@ -29,7 +29,7 @@ test('coverage distributions retain separate purposes and the pinned unchanged s
 test('five frozen native cases carry exact authentic sentence IDs and offsets, outside API request bodies', () => {
   const excerpts = JSON.parse(readFileSync('admissions/josephus-antiquities-pg2848-en-local-ai-v1/excerpts.json'));
   assert.equal(cases.length, 5); assert.equal(new Set(cases.map(c => c.id)).size, 5);
-  for (const entry of cases) {
+  for (const entry of [...cases, baselineCase]) {
     assert.ok(Object.isFrozen(entry)); if (entry.sentenceId === null) continue;
     const text = excerpts.find(row => row.order === entry.paragraph).text;
     const sentences = [...text.matchAll(/\S[\s\S]*?(?:[.!?](?=\s|$)|$)/gu)];
@@ -39,7 +39,7 @@ test('five frozen native cases carry exact authentic sentence IDs and offsets, o
   }
 });
 test('native coverage command refuses non-test configuration and overrides before data or model access', () => {
-  for (const args of [[], ['--source', 'test/fixtures']]) {
+  for (const args of [[], ['--probe'], ['--source', 'test/fixtures']]) {
     const result = spawnSync(process.execPath, ['scripts/evaluate-ai-coverage-test.cjs', ...args], { encoding: 'utf8', timeout: 15000,
       env: { ...process.env, NODE_ENV: 'development', TEST_DATABASE_URL: '', DATABASE_URL: '', BIBLE_AI_HOME: '' } });
     assert.equal(result.status, 1); assert.match(result.stderr, /^Native coverage evaluation refused or failed;/);

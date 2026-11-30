@@ -35,6 +35,8 @@ Pins materializados antes da autenticação: operacional f67ede1ba6c6146c3920269
 
 Adenda de execução antes da CI: incluir a candidata feat/biblia-integracao-validacao no trigger backend existente, preservando todas as branches/gates/configurações/operadores. Nenhuma redução de escopo nem contagem antiga atribuída a fontes novas. Seed/cache incremental já configurados no pipeline são apenas entrada do Stryker; análise atual completa e inventário/revisão final obrigatórios.
 
+Adenda de viabilidade após falhas reais, antes de nova implementação: [ADR-0013](../../architecture/adr/ADR-0013-local-generation-microbatch.md) aceita ensaio de microbatch128 apenas na geração, mantendo lote lógico512 e embeddings512. Amplia o trabalho de T004 à implementação de uso de recursos do runtime, preservando todos os pesos, perfis de limites/destinos, direitos, prompts e budgets; registar esta diferença em vez de dizer que todos os argumentos ficaram inalterados. Concluir primeiro a bateria carregada anterior. TDD do protocolo, cinco casos exatos mais regressão C01/Adam e gates atuais são obrigatórios; ausência de melhoria medida impede adotar o ensaio como solução. Nenhuma aprovação específica desta escolha é atribuída ao utilizador.
+
 ## TDD, avaliações e gates
 
 1. RED funcional na composição existente: depois da admissão atual, a pesquisa das quatro novas ligações e estudos correspondentes deve demonstrar ausência de evidência para esses intervalos; teste espera o comportamento novo e falha por essa ausência. Não usar import inexistente/sintaxe/serviço ausente como RED.

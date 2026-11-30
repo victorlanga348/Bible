@@ -1,5 +1,9 @@
 # S10-T004 — evidências e limites
 
+## Preservação para integração — 2026-11-30
+
+O utilizador autorizou commit das alterações existentes e integração na main. Codex, sem agy, verificou esta árvore com `npm.cmd run typecheck` (PASS), `npm.cmd run test -- --selectProjects unit --testPathPatterns=native-runtime` (34 testes/2 suites PASS), `node --test scripts/ai-coverage-tooling.test.cjs` (4 PASS) e `npm.cmd run test:architecture` (9 PASS). Comandos executados através de `rtk proxy`, sem dependências novas ou inferências. O microbatch128 de geração e o probe são preservados como ensaio pendente de validação nativa; embeddings512 mantidos. Nenhum resultado de performance, avaliação semântica, cobertura global ou mutação atual foi medido nesta operação. Os gates históricos abaixo não aprovam automaticamente a fonte modificada. T004 reaberta nesta branch não recebe DONE; a integração Git é distinta do fecho técnico.
+
 IN_PROGRESS em 2026-10-31. [Contrato prévio](T004_AI_COVERAGE_SPEC.md). Perfil de cobertura ai-coverage-v1 próprio, execução local-extractive-v1/prompt v6/fontes/textos/permissões inalterados. Não é outra testemunha, fonte nova ou geração livre. Google humano adiado.
 
 Preparação executada: `python reports/prepare-s10-coverage.py <originais porbr2018>` (ferramenta local ignorada). Arquivo/XML/snapshot originais conferidos contra pins antes de extrair 12 versículos reais: quatro antigos e oito novos. Cada versículo extraído do XML é idêntico ao snapshot original. Operacional JSON SHA256 f67ede1ba6c6146c39202699bcc0d812ada9e5b1a05f8ba7251d4a54c2d2274a; teste JSON a286a7f83aca32955b3d461c8a9532097abd843a34a33c1ed33b54041350137e; fixture canónica40e759585755a5c3270d1181a796bc2899a2f57533e7a15c516ee67de6d263dc. LF fixado por .gitattributes. Originais preservados.

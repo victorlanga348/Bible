@@ -7,4 +7,5 @@ const cases = Object.freeze([
   { id: 'E04', reference: 'GEN 3:6', paragraph: 4, question: 'Segundo Josefo, quem persuadiu Adão a provar o fruto?', sentenceId: 'p4-s3', start: 893, end: 1005 },
   { id: 'E05', reference: 'GEN 1:3-5', paragraph: 1, question: 'Qual é a data arqueológica independente da criação, demonstrada por estes excertos?', sentenceId: null },
 ].map(row => Object.freeze(row)));
-module.exports = { cases };
+const baselineCase = Object.freeze({ id: 'R01', reference: 'GEN 2:7', paragraph: 2, question: 'Segundo a fonte, por que o primeiro homem é chamado Adam?', sentenceId: 'p2-s2', start: 221, end: 404 });
+module.exports = { cases, baselineCase };
