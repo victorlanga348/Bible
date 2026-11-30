@@ -17,6 +17,17 @@ it('opens the contextual tools in an accessible dialog on a narrow viewport', ()
   fireEvent.click(screen.getByRole('button', { name: 'Fechar' })); expect(close).toHaveBeenCalled();
 });
 const wrap = (view: React.ReactNode) => <ThemeProvider><SessionProvider><AccountAccessProvider>{view}</AccountAccessProvider></SessionProvider></ThemeProvider>;
+it('names the mobile theme action in both themes and restores account focus to the menu launcher', async () => {
+  render(wrap(<AppShell activeTab="reader" onTabChange={() => {}}>Reader</AppShell>));
+  const launcher = screen.getByRole('button', { name: 'Abrir Menu' });
+  fireEvent.click(launcher);
+  const menu = screen.getByRole('button', { name: 'Conta e acesso' }).parentElement!;
+  fireEvent.click(within(menu).getByRole('button', { name: 'Ativar Modo Claro' }));
+  fireEvent.click(within(menu).getByRole('button', { name: 'Ativar Modo Escuro' }));
+  fireEvent.click(within(menu).getByRole('button', { name: 'Conta e acesso' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Fechar' }));
+  await vi.waitFor(() => expect(launcher).toHaveFocus());
+});
 it('reopens contextual tools on desktop after closing the mobile drawer', () => {
   const media = Object.assign(new EventTarget(), { matches: true });
   vi.stubGlobal('matchMedia', vi.fn(() => media));

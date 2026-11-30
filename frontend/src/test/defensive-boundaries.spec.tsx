@@ -106,6 +106,7 @@ it('keeps the question when standalone and conversation creation fail with non-E
 });
 it('reports unknown reference-resolution and cross-reference errors without fabricating results', async () => {
   const view = mount(<ReferenceSearch onPassageResolved={vi.fn()} />);
+  expect(screen.getByRole('button', { name: 'Abrir referência bíblica' })).toHaveAttribute('type', 'submit');
   const search = screen.getByPlaceholderText(/Ir para passagem/);
   fireEvent.change(search, { target: { value: 'GEN 1:1' } }); fireEvent.submit(search.closest('form')!);
   await screen.findByText('Referência bíblica não reconhecida. Exemplo: GEN 1:1-3, Jo 3:16 ou Sl 23');

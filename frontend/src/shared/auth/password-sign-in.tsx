@@ -26,6 +26,8 @@ export function PasswordSignIn({ onAccess }: { onAccess: () => void }) {
   const [password, setPassword] = useState('');
   const [confirmation, setConfirmation] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [confirmationRejected, setConfirmationRejected] = useState(false);
+  const confirmationInvalid = confirmationRejected && password !== confirmation;
   const [busy, setBusy] = useState(false);
   useEffect(() => () => {
     pending.current?.abort();
@@ -36,8 +38,9 @@ export function PasswordSignIn({ onAccess }: { onAccess: () => void }) {
     event.preventDefault();
     if (pending.current || status === 'validating') return;
     setError(null);
+    setConfirmationRejected(false);
     if (mode === 'register' && password !== confirmation) {
-      setError('As palavras-passe não coincidem. Confirma a palavra-passe.');
+      setConfirmationRejected(true);
       return;
     }
     const controller = new AbortController();
@@ -86,9 +89,12 @@ export function PasswordSignIn({ onAccess }: { onAccess: () => void }) {
         {mode === 'register' && <div className="space-y-[0.35rem]">
           <label htmlFor="account-password-confirmation" className="block text-[0.875rem] font-medium">Confirmar palavra-passe</label>
           <Input id="account-password-confirmation" name="password-confirmation" type="password" autoComplete="new-password" required minLength={15} maxLength={128}
+            aria-invalid={confirmationInvalid || undefined}
+            aria-describedby={confirmationInvalid ? 'account-password-confirmation-error' : undefined}
             value={confirmation} onChange={event => setConfirmation(event.target.value)} />
         </div>}
       </fieldset>
+      {confirmationInvalid && <p id="account-password-confirmation-error" role="alert" className="text-[0.875rem] text-[var(--foreground)]">As palavras-passe não coincidem. Confirma a palavra-passe.</p>}
       {error && <p role="alert" className="text-[0.875rem] text-[var(--foreground)]">{error}</p>}
       {busy && <p role="status" className="text-[0.875rem] text-[var(--foreground-muted)]">{mode === 'register' ? 'A criar a tua conta…' : 'A entrar na tua conta…'}</p>}
       <Button type="submit" className="w-full" disabled={disabled}>{mode === 'register' ? 'Criar conta e entrar' : 'Entrar com email'}</Button>
@@ -96,7 +102,7 @@ export function PasswordSignIn({ onAccess }: { onAccess: () => void }) {
     <div className="flex flex-wrap items-center justify-center gap-x-[0.5rem] text-[0.875rem]">
       <span className="text-[var(--foreground-muted)]">{mode === 'register' ? 'Já tens conta?' : 'Ainda não tens conta?'}</span>
       <Button type="button" variant="ghost" disabled={disabled} onClick={() => {
-        setMode(mode === 'register' ? 'login' : 'register'); setPassword(''); setConfirmation(''); setError(null);
+        setMode(mode === 'register' ? 'login' : 'register'); setPassword(''); setConfirmation(''); setError(null); setConfirmationRejected(false);
       }}>{mode === 'register' ? 'Entrar' : 'Criar conta'}</Button>
     </div>
   </div>;

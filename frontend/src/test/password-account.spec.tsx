@@ -81,6 +81,29 @@ it('checks password confirmation locally and clears secrets when returning to si
   expect(screen.getByLabelText('Confirmar palavra-passe')).toHaveValue('');
   expect(screen.getByLabelText('Palavra-passe')).toHaveValue('');
 });
+it.each(['confirmation', 'password'])('associates a mismatch with confirmation and clears it when correcting %s', async field => {
+  direct(); fireEvent.click(screen.getByRole('button', { name: 'Criar conta' })); fill();
+  const confirmation = screen.getByLabelText('Confirmar palavra-passe');
+  const different = 'Uma frase diferente e segura';
+  fireEvent.change(confirmation, { target: { value: different } });
+  fireEvent.click(screen.getByRole('button', { name: 'Criar conta e entrar' }));
+  const error = await screen.findByRole('alert');
+  expect(confirmation).toHaveAttribute('aria-invalid', 'true');
+  expect(confirmation).toHaveAccessibleDescription(error.textContent!);
+  expect(fetch).not.toHaveBeenCalled();
+  fireEvent.change(field === 'confirmation' ? confirmation : screen.getByLabelText('Palavra-passe'), {
+    target: { value: field === 'confirmation' ? password : different },
+  });
+  expect(confirmation).not.toHaveAttribute('aria-invalid', 'true');
+  expect(confirmation).not.toHaveAttribute('aria-describedby');
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+});
+it.each(['Escape', 'button'])('restores account focus after closing via %s', async method => {
+  open();
+  if (method === 'Escape') fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
+  else fireEvent.click(screen.getByRole('button', { name: 'Fechar' }));
+  await waitFor(() => expect(screen.getByRole('button', { name: 'Entrar na conta' })).toHaveFocus());
+});
 it.each([
   [409, 'Já existe uma conta'], [401, 'Email ou palavra-passe incorretos'],
   [429, 'Demasiadas tentativas'], [400, 'Verifica o email'], [503, 'temporariamente indisponível'], [500, 'Não foi possível'],

@@ -58,6 +58,7 @@ export function ReferenceSearch({ onPassageResolved, translationId = 'porbr2018'
       </div>
       <Button
         type="submit"
+        aria-label="Abrir referência bíblica"
         size="sm"
         variant="secondary"
         loading={resolveMutation.isPending}

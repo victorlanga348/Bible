@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useCallback, useState, useEffect } from 'react';
+import React, { createContext, useContext, useCallback, useState, useEffect, useRef } from 'react';
 import {
   BookOpen,
   Compass,
@@ -29,7 +29,7 @@ import { PasswordSignIn } from '../auth/password-sign-in';
 
 export type NavTab = 'reader' | 'study' | 'sources' | 'history';
 
-const AccountAccessContext = createContext<(() => void) | null>(null);
+const AccountAccessContext = createContext<((returnFocusId: string) => void) | null>(null);
 
 function useAccountAccess() {
   const openAccount = useContext(AccountAccessContext);
@@ -41,17 +41,23 @@ function useAccountAccess() {
 export function AccountAccessProvider({ children }: { children: React.ReactNode }) {
   const { isAuthenticated, clearSession } = useSession();
   const [authDialogOpen, setAuthDialogOpen] = useState(false);
+  const returnFocusId = useRef('account-access-trigger');
   const closeAuth = useCallback(() => {
     setAuthDialogOpen(false);
   }, []);
-  const openAuth = useCallback(() => {
+  const openAuth = useCallback((triggerId: string) => {
+    returnFocusId.current = triggerId;
     setAuthDialogOpen(true);
   }, []);
 
   return <AccountAccessContext.Provider value={openAuth}>
     {children}
-    <Dialog open={authDialogOpen} onOpenChange={open => { if (open) openAuth(); else closeAuth(); }}>
-      <DialogContent>
+    <Dialog open={authDialogOpen} onOpenChange={setAuthDialogOpen}>
+      <DialogContent onCloseAutoFocus={event => {
+        event.preventDefault();
+        // A session change can replace the shell; resolve its current button.
+        document.getElementById(returnFocusId.current)?.focus();
+      }}>
         <DialogHeader>
           <DialogTitle>Entra no teu espaço de estudo.</DialogTitle>
           <DialogDescription>
@@ -203,7 +209,8 @@ export function AppShell({
                 </span>
               </div>
               <button
-                onClick={openAccount}
+                id="account-access-trigger"
+                onClick={() => openAccount('account-access-trigger')}
                 aria-label={isAuthenticated ? 'Gerir conta' : 'Entrar na conta'}
                 title={isAuthenticated ? 'Gerir conta' : 'Entrar na conta'}
                 className="text-[var(--foreground-muted)] hover:text-[var(--foreground)] p-[0.25rem] rounded-[var(--radius-sm)] hover:bg-[var(--surface-muted)] cursor-pointer"
@@ -267,6 +274,7 @@ export function AppShell({
                 </button>
               )}
               <button
+                id="mobile-navigation-toggle"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 aria-label={mobileMenuOpen ? 'Fechar Menu' : 'Abrir Menu'}
                 className="p-[0.35rem] rounded-[var(--radius-md)] text-[var(--foreground-muted)] hover:bg-[var(--surface-muted)]"
@@ -303,7 +311,7 @@ export function AppShell({
                 size="sm"
                 onClick={() => {
                   setMobileMenuOpen(false);
-                  openAccount();
+                  openAccount('mobile-navigation-toggle');
                 }}
               >
                 <KeyRound className="w-[0.85rem] h-[0.85rem]" />
@@ -311,6 +319,7 @@ export function AppShell({
               </Button>
               <button
                 onClick={toggleTheme}
+                aria-label={theme === 'dark' ? 'Ativar Modo Claro' : 'Ativar Modo Escuro'}
                 className="p-[0.35rem] rounded-[var(--radius-md)] text-[var(--foreground-muted)]"
               >
                 {theme === 'dark' ? <Sun className="w-[1rem] h-[1rem]" /> : <Moon className="w-[1rem] h-[1rem]" />}
