@@ -1,6 +1,6 @@
 # S10 — Integração da aplicação
 
-Integra??o autorizada2026-11-30: commits/merge/push normal para main, sem fecho t?cnico presumido. [Invent?rio e testes de encerramento](BRANCH_INTEGRATION_REPORT.md); gates pendentes preservados.
+Integração autorizada2026-11-30: commits/merge/push normal para main, sem fecho técnico presumido. [Inventário e testes de encerramento](BRANCH_INTEGRATION_REPORT.md); gates pendentes preservados.
 
 Prioridade vigente2026-11-28: **S10-T011 IN_PROGRESS**, [perguntas ao assistente de estudo](T011_STUDY_QUESTIONS_SPEC.md). Campo visível e resposta bíblica para passagens/livros completos, API privada e fornecedor exclusivamente gratuito. Pergunta real verificada, cache de sessão para conservar o painel entre layouts; [provas e pendências](T011_TEST_REPORT.md). T010 fica READY com mutação própria pendente. O utilizador cancelou a investigação de outras páginas como prioridade; Codex sozinho, sem agy. Os estados abaixo são históricos.
 

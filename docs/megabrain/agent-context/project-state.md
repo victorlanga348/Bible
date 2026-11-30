@@ -1,6 +1,6 @@
 # Estado operacional — Bíblia App
 
-Integra??o autorizada2026-11-30: o utilizador pediu commit das altera??es por tarefa, integra??o de todas as branches na main e push normal. Codex sozinho, sem agy; hist?rico/stashes/segredos/servi?os preservados. A integra??o Git n?o encerra os gates pendentes T004/T007?T011. [Plano, provas e testes de encerramento](../../sprints/S10/BRANCH_INTEGRATION_REPORT.md).
+Integração autorizada2026-11-30: o utilizador pediu commit das alterações por tarefa, integração de todas as branches na main e push normal. Codex sozinho, sem agy; histórico/stashes/segredos/serviços preservados. A integração Git não encerra os gates pendentes T004/T007–T011. [Plano, provas e testes de encerramento](../../sprints/S10/BRANCH_INTEGRATION_REPORT.md).
 
 Validação de entrega T011:143testes afetados backend, HTTP/PG real e9verificações de arquitetura PASS; frontend414PASS/57ficheiros e8casos UI focados (2acrescentados após a regressão completa). Cobertura do novo componente96,96%linhas/90,38%ramos; novos helpers backend100%linhas/ramos no escopo medido. Builds/typecheck/lint sem erros; frontend conserva6avisos anteriores. Pergunta realv2 respondeu NUM36:13/custo0; replay UI final PASS incluindo resposta móvel, sem outra inferência. Documentação dirigida11ficheiros/145links sem faltas; mutação final NOT_RUN/PENDING, sem DONE/commit/push. Processos nativos próprios encerrados; aplicação do utilizador preservada. [Relatório canónico](../../sprints/S10/T011_TEST_REPORT.md).
 
@@ -44,3 +44,5 @@ Estado: DONE técnico; sete gates aplicáveis e auditoria documental PASS. Atual
 - RTK preferido; `git diff --check` nativo por ERR-0021 e logs acompanhados quando necessário. Auditor `node backend/reports/check-completion-docs.cjs` exige staging vazio. Reports/corpus/modelos/.env nunca entram Git.
 
 Histórico de falhas, decisões e tentativas agy: [T006_TEST_REPORT](../../sprints/S10/T006_TEST_REPORT.md). Aprendizagens confirmadas: [LESSON-0001](../lessons/LESSON-0001-contratos-e-mutacao-global.md). S00–S09 e commits anteriores conservam os seus relatórios; não reabrir tarefas nem executar marcadores/PIDs antigos. Esta nota substitui o contexto de retoma repetido, sem apagar os relatórios canónicos.
+
+Histórico backend S08-T008: [gates automáticos](../../sprints/S08/GOOGLE_AUTH_TEST_REPORT.md), [revisão de mutação](../../sprints/S08/GOOGLE_AUTH_MUTATION_REVIEW.md) e [arquivo dos originais admitidos](../../sprints/S08/CI_ADMITTED_INPUT_ARCHIVE.md). Conta Google pessoal continua adiada. Instruções antigas de localização/PIDs não são trabalho pendente; histórico preservado na branch backend.

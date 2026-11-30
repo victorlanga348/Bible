@@ -1,6 +1,6 @@
 # Sprints — Backend Bíblia App
 
-Integra??o autorizada2026-11-30: todas as branches seguem para main, conservando hist?ricos e gates pendentes. [Relat?rio e testes de encerramento](S10/BRANCH_INTEGRATION_REPORT.md).
+Integração autorizada2026-11-30: todas as branches seguem para main, conservando históricos e gates pendentes. [Relatório e testes de encerramento](S10/BRANCH_INTEGRATION_REPORT.md).
 
 Prioridade vigente2026-11-28: [S10-T011](S10/T011_STUDY_QUESTIONS_SPEC.md) IN_PROGRESS, assistente com campo de pergunta e resposta sobre a versão aberta de passagem/livro inteiro. Codex sem agy; investigação de outras páginas cancelada como prioridade. T010 READY, sem fecho dos seus gates. [Provas T011](S10/T011_TEST_REPORT.md). Registos seguintes preservam o histórico.
 
@@ -24,9 +24,9 @@ Estado2026-10-29: S00–S07 DONE técnico sob autorização integral; [fecho S07
 | [S05](S05/README.md) | IA e RAG | DONE | T004–T007; CI40660972664/1706testes/14casos e revisão semântica PASS |
 | [S06](S06/README.md) | Conversas contextuais | DONE | Nove turnos nativos/semântica e sete gates aplicáveis demonstrados |
 | [S07](S07/README.md) | Referências cruzadas e workspace | DONE | S06 concluída |
-| [S08](S08/README.md) | Hardening e release | DONE | Gates/recuperação reais/auditoria final PASS; release pessoal local |
+| [S08](S08/README.md) | Hardening e release | BLOCKED | Release anterior DONE; gates automáticos Google PASS; conta pessoal adiada |
 | [S09](S09/README.md) | Frontend da Plataforma de Investigação Bíblica | DONE | S08 e autorização formal do frontend |
-| [S10](S10/README.md) | Integração da aplicação e validação real | IN_PROGRESS | Prioridade T009: estudo estruturado de livro inteiro, T009_BOOK_STUDY_SPEC/T009_TEST_REPORT; T007/T008 preservadas para retoma |
+| [S10](S10/README.md) | Integração da aplicação e validação real | IN_PROGRESS | Integração na main autorizada; T004/T007–T011 com gates finais pendentes |
 
 Cada sprint mantém PLAN, TASKS, ACCEPTANCE_CRITERIA, TEST_REPORT e REVIEW. README da sprint é fonte do estado da sprint; TASKS dos estados das tarefas. Fontes normativas em /docs, ADRs aceites e autorização vigente do AGENTS; histórico não substitui normas/estado atual.
 

@@ -1,5 +1,7 @@
 # Ações externas necessárias
 
+Entrega técnica T0082026-10-30: CI41078164874/db7f08d e revisão de artefactos/sobreviventes PASS. EXT-007 permanece aberta exclusivamente pelo teste humano adiado, não por chave/implementação/gate automático ausente. [Relatório](../sprints/S08/GOOGLE_AUTH_TEST_REPORT.md). Para IA, [guia de escolhas e próximos passos](../integrations/ai-next-steps.md): recorte local atual já verificado; API paga e respetiva chave são opcionais na futura ampliação, que exige desenvolvimento e novas avaliações.
+
 ## EXT-008 — Chave do estudo gratuito (S10-T008, 2026-11-26)
 
 Estado2026-11-26: chave guardada pelo utilizador, metadados/padrão válidos na prova agy; não pedir nova configuração. Avaliação externa iniciada e FAIL técnico: OpenRouter respondeu404 por parâmetros incompatíveis. Codex corrige o pedido e agy repete a prova. O utilizador autorizou fornecedor externo apenas sem custos. O candidato local foi reprovado por erros factuais; os resultados antigos não aprovam o novo fornecedor.
