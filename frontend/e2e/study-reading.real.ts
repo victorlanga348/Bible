@@ -6,7 +6,7 @@ import { resolve } from 'node:path';
 
 const dependency = createRequire(import.meta.url);
 const { startSessionApi } = dependency('./support/session-api.cjs') as {
-  startSessionApi: (options: { studyReading: boolean; accounts: boolean; originPort: number }) => Promise<{ close: () => Promise<void> }>;
+  startSessionApi: (options: { studyReading: boolean; accounts: boolean; originPort: number; apiPort: number }) => Promise<{ close: () => Promise<void> }>;
 };
 
 let api: Awaited<ReturnType<typeof startSessionApi>>;
@@ -79,16 +79,17 @@ test('real study reading browser flow: register account, generate GEN 1:1 once, 
   createdStudyId = studyData.id;
   expect(studyData.version).toBe(1);
   expect(studyData.reading).toBeDefined();
-  expect(studyData.reading.answers).toHaveLength(5);
+  expect(studyData.reading.answers).toHaveLength(6);
 
-  // 3. Verificar o cabeçalho e as 5 perguntas no DOM
-  await expect(page.getByRole('heading', { name: 'Estudo pelas cinco perguntas' })).toBeVisible();
+  // 3. Verificar as seis perguntas previstas no contrato atual.
+  await expect(page.getByRole('heading', { name: 'Estudo pelas seis perguntas' })).toBeVisible();
   const expectedQuestions = [
-    '1. Qual é o contexto?',
-    '2. O que o texto quer transmitir?',
-    '3. O que aprendo sobre Deus?',
-    '4. O que aprendo sobre o ser humano?',
-    '5. Como posso aplicar na minha vida?',
+    '1. Quem escreveu?',
+    '2. Qual é o contexto?',
+    '3. O que o texto quer transmitir?',
+    '4. O que aprendo sobre Deus?',
+    '5. O que aprendo sobre o ser humano?',
+    '6. Como posso aplicar na minha vida?',
   ];
   for (const q of expectedQuestions) {
     await expect(page.getByRole('heading', { name: q })).toBeVisible();
@@ -122,7 +123,7 @@ test('real study reading browser flow: register account, generate GEN 1:1 once, 
   await page.getByRole('button', { name: 'Abrir', exact: true }).first().click();
 
   // Confirmar que as respostas persistem após recarregar do workspace
-  await expect(page.getByRole('heading', { name: 'Estudo pelas cinco perguntas' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Estudo pelas seis perguntas' })).toBeVisible();
   for (const q of expectedQuestions) {
     await expect(page.getByRole('heading', { name: q })).toBeVisible();
   }
@@ -136,7 +137,7 @@ test('real study reading browser flow: register account, generate GEN 1:1 once, 
   const fetchedStudy = await getStudyResponse.json();
   expect(fetchedStudy.id).toBe(createdStudyId);
   expect(fetchedStudy.version).toBe(1);
-  expect(fetchedStudy.reading.answers).toHaveLength(5);
+  expect(fetchedStudy.reading.answers).toHaveLength(6);
 
   // 9. Assegurar que exatamente 1 POST de geração de estudo ocorreu
   expect(studyPostCount).toBe(1);
