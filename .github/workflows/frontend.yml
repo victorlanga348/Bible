@@ -1,7 +1,7 @@
 name: Frontend global quality
 on:
   push:
-    branches: ['feat/biblia-integracao']
+    branches: ['main', 'feat/biblia-integracao', 'feat/biblia-integracao-validacao']
     paths: ['frontend/**', 'scripts/**', 'package.json', '.github/workflows/frontend.yml']
   pull_request:
     paths: ['frontend/**', 'scripts/**', 'package.json', '.github/workflows/frontend.yml']
@@ -30,6 +30,7 @@ jobs:
       - run: npm run lint
       - run: npm run test:tooling
       - run: node --test ../scripts/dev.test.cjs
+      - run: node --test ../scripts/configure-study.test.cjs
       - run: npm run test:coverage -- --maxWorkers=1
         env:
           BIBLE_STYLE_REPORT: '1'

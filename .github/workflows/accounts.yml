@@ -1,7 +1,7 @@
 name: Application account quality
 on:
   push:
-    branches: ['feat/biblia-integracao']
+    branches: ['main', 'feat/biblia-integracao']
     paths: ['backend/**', 'frontend/**', '.github/workflows/accounts.yml']
   pull_request:
     paths: ['backend/**', 'frontend/**', '.github/workflows/accounts.yml']

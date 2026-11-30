@@ -26,3 +26,5 @@ Aprovação exige decisor, data e origem verificável. Specs definem comportamen
 - [ADR-0013 — Contas próprias](ADR-0013-application-password-accounts.md): pedido explícito S10-T007; email/palavra-passe, scrypt, persistência e isolamento da identidade Google.
 
 - [ADR-0014 — Autoria editorial](ADR-0014-reviewed-book-authorship.md): decisão documentada no contrato S10-T010 antes de código; catálogo66livros/fontes/classificação, separado das cinco reflexões, com vista atual e snapshots históricos preservados.
+
+- [ADR-0013 — Microbatch da geração local](ADR-0013-local-generation-microbatch.md): ensaio controlado T004 aceite antes de código após timeouts reais; adoção depende de RED/GREEN, casos nativos e gates, sem alterar pesos/limites/fontes ou presumir causa de memória.

@@ -20,6 +20,16 @@ Plano: inspecionar todas as branches/worktrees/remoto; guardar trabalho por assu
 
 T008–T011 alteram conjuntamente domínio, ports, gerador, API e consumidores. Esses ficheiros partilhados e os testes correspondentes são guardados juntos, identificando todos os IDs, sem inventar versões intermédias independentes. Histórico RED/GREEN mantém-se nos relatórios de cada tarefa; nenhum RED retroativo é alegado. Stashes históricos de outubro e artefactos locais reports/stryker.log são preservados e não entram nos commits. Não aplicar stashes antigos sobre a implementação atual sem revisão própria.
 
+## Resolução dos merges
+
+Backend: conservar cadastro e documentação atual, incorporando as correções de arquivo privado/CI e os resultados históricos Google. A tarefa Google humana continua adiada, sem nova prova presumida.
+
+Validação: integrar a admissão coverage-v1, importação operacional, testes PG, microbatch/probe e ADR-0013. Guardar o seu relatório em [T004_COVERAGE_TEST_REPORT](T004_COVERAGE_TEST_REPORT.md), distinguindo-o do fecho anterior T004. O estado da tarefa é reaberto para IN_PROGRESS porque as novas avaliações ainda faltam.
+
+No frontend, App/StudyView/ContextPanel/workspace/shell, contratos, hooks e respetivos testes atuais substituem a implementação T003 antiga da branch de validação. Conservar as versões atuais, incluindo cadastro, cancelamento, livro inteiro, autoria, perguntas, diálogo limitado ao viewport e cores acessíveis. Não introduzir em paralelo componentes e suites antigos dependentes de props/fluxos já substituídos; continuam recuperáveis no histórico agora integrado. Aproveitar as diferenças ainda úteis: aria-pressed nas preferências de leitura, TimeoutError como504, associação acessível de erros de Input e testes correspondentes. Cores do Input mantêm os tokens atuais. Registos históricos T003 e erros preservados como histórico; a colisão de ID ERR-0027 entre branches está identificada no índice pelos nomes completos.
+
+Os três workflows existentes passam a executar também em push para main, mantendo gates, escopos e permissões. O frontend verifica também o configurador de estudo da raiz. Nenhuma redução de cobertura/mutação ou troca de dependências.
+
 ## Verificações desta operação
 
 Ambiente: Windows/PowerShell, dependências já instaladas; comandos npm/node através de `rtk proxy`. Leituras/edições estruturadas e `git diff --check` nativos por compatibilidade, conforme ERR-0021. Nenhuma dependência instalada nem chamada externa de IA efetuada nesta operação.

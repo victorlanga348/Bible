@@ -48,7 +48,7 @@ describe('owned native lifecycle using a technical Node child, never AI', () => 
       expect(output.argv).toEqual(expect.arrayContaining(['--offline', '--no-context-shift', '--no-webui', '--no-agent', '--api-key-file', join(home, 'runtime.key')]));
       const options = ['--model', '--alias', '--host', '--ctx-size', '--parallel', '--threads', '--threads-batch', '--batch-size', '--ubatch-size', '--n-gpu-layers', '--timeout', '--chat-template-kwargs'];
       expect(Object.fromEntries(options.map(name => [name, output.argv[output.argv.indexOf(name) + 1]]))).toEqual({
-        '--model': join(home, 'technical-not-a-model.fixture'), '--alias': 'biblia-generation', '--host': '127.0.0.1', '--ctx-size': '2048', '--parallel': '1', '--threads': '2', '--threads-batch': '2', '--batch-size': '512', '--ubatch-size': '512', '--n-gpu-layers': '0', '--timeout': '120', '--chat-template-kwargs': '{"enable_thinking":false}',
+        '--model': join(home, 'technical-not-a-model.fixture'), '--alias': 'biblia-generation', '--host': '127.0.0.1', '--ctx-size': '2048', '--parallel': '1', '--threads': '2', '--threads-batch': '2', '--batch-size': '512', '--ubatch-size': '128', '--n-gpu-layers': '0', '--timeout': '120', '--chat-template-kwargs': '{"enable_thinking":false}',
       });
       expect(output.argv).not.toContain('--embedding');
       await childStopped(home); expect(await missing(join(home, '.biblia-ai.lock'))).toBe(true);
@@ -62,6 +62,7 @@ describe('owned native lifecycle using a technical Node child, never AI', () => 
     for (let pass = 0; pass < 2; pass++) {
       const data = await runtime.run('embedding', session => session.post('/tokenize', {}, 8192)) as { argv: string[] };
       expect(data.argv).toEqual(expect.arrayContaining(['--embedding', '--pooling', 'last', '--ctx-size', '1024']));
+      expect(data.argv[data.argv.indexOf('--ubatch-size') + 1]).toBe('512');
       expect(data.argv[data.argv.indexOf('--alias') + 1]).toBe('biblia-embedding');
       expect(data.argv).not.toContain('--chat-template-kwargs');
       await childStopped(home);

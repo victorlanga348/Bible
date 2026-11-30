@@ -18,3 +18,7 @@ Critério: AC05 cumprido (ampliação via perfil pinado local, proveniência aut
 3. **Desacoplamento de Provedores Externos**:
    - Nenhuma dependência externa paga ou remota foi introduzida.
    - Aplicação opera integralmente offline / loopback local.
+
+## Integração da ampliação experimental — 2026-11-30
+
+A branch de validação acrescenta admissão de passagens e ensaio de microbatch128/probe. [Relatório próprio e limites](T004_COVERAGE_TEST_REPORT.md), [contrato](T004_AI_COVERAGE_SPEC.md), [ADR-0013](../../architecture/adr/ADR-0013-local-generation-microbatch.md). O fecho anterior acima é histórico: não aprova a fonte agora alterada. Reabertura experimental com avaliação nativa e gates finais pendentes; sem DONE presumido.

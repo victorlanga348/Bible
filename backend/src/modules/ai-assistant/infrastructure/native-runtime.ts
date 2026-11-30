@@ -95,7 +95,7 @@ export class NativeRuntime implements ModelRuntimePort {
       if (!(version.stdout + version.stderr).includes(files.engineCommit)) throw new AiUnavailableError('AI_RUNTIME_VERSION_INVALID');
       const port = await availablePort(); signal.throwIfAborted();
       const context = kind === 'embedding' ? this.artifacts.profile.limits.embeddingContextTokens : this.artifacts.profile.limits.generationContextTokens;
-      const args = [...files.argsPrefix, '--model', files.model, '--alias', kind === 'embedding' ? 'biblia-embedding' : 'biblia-generation', '--host', '127.0.0.1', '--port', String(port), '--api-key-file', files.keyFile, '--ctx-size', String(context), '--parallel', '1', '--threads', '2', '--threads-batch', '2', '--batch-size', '512', '--ubatch-size', '512', '--n-gpu-layers', '0', '--timeout', '120', '--offline', '--no-context-shift', '--no-agent', '--no-webui'];
+      const args = [...files.argsPrefix, '--model', files.model, '--alias', kind === 'embedding' ? 'biblia-embedding' : 'biblia-generation', '--host', '127.0.0.1', '--port', String(port), '--api-key-file', files.keyFile, '--ctx-size', String(context), '--parallel', '1', '--threads', '2', '--threads-batch', '2', '--batch-size', '512', '--ubatch-size', kind === 'generation' ? '128' : '512', '--n-gpu-layers', '0', '--timeout', '120', '--offline', '--no-context-shift', '--no-agent', '--no-webui'];
       if (kind === 'embedding') args.push('--embedding', '--pooling', 'last');
       else args.push('--chat-template-kwargs', JSON.stringify({ enable_thinking: this.artifacts.profile.generation.enableThinking }));
       child = spawn(files.executable, args, { cwd: this.artifacts.home, env: environment, shell: false, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
