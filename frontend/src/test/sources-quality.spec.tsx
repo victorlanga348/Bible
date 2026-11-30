@@ -80,6 +80,27 @@ it('filters using the server query, with an explicit empty result', async () => 
   await screen.findByText('Nenhum trecho encontrado para a busca especificada.');
   expect(vi.mocked(fetch).mock.calls.some(([url]) => new URL(String(url)).searchParams.get('q') === 'technical empty search')).toBe(true);
 });
+it('shows the empty query and restores the unfiltered excerpts and keyboard focus', async () => {
+  render(<SourcesView />);
+  const search = await screen.findByPlaceholderText('Filtrar trechos...');
+  await screen.findByText(excerpts[0].locator);
+  fireEvent.change(search, { target: { value: 'no matching text' } });
+  await screen.findByText('Nenhum trecho encontrado para a busca especificada.');
+  expect(screen.getByText(/no matching text/)).toBeVisible();
+  fireEvent.click(screen.getByRole('button', { name: 'Limpar pesquisa' }));
+  expect(search).toHaveValue(''); expect(search).toHaveFocus();
+  await screen.findByRole('button', { name: `Ler trecho ${excerpts[0].locator}` });
+});
+it('marks English excerpts and editorial metadata without modifying the admitted text', async () => {
+  render(<SourcesView />);
+  const excerpt = await screen.findByRole('button', { name: `Ler trecho ${excerpts[0].locator}` });
+  expect(excerpt.querySelector('p')?.closest('[lang]')).toHaveAttribute('lang', source.language);
+  expect(screen.getByText(source.rightsStatement).closest('[lang]')).toHaveAttribute('lang', 'en');
+  expect(screen.getByText(source.limitations).closest('[lang]')).toHaveAttribute('lang', 'en');
+  fireEvent.click(excerpt);
+  expect(screen.getByRole('dialog').querySelector('blockquote')).toHaveTextContent(excerpts[0].text);
+  expect(screen.getByRole('dialog').querySelector('blockquote')).toHaveAttribute('lang', source.language);
+});
 it('distinguishes a transport failure from an empty search and lets the reader retry', async () => {
   failExcerpts = true; render(<SourcesView />);
   await screen.findByText('Não foi possível carregar os trechos.');

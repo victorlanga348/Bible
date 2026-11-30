@@ -1,9 +1,10 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { api, type HistoricalSource } from '../../shared/api/services';
 import type { SourceExcerptDto } from '../../shared/api/contracts';
 import { Badge } from '../../shared/ui/badge';
 import { Skeleton } from '../../shared/ui/skeleton';
 import { Input } from '../../shared/ui/input';
+import { Button } from '../../shared/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -19,6 +20,7 @@ export function SourcesView() {
   const [selectedSourceId, setSelectedSourceId] = useState('');
   const [excerpts, setExcerpts] = useState<SourceExcerptDto[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
+  const searchInput = useRef<HTMLInputElement>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [loadingExcerpts, setLoadingExcerpts] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
@@ -140,7 +142,7 @@ export function SourcesView() {
                     <ShieldCheck className="w-[1rem] h-[1rem] text-[var(--accent)]" />
                     Declaração de Direitos & Proveniência
                   </div>
-                  <p className="text-[var(--foreground-muted)] leading-relaxed">
+                  <p lang="en" className="text-[var(--foreground-muted)] leading-relaxed">
                     {activeSource.rightsStatement}
                   </p>
                   <div className="flex flex-wrap items-center justify-between gap-[0.5rem] pt-[0.35rem]">
@@ -159,12 +161,12 @@ export function SourcesView() {
                 </div>
 
                 {/* Limitações Hermenêuticas */}
-                <div className="p-[0.75rem] rounded-[var(--radius-md)] border border-amber-900/30 bg-amber-950/10 text-amber-200/90 text-[0.8rem] font-ui space-y-[0.25rem]">
-                  <div className="flex items-center gap-[0.35rem] font-medium text-amber-300">
+                <div className="p-[0.75rem] rounded-[var(--radius-md)] border border-[var(--warning-border)] bg-[var(--warning-bg)] text-[var(--warning-foreground)] text-[0.8rem] font-ui space-y-[0.25rem]">
+                  <div className="flex items-center gap-[0.35rem] font-medium">
                     <AlertCircle className="w-[0.95rem] h-[0.95rem]" />
                     Limitações Acadêmicas e de Escopo
                   </div>
-                  <p className="leading-relaxed">
+                  <p lang="en" className="leading-relaxed">
                     {activeSource.limitations}
                   </p>
                 </div>
@@ -181,6 +183,7 @@ export function SourcesView() {
 
                 <div className="w-full sm:w-[16rem]">
                   <Input
+                    ref={searchInput}
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Filtrar trechos..."
@@ -199,7 +202,13 @@ export function SourcesView() {
                 <div role="alert"><p>Não foi possível carregar os trechos.</p><button type="button" className="underline" onClick={() => setExcerptRetry(value => value + 1)}>Tentar carregar trechos</button></div>
               ) : excerpts.length === 0 ? (
                 <div className="p-[2rem] text-center border border-[var(--border)] rounded-[var(--radius-md)] bg-[var(--surface)] text-[var(--foreground-muted)] font-ui text-[0.85rem]">
-                  Nenhum trecho encontrado para a busca especificada.
+                  <p>Nenhum trecho encontrado para a busca especificada.</p>
+                  {searchQuery.trim() && <div className="mt-[0.75rem] space-y-[0.75rem]">
+                    <p>Pesquisa: “{searchQuery.trim()}”</p>
+                    <Button type="button" variant="outline" onClick={() => {
+                      setSearchQuery(''); searchInput.current?.focus();
+                    }}>Limpar pesquisa</Button>
+                  </div>}
                 </div>
               ) : (
                 <div className="grid gap-[0.75rem]">
@@ -219,7 +228,7 @@ export function SourcesView() {
                           SHA: {ex.textSha256.substring(0, 10)}...
                         </span>
                       </div>
-                      <p className="text-[0.825rem] font-serif text-[var(--foreground-muted)] line-clamp-2 italic">
+                      <p lang={activeSource?.language} className="text-[0.825rem] font-serif text-[var(--foreground-muted)] line-clamp-2 italic">
                         "{ex.text}"
                       </p>
                     </button>
@@ -244,7 +253,7 @@ export function SourcesView() {
               </DialogHeader>
 
               <div className="space-y-[1rem] py-[0.5rem] font-ui text-[0.85rem]">
-                <blockquote className="border-l-2 border-[var(--accent)] pl-[1rem] italic text-[0.95rem] font-serif text-[var(--foreground)] leading-relaxed">
+                <blockquote lang={activeSource?.language} className="border-l-2 border-[var(--accent)] pl-[1rem] italic text-[0.95rem] font-serif text-[var(--foreground)] leading-relaxed">
                   "{activeExcerpt.text}"
                 </blockquote>
 
