@@ -20,6 +20,8 @@ Plano: inspecionar todas as branches/worktrees/remoto; guardar trabalho por assu
 
 T008–T011 alteram conjuntamente domínio, ports, gerador, API e consumidores. Esses ficheiros partilhados e os testes correspondentes são guardados juntos, identificando todos os IDs, sem inventar versões intermédias independentes. Histórico RED/GREEN mantém-se nos relatórios de cada tarefa; nenhum RED retroativo é alegado. Stashes históricos de outubro e artefactos locais reports/stryker.log são preservados e não entram nos commits. Não aplicar stashes antigos sobre a implementação atual sem revisão própria.
 
+Commits guardados:935c203(arranque),b41f68b(T007),5f01234(T008–T011),852b47f(documentação) na integração; c311f3b(T004) na validação. Merges59548e6(backend) eee72665(validação) preservam os históricos. A revisão executável validada éee72665; atualizações posteriores deste relatório não mudam código.
+
 ## Resolução dos merges
 
 Backend: conservar cadastro e documentação atual, incorporando as correções de arquivo privado/CI e os resultados históricos Google. A tarefa Google humana continua adiada, sem nova prova presumida.
@@ -37,7 +39,13 @@ Ambiente: Windows/PowerShell, dependências já instaladas; comandos npm/node at
 - Integração antes dos merges: typecheck/lint/build backend PASS; build frontend PASS; lint frontend exit0, seis avisos existentes. `npm.cmd run test:dev`:10 PASS; `npm.cmd run test:study-setup`:5 PASS.
 - Branch de validação: typecheck PASS; `npm.cmd run test -- --selectProjects unit --testPathPatterns=native-runtime`:34 testes/2 suites PASS; `node --test scripts/ai-coverage-tooling.test.cjs`:4 PASS; `npm.cmd run test:architecture`:9 PASS.
 - Inspeção dos 119 ficheiros candidatos da integração: zero correspondências nos padrões de credenciais de alta confiança pesquisados. É verificação dirigida, sem alegar ausência universal de segredos. Configurações privadas, corpus operacional e relatórios brutos ficam fora do Git.
-- Resultado dos merges, verificações finais e push: pendentes na preparação deste documento; completar antes da entrega.
+- Árvore integrada ee72665: backend typecheck/build/lint PASS,9 checks de arquitetura PASS e104 testes de ferramentas PASS; frontend build PASS, lint exit0/seis avisos existentes e14 testes de ferramentas PASS. YAML dos três workflows válido e trigger main confirmado.
+- PostgreSQL de teste inicialmente ECONNREFUSED/BLOCKED. Inspeção confirmou contentor existente biblia-backend-postgres-test-1, rótulos do projeto, loopback55433 e identidade biblia_test. Iniciado somente esse serviço; migrações existentes app10/ai1 aplicadas pelo script protegido `node scripts/migrate-test.cjs`, sem alterar bases de desenvolvimento. Regressão `npm.cmd run test -- --selectProjects unit integration e2e --testPathPatterns="study-reading|book-study|study-authorship|study-question|coverage-admission"`:179 testes/17 suites PASS,63,452s; sem chamada externa de IA.
+- Auditoria documental da diferença origin/main→árvore integrada:339 ficheiros Markdown/1636 links locais, zero destinos em falta. Verificação de todas as sete branches locais como ancestrais da árvore integrada PASS. Nenhum .env privado/chave/relatório bruto encontrado entre os caminhos versionados pesquisados.
+- Frontend: primeira execução global com cobertura usou o CSS do build anterior ao merge e falhou no estilo de seleção das preferências; tentativa interrompida, exit1, sem relatório/score global aprovável. Não é RED de implementação nem PASS omitindo a falha. Build atualizado gerou CSS novo; `npm.cmd run test -- --pool=threads --maxWorkers=1 src/test/native-styles.spec.tsx`:22/22 PASS,137,78s, incluindo preferências, inputs, contraste, diálogos e layouts com Chrome real. Cobertura global atual continua NOT_RUN final/PENDING; nenhuma percentagem histórica é atribuída a esta árvore.
+- Frontend afetado depois dos merges: `npm.cmd run test -- --pool=threads --maxWorkers=1 src/test/ui-primitives.spec.tsx src/test/transport-contracts.spec.ts src/test/password-account.spec.tsx src/test/reader-quality.spec.tsx`:68 testes/4 ficheiros PASS,34,72s. Somam-se à prova visual22/22, sem alegar regressão global completa.
+- Cobertura global backend/frontend, mutação atual e novas avaliações de IA NOT_RUN final/PENDING nesta entrega; executar os passos de encerramento abaixo. Os testes não fizeram inferências externas/pagas.
+- Publicação Git: a confirmação das refs remotas é feita após o push e registada na atualização final; sem force push.
 
 ## Testes necessários para encerramento técnico
 
