@@ -1,8 +1,16 @@
 # S10 — Integração da aplicação
 
-Incremento solicitado2026-11-24: **S10-T007 IN_PROGRESS**, cadastro/entrada com conta própria, sem depender de Google. [Contrato/plano](T007_ACCOUNT_SPEC.md). O fecho T006 abaixo permanece histórico; não comprova os gates deste incremento.
+Integra??o autorizada2026-11-30: commits/merge/push normal para main, sem fecho t?cnico presumido. [Invent?rio e testes de encerramento](BRANCH_INTEGRATION_REPORT.md); gates pendentes preservados.
 
-Extensão S10-T007 em execução por pedido do utilizador: [cadastro e entrada com conta da aplicação](T007_ACCOUNT_SPEC.md). O fecho T006 abaixo permanece histórico e não certifica este novo incremento.
+Prioridade vigente2026-11-28: **S10-T011 IN_PROGRESS**, [perguntas ao assistente de estudo](T011_STUDY_QUESTIONS_SPEC.md). Campo visível e resposta bíblica para passagens/livros completos, API privada e fornecedor exclusivamente gratuito. Pergunta real verificada, cache de sessão para conservar o painel entre layouts; [provas e pendências](T011_TEST_REPORT.md). T010 fica READY com mutação própria pendente. O utilizador cancelou a investigação de outras páginas como prioridade; Codex sozinho, sem agy. Os estados abaixo são históricos.
+
+Pedido posterior2026-11-28: **S10-T010 IN_PROGRESS**, [autoria documentada dos66livros](T010_AUTHORSHIP_SPEC.md), para corrigir «Quem escreveu?» em estudos novos e já guardados. Catálogo local com fontes/classificação, sem nova inferência para corrigir a leitura antiga e sem reescrever o JSONB histórico. Codex trabalha sozinho; agy interrompida por ordem do utilizador. [Provas atuais](T010_TEST_REPORT.md). T009 fica READY com a mutação própria pendente; os estados seguintes são históricos.
+
+Prioridade explícita2026-11-28: **S10-T009 IN_PROGRESS**, [estudo estruturado de livro inteiro](T009_BOOK_STUDY_SPEC.md). «Todos os capítulos» passa a gerar a partir do livro integral, com seis respostas, plano completo, citações capítulo:versículo e persistência/versionamento. [Provas e gates](T009_TEST_REPORT.md). T007/T008 ficam preservadas para retoma, sem as concluir neste incremento; os parágrafos seguintes são históricos.
+
+Pedido2026-11-26: **S10-T008 IN_PROGRESS**, estudo bíblico pelas seis perguntas fornecidas pelo utilizador. Codex altera produção; agy escreve/executa testes. [Contrato e plano](T008_STUDY_SPEC.md), [evidências e pendências](T008_TEST_REPORT.md). T007 fica preparada para retoma dos seus gates, com implementação e alterações preexistentes preservadas. As métricas históricas não aprovam este incremento.
+
+Incremento solicitado2026-11-24: **S10-T007 IN_PROGRESS**, cadastro/entrada com conta própria e remoção do token manual da interface. [Contrato/plano](T007_ACCOUNT_SPEC.md), [validação](T007_TEST_REPORT.md). O fecho T006 abaixo permanece histórico; não comprova os gates deste incremento.
 
 Estado: DONE 2026-11-06; sete gates aplicáveis e auditoria documental PASS. S10-T006 corrigiu e validou a integração: [plano](T006_REVIEW_PLAN.md), [evidências atuais](T006_TEST_REPORT.md) e [ações específicas do utilizador](../../operations/USER_ACTIONS.md). Branch `feat/biblia-integracao`, criada a partir de frontend5210a54; frontend/backend/main preservadas. [Tarefas](TASKS.md), [contrato de integração](SPEC.md), [critérios](ACCEPTANCE_CRITERIA.md), [testes históricos](TEST_REPORT.md), [revisão](REVIEW.md).
 

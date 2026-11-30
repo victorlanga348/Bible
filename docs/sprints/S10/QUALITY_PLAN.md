@@ -1,5 +1,11 @@
 # S10 — Medição de qualidade do frontend
 
+## Incremento T007 — contas da aplicação
+
+Mantém-se o gate global existente: cobertura de todo `src`, mutação de todas as fontes/configuração admitidas, auditoria de inventário e revisão de sobreviventes. O perfil adicional de contas mede integralmente `password-sign-in.tsx` e `shell.tsx` para diagnóstico mais rápido; não substitui o global. As três outras mudanças de produção são texto orientador. Nenhum mutador, sobrevivente ou fonte global foi retirado. O seed histórico expirado provoca análise integral, conforme previsto; execução em curso registada no [relatório T007](T007_TEST_REPORT.md).
+
+Backend alterado apenas na composição e nas quatro fontes novas de conta: perfil independente com PostgreSQL/migrações reais,53testes atuais e mutação integral dessas5fontes, sem depender de novo download do corpus histórico inalterado. Migração/Prisma gerado mantêm as exclusões normativas. Relatórios de backend global em execução não recebem PASS por esta prova específica.
+
 ## Retoma T006 — inventário global e eventual reutilização
 
 Novo epoch de harness visual: executar a próxima mutação global com `--force`, mantendo exatamente concorrência2/checker/perTest/operadores/fontes/limiares. O relatório f33758e contém seis sobreviventes estáticos: quatro displayNames e duas funções forwardRef de DialogOverlay/DialogTitle. As novas provas de browser devem revalidá-los; a ferramenta não deteta automaticamente adição de testes para estáticos. Preferir esta análise integral clara a uma cadeia de recortes com falhas de score intermédias. Não repetir backend/modelos. Depois do epoch comprovado, restaurar incremental normal com seed completo atual e ambiente visual verificado.

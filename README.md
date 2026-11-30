@@ -1,5 +1,15 @@
 # Bíblia App
 
+Assistente2026-11-28: abre o estudo e usa **Assistente IA → Pergunta sobre o estudo → Perguntar ao estudo**. O campo funciona também para livros inteiros, com resposta/citações e o mesmo serviço gratuito, sem regenerar o estudo. Perguntas e rascunho conservam-se na sessão ao mudar de layout. [Contrato](docs/sprints/S10/T011_STUDY_QUESTIONS_SPEC.md), [provas e limites](docs/sprints/S10/T011_TEST_REPORT.md), [guia](docs/operations/USER_ACTIONS.md#perguntar-ao-assistente). Sem agy; outras páginas ficaram fora da prioridade por instrução posterior.
+
+Correção2026-11-28: [autoria documentada dos66livros](docs/sprints/S10/T010_AUTHORSHIP_SPEC.md). «Quem escreveu?» usa um catálogo local com fontes, identificando Moisés como autoria tradicional de Números e distinguindo autoria desconhecida/coletiva. Atualizar a página e reabrir um estudo guardado aplica a informação revista sem nova geração nem alteração do documento histórico. [Validação e limites](docs/sprints/S10/T010_TEST_REPORT.md).
+
+Prioridade2026-11-28: [estudo estruturado de livro inteiro](docs/sprints/S10/T009_BOOK_STUDY_SPEC.md). Em **Estudo Estruturado**, selecionar o livro, **Todos os capítulos** e **Gerar Estudo**. O novo percurso usa todos os capítulos/versículos, apresenta seis respostas, plano de leitura e citações capítulo:versículo; conserva o livro completo no estudo guardado. [Validação e limites](docs/sprints/S10/T009_TEST_REPORT.md). Os incrementos anteriores abaixo mantêm os seus próprios estados.
+
+Em validação2026-11-26: [estudo pelas seis perguntas](docs/sprints/S10/T008_STUDY_SPEC.md), com respostas em português e base bíblica consultável. O candidato local foi reprovado; a [integração externa exclusivamente gratuita](docs/sprints/S10/T008_FREE_PROVIDER_SPEC.md) usa chave privada configurada por `npm.cmd run configure:study`. Estudos anteriores conservam as versões. [Resultados efetivamente comprovados](docs/sprints/S10/T008_TEST_REPORT.md).
+
+Também podes executar **`npm run dev` dentro de `backend`** para iniciar backend e frontend juntos. No PowerShell, usa `npm.cmd run dev` se a política de execução bloquear `npm.ps1`.
+
 Para arrancar a aplicação completa neste PC: executar **`npm.cmd run dev` na raiz deste repositório** e abrir **http://127.0.0.1:5173** quando aparecer `Bíblia App pronta`. API, frontend, verificação da IA e serviços locais existentes são coordenados pelo comando. [Passos e limites](docs/operations/DEV_STARTUP.md); [a tua parte](docs/operations/USER_ACTIONS.md).
 
 Atualização2026-11-06: execução técnica [S10-T006](docs/sprints/S10/T006_REVIEW_PLAN.md) concluída, com agy coordenada pelo Codex. [CI42268953701 PASS](https://github.com/victorlanga348/Bible/actions/runs/42268953701):351testes, cobertura99,89%/95,66%, mutação global86,02247191011236%, zeroNoCoverage/RuntimeError e inventário35fontes auditado. [Tudo o que tens de fazer](docs/operations/USER_ACTIONS.md), [provas e limites](docs/sprints/S10/T006_TEST_REPORT.md). Google pessoal continua adiado; IA mantém perfil extrativo local. Restante histórico abaixo não substitui estes resultados.
@@ -17,3 +27,5 @@ Para usar, seguir [instalação, arranque e token](backend/README.md). API em127
 Corpus autêntico Bíblia Livre/porbr2018:66livros1189capítulos31102versículos, atribuição/CC BY4.0 conservadas. IA usa quatro parágrafos de Josefo/Whiston e seleciona no máximo uma frase inglesa; também pode declarar evidência insuficiente. As respostas são atribuídas à fonte, com limitações explícitas. Direitos e avaliação cobrem uso pessoal local; frontend, OAuth e serviço remoto/público permanecem fora deste ciclo.
 
 [Documentação](docs/README.md), [sprints](docs/sprints/README.md), [estado breve](docs/megabrain/agent-context/project-state.md), [arquitetura](docs/architecture/README.md), [sete gates](docs/quality/quality-gates.md), [AGENTS](AGENTS.md). Branch de entrega feat/biblia-backend; main preservada.
+
+Integra??o das branches e testes ainda necess?rios para encerrar o projeto: [relat?rio de entrega](docs/sprints/S10/BRANCH_INTEGRATION_REPORT.md).

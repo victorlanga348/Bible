@@ -8,7 +8,10 @@
 | S10-T004 | Ampliação local viável de geração e fontes | DONE | T003 DONE; T004_AI_SPEC; T004_TEST_REPORT; perfil local-extractive-v1; proveniência Josefo autêntica; abstenção estrita comprovada |
 | S10-T005 | Gates, revisão e publicação da branch | DONE | T001–T004 DONE; sete quality gates conferidos; auditoria check-completion-docs PASS; revisão final em REVIEW.md |
 | S10-T006 | Vistoria conjunta e conclusão verificável | DONE | CI42268953701/d3e4438 PASS351testes/86,02247191011236%; inventário35fontes, integrações reais e arranque único conferidos; sete gates e auditoria documental PASS; encerramento delegado |
-
-| S10-T007 | Cadastro e entrada por conta própria | IN_PROGRESS | Pedido explícito do utilizador; T007_ACCOUNT_SPEC; contas persistidas, sessão existente e validação em curso |
+| S10-T007 | Cadastro e entrada por conta própria | READY | Retoma dos gates pendentes após prioridade explícita T008 em2026-11-26; implementação/alterações existentes preservadas; T007_ACCOUNT_SPEC/T007_TEST_REPORT |
+| S10-T008 | Estudo bíblico pelas seis perguntas | READY | Preservada sem fecho; prioridade explícita de livro inteiro S10-T009 em2026-11-28 |
+| S10-T009 | Estudo estruturado de livro inteiro | READY | Funcionalidade66livros confirmada; mutação final pendente; prioridade posterior T010; agy interrompida por ordem do utilizador |
+| S10-T010 | Autoria correta e documentada nos66livros | READY | Implementação e provas funcionais PASS; mutação final PENDING sem fecho técnico; prioridade posterior T011, Codex sem agy |
+| S10-T011 | Perguntas funcionais no assistente de estudo | IN_PROGRESS | Campo visível para passagem/livro; API e IA real gratuitas verificadas; perguntas por estudo/versão na sessão; T011_STUDY_QUESTIONS_SPEC/T011_TEST_REPORT; investigação de outras páginas cancelada |
 
 Uma tarefa de cada vez. Priorizar integração existente antes de alterar IA. Falha de infraestrutura não é RED e nenhuma ausência de prova se torna PASS.

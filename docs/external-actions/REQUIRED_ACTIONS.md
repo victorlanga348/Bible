@@ -1,5 +1,15 @@
 # Ações externas necessárias
 
+## EXT-008 — Chave do estudo gratuito (S10-T008, 2026-11-26)
+
+Estado2026-11-26: chave guardada pelo utilizador, metadados/padrão válidos na prova agy; não pedir nova configuração. Avaliação externa iniciada e FAIL técnico: OpenRouter respondeu404 por parâmetros incompatíveis. Codex corrige o pedido e agy repete a prova. O utilizador autorizou fornecedor externo apenas sem custos. O candidato local foi reprovado por erros factuais; os resultados antigos não aprovam o novo fornecedor.
+
+Ação pessoal: criar uma chave em [OpenRouter](https://openrouter.ai/settings/keys), sem comprar créditos, e executar `npm.cmd run configure:study` na raiz do projeto. Colar a chave apenas na entrada oculta do terminal. O configurador guarda `openrouter.key` no diretório privado local `BibleAI`, com permissões restritas, sem sobrescrever ficheiro existente. Não enviar a chave no chat, em argumentos ou no frontend.
+
+Critério de desbloqueio: ficheiro privado configurado e autenticação real verificada pela agy sem expor credenciais. Codex revê depois as respostas às cinco perguntas; navegador, cobertura, mutação e fecho continuam sujeitos aos gates. O código fixa uma variante gratuita, verifica preços zero e proíbe fallback pago. Quotas ou indisponibilidade não autorizam pagamentos. [Contrato](../sprints/S10/T008_FREE_PROVIDER_SPEC.md), [procedimento](../operations/USER_ACTIONS.md), [provas](../sprints/S10/T008_TEST_REPORT.md).
+
+As ações anteriores, incluindo Google pessoal adiado, mantêm os seus estados próprios.
+
 Atualização2026-11-06/S10-T006: [USER_ACTIONS](../operations/USER_ACTIONS.md) concentra as instruções exatas G01–G05 para EXT-007 (origens Google, entrada humana, saída/reentrada e relato sanitizado). Conta real continua NOT_RUN/BLOCKED por adiamento já expresso, sem novo pedido. Não há ação do utilizador para corrigir código, executar gates, coordenar agy, fazer commit/push ou contratar API paga; essas tarefas técnicas cabem ao Codex. Arranque diário e token local são instruções de uso, não novas dependências de aceite.
 
 S10-T0022026-10-30: EXT-007 inclui agora o botão Google na interface5173. No mesmo web client existente, autorizar http://127.0.0.1:5173 e http://localhost:5173 em Authorized JavaScript origins se ainda faltarem; preservar as origens backend já configuradas. Client ID é público e servido runtime pelo backend; não colocar JWT/secret em variável VITE. Provas técnicas desktop/mobile/RSA/Nest/PG passaram, sem conta Google real. O teste humano continua adiado por escolha do utilizador, sem novo convite; esta ação permanece NOT_RUN/BLOCKED e não pede token/credencial no chat. [Contrato/limites](../sprints/S10/T002_SESSION_SPEC.md). Servidor anterior de consentimento foi encerrado por pedido explícito; arranque normal documentado no README.

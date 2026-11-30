@@ -1,5 +1,21 @@
 # Guia de Operação e Ações do Utilizador — Bíblia App
 
+## Ver a autoria corrigida
+
+Atualiza a página, entra na tua conta se necessário e abre o estudo em **Histórico & Workspace**. A primeira pergunta usa a informação de autoria revista, com classificação e fontes: por exemplo, Moisés como autor tradicional de Números. Não precisas de gerar outro estudo ou criar nova versão para corrigir essa pergunta; a leitura não consome pedidos de IA e conserva o documento histórico. A correção abrange os66livros disponíveis, distinguindo atribuições tradicionais, autores identificados, coleções e autor desconhecido. [Contrato e provas](../sprints/S10/T010_AUTHORSHIP_SPEC.md).
+
+## Estudar um livro inteiro
+
+Para estudar um livro inteiro, em **Estudo Estruturado** escolhe o livro e **Todos os capítulos**. O campo de versículos fica desativado, com apenas **Todos os versículos**, pois todos já estão incluídos. Para voltar a selecionar um versículo, escolhe um capítulo específico. A referência de livro inteiro continua a ser o código do livro; não é necessário indicar intervalos de versículos.
+
+## Perguntar ao assistente
+
+Entra na conta e abre ou gera o estudo desejado. No painel direito, escolhe **Assistente IA**, escreve no campo **Pergunta sobre o estudo** e seleciona **Perguntar ao estudo**. No telemóvel, abre o painel pelo botão **Abrir Painel Contextual de IA**. O campo também aparece antes de abrir um estudo, com a indicação do contexto necessário.
+
+As perguntas funcionam para passagens e livros inteiros; o texto é o da versão aberta, sem regenerar as seis respostas ou mudar o estudo guardado. A resposta aparece com os versículos citados; autoria usa o catálogo revisto. Perguntas/respostas e rascunho mantêm-se durante esta sessão, inclusive ao fechar/reabrir o painel ou mudar de layout; não se anuncia aqui histórico permanente de novas perguntas. Trocar estudo/versão usa contexto separado; terminar a sessão limpa o cache privado.
+
+Usa o mesmo serviço gratuito do estudo. Configuração ausente, limite temporário ou indisponibilidade são apresentados sem cobrança, fallback pago ou repetição automática; a pergunta é conservada quando o envio falha. **Cancelar pergunta** cancela a espera na interface. A pesquisa histórica em Josefo continua separada para estudos de passagens. Uma citação existente não garante a interpretação de cada frase; confere o texto apresentado. [Contrato](../sprints/S10/T011_STUDY_QUESTIONS_SPEC.md), [provas](../sprints/S10/T011_TEST_REPORT.md).
+
 ## Criar conta no próprio app
 
 1. Abre **Entrar na conta** (no telemóvel, abre o menu e escolhe **Conta e acesso**).
@@ -201,7 +217,42 @@ Teste humano G03–G04, pela ordem:
 
 ---
 
-## 6. Arquitetura da IA Atual e Expansão Futura
+## 6. Estudo pelas seis perguntas e assistência documental
+
+O incremento S10-T008 está em validação técnica; acompanhar o [relatório](../sprints/S10/T008_TEST_REPORT.md) para distinguir a implementação das provas concluídas.
+
+Configuração pessoal única do fornecedor gratuito, autorizada pelo utilizador:
+
+1. Criar uma conta gratuita no [OpenRouter](https://openrouter.ai/) e gerar uma chave em [API Keys](https://openrouter.ai/settings/keys). Não comprar créditos nem ativar um modelo pago. O código fixa `baidu/ernie-5.5-flash-preview:free`, confirma preços zero e não faz fallback para outros modelos. Se a chave já foi guardada, esta mudança de modelo não exige criar outra chave.
+2. Noutro PowerShell, na raiz deste repositório, executar `npm.cmd run configure:study`. Colar a chave no terminal e premir Enter. A entrada fica oculta; não enviar a chave no chat, colocá-la em `VITE_*` ou copiá-la para ficheiros versionados.
+3. O comando grava `openrouter.key` em `%LOCALAPPDATA%\BibleAI`, fora de Git/OneDrive, com acesso privado. Se já existir um ficheiro, preserva-o. O backend lê a chave quando pedes o estudo; não é necessário reiniciar a aplicação só por configurar a chave.
+4. Comunicar apenas «chave guardada», ou a mensagem genérica de erro, para o Codex coordenar a prova real com a agy. Ter uma chave não equivale a integração ou qualidade semântica PASS.
+
+Para estudar um versículo no novo percurso:
+
+1. Arrancar com `npm.cmd run dev` na raiz e entrar na tua conta.
+2. Abrir **Estudo Estruturado**, escrever uma referência como `JHN 3:16` e clicar **Gerar Estudo**. Em alternativa, selecionar o versículo no leitor, clicar **Estudar Passagem** e depois **Gerar Estudo**.
+3. Aguardar as seis respostas em português: quem escreveu, contexto, mensagem do texto, o que aprendes sobre Deus, sobre o ser humano e como aplicar na vida. Não repetir o clique enquanto o pedido estiver em curso.
+4. Nas respostas com citações, abrir **Ler base bíblica** para conferir os versículos usados. Se o trecho/contexto não identificar quem escreveu, a primeira resposta reconhece essa limitação, sem inventar autor nem citação. **Ler o contexto usado no estudo** mostra a janela efetivamente lida e os créditos da Bíblia Livre. Avaliar as interpretações e escolher uma aplicação concreta; podes guardar a tua reflexão em **Anotações** no painel contextual.
+5. Reabrir o estudo em **Histórico & Workspace** para consultar as respostas guardadas. Num estudo do formato anterior, clicar **Criar nova versão** para obter as seis respostas sem apagar a versão anterior.
+
+A seleção inicial admite até10versículos/6000bytesUTF-8; para um estudo longo, dividir em trechos. Se a geração falhar, a aplicação comunica a falha e permite tentar de novo; não anuncia um estudo incompleto como sucesso.
+
+Este percurso usa o fornecedor gratuito e o texto bíblico da edição admitida; exige Internet e a chave privada acima, sem contratação paga ou novo download de modelo. Só o texto bíblico, as perguntas e os créditos/licença são enviados; contas, anotações e histórico não são enviados. Se a quota/disponibilidade gratuita acabar, o pedido é interrompido sem usar um modelo pago. O modelo local inicial foi rejeitado por inventar informação e não é fallback. Contextualização textual não certifica por si só autoria, data ou factos históricos; a investigação complementar mantém a cobertura real das fontes visível.
+
+### Estudar um livro inteiro
+
+1. Em **Estudo Estruturado**, escolher o **Livro** e selecionar **Todos os capítulos**. Os versículos ficam em **Todos os versículos**; aparece **Livro completo** e a referência contém apenas o código do livro, por exemplo `PSA`.
+2. Clicar **Gerar Estudo** uma vez e aguardar. A aplicação usa todos os capítulos e versículos do livro; pode demorar alguns minutos e conserva o limite de custo zero.
+3. Ler as seis respostas e o **Plano do livro**. O plano divide a leitura em blocos consecutivos que cobrem o livro inteiro; não pretende fixar divisões literárias originais. Abrir **Ler base bíblica** para conferir as citações capítulo:versículo.
+4. Abrir **Ler o texto integral usado no estudo** e expandir qualquer capítulo, incluindo o último. O cabeçalho identifica quantos capítulos e versículos foram incluídos.
+5. Reabrir em **Histórico & Workspace** para conservar o mesmo âmbito; **Criar nova versão** num estudo de livro volta a estudar esse livro inteiro. As anotações continuam ligadas à versão. Estudos antigos criados como passagens mantêm esse âmbito: para gerar um livro a partir de um estudo antigo, voltar a selecionar **Todos os capítulos** e clicar **Gerar Estudo**.
+
+As perguntas documentais extrativas e referências cruzadas do painel lateral continuam dedicadas a passagens; a interface identifica essa limitação ao abrir um livro. Para o livro, consultar as seis respostas e referências no próprio estudo. Uma falha de geração não grava um estudo parcial nem corta capítulos para fingir sucesso. [Contrato, provas e estado dos gates](../sprints/S10/T009_TEST_REPORT.md).
+
+### Assistência documental existente
+
+O painel **Assistente IA** e as conversas documentais abaixo conservam o perfil extrativo de Josefo. Essa capacidade é distinta do estudo pelas seis perguntas.
 
 ### 6.1. IA Atual: Extrativa e Delimitada
 - **Mecanismo:** A IA implementada opera sob os perfis `local-extractive-v1` e `source-sentence-selection-v6`, integrando modelo Qwen3-1.7B Q4_K_M com embeddings de 1024 dimensões e PostgreSQL com pgvector no índice `bible_ai`.

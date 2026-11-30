@@ -1,5 +1,15 @@
 # Sprints — Backend Bíblia App
 
+Integra??o autorizada2026-11-30: todas as branches seguem para main, conservando hist?ricos e gates pendentes. [Relat?rio e testes de encerramento](S10/BRANCH_INTEGRATION_REPORT.md).
+
+Prioridade vigente2026-11-28: [S10-T011](S10/T011_STUDY_QUESTIONS_SPEC.md) IN_PROGRESS, assistente com campo de pergunta e resposta sobre a versão aberta de passagem/livro inteiro. Codex sem agy; investigação de outras páginas cancelada como prioridade. T010 READY, sem fecho dos seus gates. [Provas T011](S10/T011_TEST_REPORT.md). Registos seguintes preservam o histórico.
+
+Prioridade2026-11-28: [S10-T010](S10/T010_AUTHORSHIP_SPEC.md) IN_PROGRESS, autoria documentada nos66livros, com correção imediata da vista dos estudos guardados sem nova inferência. Codex sozinho, sem agy por instrução posterior do utilizador. T009 READY com mutação pendente, sem encerramento presumido. [Provas T010](S10/T010_TEST_REPORT.md).
+
+Atualização2026-11-26: [S10-T008](S10/T008_STUDY_SPEC.md) IN_PROGRESS por pedido de correção do estudo pelas seis perguntas; testes com agy, produção com Codex. T007 READY para retoma dos seus gates, sem fecho presumido. [Provas deste incremento](S10/T008_TEST_REPORT.md).
+
+Atualização2026-11-24: S10 reaberta apenas para [T007](S10/T007_ACCOUNT_SPEC.md), cadastro/entrada por email e remoção de token manual da interface. Estado IN_PROGRESS; [validação própria](S10/T007_TEST_REPORT.md). Os fechos anteriores abaixo são históricos.
+
 Atualização2026-11-06: S10-T006 DONE, sete gates/auditoria documental PASS na `feat/biblia-integracao`. CI42268953701 PASS/gates auditados, arranque completo `npm run dev` na raiz e guia humano verificados; autorização vigente permite encerramento/commit/push normal. [Evidências atuais](S10/T006_TEST_REPORT.md), [ações humanas](../operations/USER_ACTIONS.md). Referências anteriores à branch backend/sem agentes são históricas para esta retoma; agy foi expressamente autorizada e coordenada.
 
 Estado2026-10-29: S00–S07 DONE técnico sob autorização integral; [fecho S07](S07/T007_COMPLETION_REPORT.md), CI40900841329 oito SUCCESS/provas nativas/revisões PASS. S08 DONE técnico/T004–T007 DONE/gates/recuperação/auditoria PASS, uma tarefa por vez/sem agentes. [Retoma breve](../megabrain/agent-context/project-state.md).
@@ -16,7 +26,7 @@ Estado2026-10-29: S00–S07 DONE técnico sob autorização integral; [fecho S07
 | [S07](S07/README.md) | Referências cruzadas e workspace | DONE | S06 concluída |
 | [S08](S08/README.md) | Hardening e release | DONE | Gates/recuperação reais/auditoria final PASS; release pessoal local |
 | [S09](S09/README.md) | Frontend da Plataforma de Investigação Bíblica | DONE | S08 e autorização formal do frontend |
-| [S10](S10/README.md) | Integração da aplicação e validação real | DONE | Fonted3e4438/CI42268953701 PASS351testes/86,02247191011236%; provas reais e guia/arranque único; sete gates e auditoria documental PASS |
+| [S10](S10/README.md) | Integração da aplicação e validação real | IN_PROGRESS | Prioridade T009: estudo estruturado de livro inteiro, T009_BOOK_STUDY_SPEC/T009_TEST_REPORT; T007/T008 preservadas para retoma |
 
 Cada sprint mantém PLAN, TASKS, ACCEPTANCE_CRITERIA, TEST_REPORT e REVIEW. README da sprint é fonte do estado da sprint; TASKS dos estados das tarefas. Fontes normativas em /docs, ADRs aceites e autorização vigente do AGENTS; histórico não substitui normas/estado atual.
 

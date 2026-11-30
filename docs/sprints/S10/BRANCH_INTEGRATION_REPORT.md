@@ -1,0 +1,45 @@
+# Integração de branches e testes de encerramento — 2026-11-30
+
+## Autorização e alcance
+
+O utilizador pediu commits das alterações por tarefa nas respetivas branches, integração de todas na main e indicação dos testes para terminar o projeto. Autoriza commits, merges e push normal nesta entrega; não autoriza force push, apagar branches/stashes, publicação de serviços ou fornecedores pagos. Codex trabalha sozinho, respeitando a instrução de parar o agy de 2026-11-28. A CLI foi apenas localizada e a ajuda consultada; nenhuma delegação executada.
+
+Plano: inspecionar todas as branches/worktrees/remoto; guardar trabalho por assunto; integrar os históricos sem squash/rebase; resolver sobreposições preservando funcionalidades recentes; validar o resultado e publicar branches/main. A alternativa de cherry-pick omitiria a ancestralidade das branches; merge conserva-a. Risco principal: a branch de validação contém versões antigas dos mesmos componentes. Rever conflitos por comportamento e contrato, sem escolher um lado globalmente. Gates pendentes continuam pendentes depois do merge.
+
+## Inventário inicial e commits
+
+| Branch | Estado inicial | Tratamento |
+|---|---|---|
+| feat/biblia-integracao | cfc8140; alterações T007–T011 e arranque | Commits separados para arranque, regressões de conta e implementação interdependente T008–T011 com testes/specs; documentação operacional própria |
+| feat/biblia-integracao-validacao | bf2f8a1; alterações T004 de microbatch/probe | c311f3b guarda ensaio, testes, ADR-0013 e limites; integrar histórico exclusivo |
+| feat/biblia-backend | b31d3ce; worktree limpa | Integrar três commits exclusivos de CI/documentação Google, sem novo commit artificial |
+| feat/biblia-frontend | 5210a54; já ancestral da integração | Preservar/incluir através da ancestralidade |
+| feat/biblia-gemini-integration | 36ef3cb; já ancestral da integração | Preservar/incluir através da ancestralidade |
+| docs/s00-t001-governanca-sprints | c3fe4f2; já no histórico remoto principal | Preservar/incluir através da ancestralidade |
+| main | 593833e local, d1d25b7 remoto | Atualizar por fast-forward antes dos merges autorizados |
+
+T008–T011 alteram conjuntamente domínio, ports, gerador, API e consumidores. Esses ficheiros partilhados e os testes correspondentes são guardados juntos, identificando todos os IDs, sem inventar versões intermédias independentes. Histórico RED/GREEN mantém-se nos relatórios de cada tarefa; nenhum RED retroativo é alegado. Stashes históricos de outubro e artefactos locais reports/stryker.log são preservados e não entram nos commits. Não aplicar stashes antigos sobre a implementação atual sem revisão própria.
+
+## Verificações desta operação
+
+Ambiente: Windows/PowerShell, dependências já instaladas; comandos npm/node através de `rtk proxy`. Leituras/edições estruturadas e `git diff --check` nativos por compatibilidade, conforme ERR-0021. Nenhuma dependência instalada nem chamada externa de IA efetuada nesta operação.
+
+- Integração antes dos merges: typecheck/lint/build backend PASS; build frontend PASS; lint frontend exit0, seis avisos existentes. `npm.cmd run test:dev`:10 PASS; `npm.cmd run test:study-setup`:5 PASS.
+- Branch de validação: typecheck PASS; `npm.cmd run test -- --selectProjects unit --testPathPatterns=native-runtime`:34 testes/2 suites PASS; `node --test scripts/ai-coverage-tooling.test.cjs`:4 PASS; `npm.cmd run test:architecture`:9 PASS.
+- Inspeção dos 119 ficheiros candidatos da integração: zero correspondências nos padrões de credenciais de alta confiança pesquisados. É verificação dirigida, sem alegar ausência universal de segredos. Configurações privadas, corpus operacional e relatórios brutos ficam fora do Git.
+- Resultado dos merges, verificações finais e push: pendentes na preparação deste documento; completar antes da entrega.
+
+## Testes necessários para encerramento técnico
+
+Executar contra a revisão integrada, com PostgreSQL de teste independente e identidade confirmada antes de qualquer migração/limpeza. Não apontar suites para desenvolvimento. Conservar logs, cobertura, relatório bruto de mutação e revisão de sobreviventes. Scripts reais dos package.json; não reutilizar PASS de fontes alteradas.
+
+1. **Regressão e estática:** na raiz `npm.cmd run test:dev` e `npm.cmd run test:study-setup`; backend `npm.cmd run typecheck`, `npm.cmd run lint`, `npm.cmd run build`, `npm.cmd run test:architecture` e `npm.cmd run test:tooling`; frontend `npm.cmd run build`, `npm.cmd run lint` e `npm.cmd run test:tooling`.
+2. **Integração e cobertura:** preparar migrações existentes com backend `npm.cmd run db:migrate:test` e, quando aplicável ao índice separado, `npm.cmd run db:migrate:ai:test`; depois backend `npm.cmd run test:coverage` e frontend `npm.cmd run test:coverage -- --maxWorkers=1`. Exigir linhas>=90%, ramos>=85%, nenhuma suite obrigatória falhada/bloqueada. Backend inclui PostgreSQL/Nest/Supertest e aceitação do corpus dos66livros. Corpus/modelos devem ser os admitidos, sem substituições inventadas.
+3. **Mutação atual:** backend `npm.cmd run test:mutation` ou as partições existentes do workflow, com merge e gate IA quando aplicáveis; frontend `npm.cmd run test:mutation:ci`. Exigir score bruto>85%, inventário completo e análise de sobreviventes. Os perfis dirigidos de contas/autoria ajudam no diagnóstico, mas não substituem os gates globais. Não executar suites de mutação concorrentes sobre a mesma base local.
+4. **Navegador desktop/mobile:** frontend `npm.cmd run test:e2e`; percursos reais de estudo configurados em `playwright.study.config.ts` são separados e podem consumir a quota gratuita. Confirmar cadastro/login/logout, isolamento entre contas, passagem, livro inteiro curto e longo, seis respostas, autoria/fontes, revisão, perguntas/citações e persistência. Confirmar ainda notas/CAS, favoritos, histórico, fontes, conversas/cancelamento e recuperação após erro. Recarregar/reabrir e alternar layout móvel sem perder o estado previsto; conferir teclado/foco, contraste, scroll e ausência de overflow.
+5. **IA e semântica:** rever amostras reais do estudo de passagem/livro e perguntas, incluindo Números36:13 e autoria desconhecida/coletiva. Conferir literalmente citações no texto fornecido, autoria na bibliografia e ausência de afirmações sem suporte; declarar insuficiência quando necessário. Fornecedor gratuito pode devolver quota/indisponibilidade: isso não é PASS e não autoriza fallback pago. Para o ensaio local T004, backend `npm.cmd run test:ai:coverage:probe` é diagnóstico R01; somente `npm.cmd run test:ai:coverage:native` completo R01/E01–E05 e revisão semântica podem aprovar a mudança. Um modelo por vez, sem alterar budgets ou remover casos difíceis.
+6. **Operação e documentos:** arranque único `npm.cmd run dev`, HMR e encerramento apenas dos processos próprios; backup/restauro conforme runbooks; identidade dos bancos e migrações; auditoria de links/requisitos/contratos/ADRs/README e relatório dos sete gates. Google pessoal continua adiado por decisão anterior e não é solicitado novamente nesta entrega; se for incluído no aceite final, exige prova humana própria.
+
+T007–T011 e a reabertura T004 não passam a DONE por estarem na main. A revisão final deve distinguir integrações reais, doubles técnicos, replay de UI e avaliações semânticas, com PASS/FAIL/BLOCKED/NOT_RUN por execução. Cobertura dirigida histórica não é cobertura global atual.
+
+Pergunta de auditoria: **Existe alguma alteração no projeto que não esteja refletida em /docs ou no README?** Conferir o inventário acima e os conflitos resolvidos na revisão final; não presumir encerramento por autorização de merge.

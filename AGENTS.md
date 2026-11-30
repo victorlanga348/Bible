@@ -1,5 +1,9 @@
 # Instruções operacionais — Bíblia App
 
+## Integração de branches autorizada — 2026-11-30
+
+Pedido explícito do utilizador: guardar as alterações por tarefa nas respetivas branches e integrar todas na `main`, incluindo push normal. Esta autorização substitui as restrições históricas de não alterar/mergear a main para esta entrega. Preservar históricos, stashes, segredos, dados e serviços existentes; sem force push. A instrução posterior de 2026-11-28 para parar o agy permanece: Codex trabalha sozinho. Integração Git não significa DONE técnico: gates pendentes e testes de encerramento devem ser identificados no relatório de integração.
+
 ## Retoma autorizada — 2026-11-06
 
 Estado: DONE técnico; sete gates aplicáveis e auditoria documental PASS. Execução técnica S10-T006 concluída emd3e4438; CI42268953701 PASS351testes/47ficheiros, cobertura99,89%/95,66%, mutação global86,02247191011236%, zeroNoCoverage/RuntimeError.35fontes/3037mutantes reinstrumentados;311sobreviventes revistos sem exclusão. [Provas](docs/sprints/S10/T006_TEST_REPORT.md).
