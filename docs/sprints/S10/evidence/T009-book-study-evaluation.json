@@ -1,0 +1,605 @@
+{
+  "task": "S10-T009",
+  "executedBy": "Codex",
+  "startedAt": "2026-11-28T11:52:17.099Z",
+  "completedAt": "2026-11-28T11:52:49.383Z",
+  "canonicalSnapshotSha256": "14c2103dc8fedc80007b4c37a05f09c43926f05e8a0dc8ccd62b3443dccd0a27",
+  "modelId": "baidu/ernie-5.5-flash-preview:free",
+  "promptVersion": "whole-book-six-questions-v4",
+  "input": {
+    "book": "PSA",
+    "chapters": 150,
+    "verses": 2461,
+    "lastChapter": 150,
+    "lastVerse": 6,
+    "lastTextSha256": "dc4cb13537007a0cbbeed8577d7d6737bc4321b7c22c7847d93bb78b0ad5beb2",
+    "bytes": 335852,
+    "maximumPrice": {
+      "prompt": 0,
+      "completion": 0,
+      "request": 0
+    },
+    "fallbacks": false
+  },
+  "requests": [
+    {
+      "path": "/api/v1/models",
+      "http": 200,
+      "elapsedMs": 464
+    },
+    {
+      "path": "/api/v1/chat/completions",
+      "http": 200,
+      "elapsedMs": 3286,
+      "output": {
+        "finishReason": "stop",
+        "cost": 0,
+        "tokens": 9405,
+        "reasoningTokens": 6524
+      }
+    }
+  ],
+  "sourceCredits": {
+    "attribution": "Bíblia Livre (BLIVRE), copyright © 2018 Diego Santos, Mario Sérgio e Marco Teles. https://ebible.org/porbr2018/ . CC BY 4.0. Aviso editorial 2022-03-08; snapshot identificado pelo SHA-256 da fonte.",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "answers": [
+    {
+      "kind": "authorship",
+      "text": "O texto fornecido não identifica um único autor do conjunto; títulos atribuem salmos a Davi, Asafe, filhos de Coré, Salomão, Hemã, Etã e Moisés.",
+      "references": [
+        {
+          "chapter": 3,
+          "verse": 1
+        },
+        {
+          "chapter": 50,
+          "verse": 1
+        },
+        {
+          "chapter": 42,
+          "verse": 1
+        },
+        {
+          "chapter": 72,
+          "verse": 1
+        },
+        {
+          "chapter": 88,
+          "verse": 1
+        },
+        {
+          "chapter": 89,
+          "verse": 1
+        },
+        {
+          "chapter": 90,
+          "verse": 1
+        }
+      ]
+    },
+    {
+      "kind": "context",
+      "text": "O livro reúne orações e cânticos em contextos variados: angústia, confiança, juízo, realeza, Sião, história de Israel, lei e louvor final. A progressão vai de súplicas e instruções iniciais a memórias históricas, clamores por restauração, salmos da lei e cânticos de subida, culminando em louvor universal.",
+      "references": [
+        {
+          "chapter": 1,
+          "verse": 2
+        },
+        {
+          "chapter": 2,
+          "verse": 1
+        },
+        {
+          "chapter": 44,
+          "verse": 9
+        },
+        {
+          "chapter": 74,
+          "verse": 1
+        },
+        {
+          "chapter": 78,
+          "verse": 1
+        },
+        {
+          "chapter": 119,
+          "verse": 1
+        },
+        {
+          "chapter": 120,
+          "verse": 1
+        },
+        {
+          "chapter": 150,
+          "verse": 6
+        }
+      ]
+    },
+    {
+      "kind": "meaning",
+      "text": "A mensagem central é convidar à confiança e ao louvor a Deus, que governa, salva e julga com justiça; apresenta a vida humana diante dele, alternando lamento, confissão, instrução e celebração, e chama a meditar na lei e a louvar continuamente.",
+      "references": [
+        {
+          "chapter": 1,
+          "verse": 6
+        },
+        {
+          "chapter": 23,
+          "verse": 1
+        },
+        {
+          "chapter": 46,
+          "verse": 1
+        },
+        {
+          "chapter": 95,
+          "verse": 3
+        },
+        {
+          "chapter": 119,
+          "verse": 105
+        },
+        {
+          "chapter": 150,
+          "verse": 6
+        }
+      ]
+    },
+    {
+      "kind": "god",
+      "text": "Deus é Criador e Rei eterno, refúgio e pastor; é santo, justo e misericordioso, ouve os aflitos, perdoa, sustenta e julga as nações.",
+      "references": [
+        {
+          "chapter": 24,
+          "verse": 1
+        },
+        {
+          "chapter": 93,
+          "verse": 1
+        },
+        {
+          "chapter": 46,
+          "verse": 1
+        },
+        {
+          "chapter": 23,
+          "verse": 1
+        },
+        {
+          "chapter": 99,
+          "verse": 3
+        },
+        {
+          "chapter": 103,
+          "verse": 8
+        },
+        {
+          "chapter": 34,
+          "verse": 18
+        }
+      ]
+    },
+    {
+      "kind": "humanity",
+      "text": "Humanos louvam, oram, confiam, pecam, sofrem, são perseguidos, buscam justiça, guardam a lei, governam e se revoltam; suas vidas são breves e frágeis, mas podem ser sustentadas por Deus.",
+      "references": [
+        {
+          "chapter": 1,
+          "verse": 1
+        },
+        {
+          "chapter": 14,
+          "verse": 1
+        },
+        {
+          "chapter": 22,
+          "verse": 1
+        },
+        {
+          "chapter": 39,
+          "verse": 5
+        },
+        {
+          "chapter": 51,
+          "verse": 1
+        },
+        {
+          "chapter": 119,
+          "verse": 1
+        },
+        {
+          "chapter": 144,
+          "verse": 3
+        }
+      ]
+    },
+    {
+      "kind": "application",
+      "text": "Como reflexão pessoal, posso separar tempo para orar com honestidade, meditar na lei de Deus e louvar mesmo em dificuldade, buscando justiça e confiança.",
+      "references": [
+        {
+          "chapter": 1,
+          "verse": 2
+        },
+        {
+          "chapter": 23,
+          "verse": 4
+        },
+        {
+          "chapter": 119,
+          "verse": 105
+        },
+        {
+          "chapter": 150,
+          "verse": 6
+        }
+      ]
+    }
+  ],
+  "outline": [
+    {
+      "fromChapter": 1,
+      "toChapter": 13,
+      "title": "Lei, realeza e confiança",
+      "text": "Os salmos iniciais contrastam o justo e o perverso, celebram o Rei ungido e mostram Davi orando em perigo, confiança e louvor.",
+      "references": [
+        {
+          "chapter": 1,
+          "verse": 6
+        },
+        {
+          "chapter": 2,
+          "verse": 6
+        },
+        {
+          "chapter": 3,
+          "verse": 1
+        },
+        {
+          "chapter": 13,
+          "verse": 5
+        }
+      ]
+    },
+    {
+      "fromChapter": 14,
+      "toChapter": 26,
+      "title": "Necessidade, confiança e adoração",
+      "text": "O livro apresenta a corrupção humana, a condição do justo, o perdão e a alegria de habitar com Deus; Davi ora por livramento e louva.",
+      "references": [
+        {
+          "chapter": 14,
+          "verse": 1
+        },
+        {
+          "chapter": 15,
+          "verse": 2
+        },
+        {
+          "chapter": 16,
+          "verse": 11
+        },
+        {
+          "chapter": 23,
+          "verse": 1
+        },
+        {
+          "chapter": 26,
+          "verse": 1
+        }
+      ]
+    },
+    {
+      "fromChapter": 27,
+      "toChapter": 39,
+      "title": "Súplicas, justiça e esperança",
+      "text": "Salmos de Davi alternam pedidos de proteção, confissão e louvor; afirmam que Deus sustenta o aflito e julga os perversos.",
+      "references": [
+        {
+          "chapter": 27,
+          "verse": 1
+        },
+        {
+          "chapter": 30,
+          "verse": 5
+        },
+        {
+          "chapter": 32,
+          "verse": 5
+        },
+        {
+          "chapter": 37,
+          "verse": 39
+        }
+      ]
+    },
+    {
+      "fromChapter": 40,
+      "toChapter": 52,
+      "title": "Livramento, pecado e reino",
+      "text": "Há cânticos de gratidão, orações de Davi, filhos de Coré e Asafe; o sofrimento e a confiança em Deus aparecem junto à esperança real.",
+      "references": [
+        {
+          "chapter": 40,
+          "verse": 1
+        },
+        {
+          "chapter": 42,
+          "verse": 5
+        },
+        {
+          "chapter": 46,
+          "verse": 1
+        },
+        {
+          "chapter": 50,
+          "verse": 1
+        },
+        {
+          "chapter": 51,
+          "verse": 1
+        }
+      ]
+    },
+    {
+      "fromChapter": 53,
+      "toChapter": 65,
+      "title": "Oração em meio ao perigo",
+      "text": "Salmos atribuídos a Davi pedem socorro contra inimigos e afirmam confiança em Deus; também há louvor pela criação e pelas colheitas.",
+      "references": [
+        {
+          "chapter": 53,
+          "verse": 1
+        },
+        {
+          "chapter": 55,
+          "verse": 22
+        },
+        {
+          "chapter": 57,
+          "verse": 1
+        },
+        {
+          "chapter": 61,
+          "verse": 2
+        },
+        {
+          "chapter": 65,
+          "verse": 9
+        }
+      ]
+    },
+    {
+      "fromChapter": 66,
+      "toChapter": 78,
+      "title": "Louvor, história e instrução",
+      "text": "O conjunto louva a Deus, recorda feitos e infidelidades de Israel, e conclui com a escolha de Davi e Sião.",
+      "references": [
+        {
+          "chapter": 66,
+          "verse": 1
+        },
+        {
+          "chapter": 68,
+          "verse": 1
+        },
+        {
+          "chapter": 72,
+          "verse": 1
+        },
+        {
+          "chapter": 73,
+          "verse": 1
+        },
+        {
+          "chapter": 78,
+          "verse": 70
+        }
+      ]
+    },
+    {
+      "fromChapter": 79,
+      "toChapter": 91,
+      "title": "Ruína, restauração e proteção",
+      "text": "Asafe e outros clamam pela restauração de Israel; salmos de Moisés e de proteção contrastam a fragilidade humana com a segurança em Deus.",
+      "references": [
+        {
+          "chapter": 79,
+          "verse": 1
+        },
+        {
+          "chapter": 80,
+          "verse": 3
+        },
+        {
+          "chapter": 89,
+          "verse": 1
+        },
+        {
+          "chapter": 90,
+          "verse": 1
+        },
+        {
+          "chapter": 91,
+          "verse": 1
+        }
+      ]
+    },
+    {
+      "fromChapter": 92,
+      "toChapter": 104,
+      "title": "Reinado de Deus e louvor",
+      "text": "Salmos exaltam o SENHOR como Rei, chamam à adoração, descrevem sua bondade, criação e cuidado, e terminam em louvor.",
+      "references": [
+        {
+          "chapter": 92,
+          "verse": 1
+        },
+        {
+          "chapter": 93,
+          "verse": 1
+        },
+        {
+          "chapter": 95,
+          "verse": 3
+        },
+        {
+          "chapter": 100,
+          "verse": 3
+        },
+        {
+          "chapter": 103,
+          "verse": 8
+        },
+        {
+          "chapter": 104,
+          "verse": 24
+        }
+      ]
+    },
+    {
+      "fromChapter": 105,
+      "toChapter": 117,
+      "title": "Pacto, libertação e louvor",
+      "text": "A história do pacto com Abraão e a saída do Egito levam a ações de graças; salmos curtos chamam todas as nações a louvar.",
+      "references": [
+        {
+          "chapter": 105,
+          "verse": 8
+        },
+        {
+          "chapter": 106,
+          "verse": 1
+        },
+        {
+          "chapter": 107,
+          "verse": 1
+        },
+        {
+          "chapter": 110,
+          "verse": 1
+        },
+        {
+          "chapter": 113,
+          "verse": 1
+        },
+        {
+          "chapter": 117,
+          "verse": 1
+        }
+      ]
+    },
+    {
+      "fromChapter": 118,
+      "toChapter": 130,
+      "title": "Portas, lei e degraus",
+      "text": "O louvor pela bondade do SENHOR, o longo salmo da lei e os cânticos dos degraus orientam a vida, o perdão e a esperança.",
+      "references": [
+        {
+          "chapter": 118,
+          "verse": 1
+        },
+        {
+          "chapter": 119,
+          "verse": 1
+        },
+        {
+          "chapter": 120,
+          "verse": 1
+        },
+        {
+          "chapter": 121,
+          "verse": 1
+        },
+        {
+          "chapter": 130,
+          "verse": 1
+        }
+      ]
+    },
+    {
+      "fromChapter": 131,
+      "toChapter": 143,
+      "title": "Confiança, Sião e súplica",
+      "text": "Salmos de Davi e cânticos de Sião expressam humildade, promessa real, louvor e clamores por livramento; a memória de Jerusalém aparece no exílio.",
+      "references": [
+        {
+          "chapter": 131,
+          "verse": 1
+        },
+        {
+          "chapter": 132,
+          "verse": 1
+        },
+        {
+          "chapter": 133,
+          "verse": 1
+        },
+        {
+          "chapter": 137,
+          "verse": 1
+        },
+        {
+          "chapter": 139,
+          "verse": 1
+        },
+        {
+          "chapter": 143,
+          "verse": 1
+        }
+      ]
+    },
+    {
+      "fromChapter": 144,
+      "toChapter": 150,
+      "title": "Bênção e louvor final",
+      "text": "O livro termina com orações de Davi, exortação ao louvor e chamados universais para que tudo louve ao SENHOR.",
+      "references": [
+        {
+          "chapter": 144,
+          "verse": 1
+        },
+        {
+          "chapter": 145,
+          "verse": 1
+        },
+        {
+          "chapter": 146,
+          "verse": 1
+        },
+        {
+          "chapter": 148,
+          "verse": 1
+        },
+        {
+          "chapter": 150,
+          "verse": 6
+        }
+      ]
+    }
+  ],
+  "semanticReview": {
+    "reviewer": "Codex",
+    "evidence": "s10-t009-real-v5.json",
+    "promptVersion": "whole-book-six-questions-v4",
+    "book": "PSA",
+    "protocol": "PASS",
+    "semanticReview": "PASS for this recorded generation",
+    "input": {
+      "chapters": 150,
+      "verses": 2461,
+      "lastPosition": "PSA 150:6"
+    },
+    "checks": [
+      "Individual named attributions in the authorship answer have explicit title references; no single author of the collection is invented.",
+      "Six distinct answers address the collection beyond chapter1 and cite existing canonical positions.",
+      "The twelve reading blocks cover1..150 continuously, with citations confined to each block.",
+      "Themes of prayer, kingship, trust, confession, history, law and final praise correspond to the supplied source text.",
+      "The broken-spirit description is no longer reported as a promise received.",
+      "Application proposes personal time for prayer/reading/praise without promising outcomes."
+    ],
+    "reportedCost": 0,
+    "limits": "Manual review of the recorded output and supplied canonical text; not a guarantee of every future generation. Earlier rejected outputs remain unchanged."
+  }
+}

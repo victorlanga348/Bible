@@ -58,7 +58,7 @@ it('creates a new version with the saved version as CAS precondition and updates
   await waitFor(() => expect(screen.getByTestId('active-context')).toHaveTextContent(`${studyId}:4`));
   await screen.findByText('Versão 4 criada para GEN 1:1');
   const request = calls().find(call => call.path.endsWith('/versions'));
-  expect(request?.options?.method).toBe('POST'); expect(JSON.parse(String(request?.options?.body))).toEqual({ expectedVersion: 3 });
+  expect(request?.options?.method).toBe('POST'); expect(JSON.parse(String(request?.options?.body))).toEqual({ expectedVersion: 3, guided: true });
 });
 it('requests the saved version explicitly even when the server has a newer version', async () => {
   const original = vi.mocked(fetch).getMockImplementation()!;

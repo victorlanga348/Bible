@@ -1,0 +1,92 @@
+import type { CanonicalStudyContent, CanonicalBookContent, StudyReadingPort } from '../modules/study/application/ports';
+import type { StudyReading } from '../modules/study/domain/study';
+import { StudyGenerationUnavailableError, StudyGenerationSetupError, StudyGenerationQuotaError, StudyGenerationInputError, StudyBookCapacityError } from '../modules/study/application/errors';
+import { studyReadingContext, studyReadingMessages, studyReadingResponseFormat, decodeStudyReading } from './study-reading-prompt';
+import { z } from 'zod';
+import { bookStudyMessages, bookStudyResponseFormat, decodeBookStudy } from './book-study-prompt';
+import type { StudyQuestionContext, StudyQuestionDraft } from '../modules/study/domain/study-question';
+import { questionDraft, studyQuestionRequest } from './study-question-prompt';
+
+export const FREE_STUDY_MODEL = 'baidu/ernie-5.5-flash-preview:free';
+const zero = z.string().regex(/^0(?:\.0+)?$/);
+const freeModel = z.object({ id: z.literal(FREE_STUDY_MODEL), pricing: z.object({ prompt: zero, completion: zero, request: zero.optional() }),
+  supported_parameters: z.array(z.string()).refine(values => values.includes('response_format')), context_length: z.number().int().positive().optional() });
+const completion = z.object({
+  model: z.string().refine(value => value === FREE_STUDY_MODEL || value === FREE_STUDY_MODEL.replace(/:free$/, '')),
+  choices: z.array(z.object({ index: z.literal(0), finish_reason: z.literal('stop'), message: z.object({ role: z.literal('assistant'), content: z.string().min(1) }) })).length(1),
+  usage: z.object({ cost: z.literal(0).optional() }).optional(),
+});
+
+async function readJson(response: Response, maximum: number): Promise<unknown> {
+  if (Number(response.headers.get('content-length')) > maximum) { await response.body?.cancel(); throw new StudyGenerationUnavailableError(); }
+  const reader = response.body?.getReader();
+  if (!reader) throw new StudyGenerationUnavailableError();
+  const chunks: Uint8Array[] = []; let size = 0;
+  try {
+    for (;;) {
+      const part = await reader.read();
+      if (part.done) break;
+      size += part.value.byteLength;
+      if (size > maximum) { await reader.cancel(); throw new StudyGenerationUnavailableError(); }
+      chunks.push(part.value);
+    }
+  } finally { reader.releaseLock(); }
+  return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(Buffer.concat(chunks))) as unknown;
+}
+
+export class FreeStudyReading implements StudyReadingPort {
+  constructor(private readonly apiKey: string, private readonly send: typeof fetch = fetch) {}
+  async generate(canon: CanonicalStudyContent): Promise<StudyReading> {
+    if (!/^[A-Za-z0-9_-]{32,512}$/.test(this.apiKey)) throw new StudyGenerationSetupError();
+    const context = studyReadingContext(canon, true);
+    const content = await this.complete(studyReadingMessages(canon, context, true), studyReadingResponseFormat(context, canon.passage));
+    try { return decodeStudyReading(content, canon, context, FREE_STUDY_MODEL, 'six-questions-openrouter-v8'); }
+    catch (cause) { throw new StudyGenerationUnavailableError('Invalid study response', { cause }); }
+  }
+  async generateBook(canon: CanonicalBookContent) {
+    const content = await this.complete(bookStudyMessages(canon), bookStudyResponseFormat(canon), true);
+    try { return decodeBookStudy(content, canon, FREE_STUDY_MODEL); }
+    catch (cause) { throw new StudyGenerationUnavailableError('Invalid whole-book response', { cause }); }
+  }
+  async answer(context: StudyQuestionContext, question: string): Promise<StudyQuestionDraft> {
+    const request = studyQuestionRequest(context, question);
+    const content = await this.complete(request.messages, request.schema, context.reference.scope === 'book', 4096);
+    try { return { ...questionDraft.parse(JSON.parse(content)), modelId: FREE_STUDY_MODEL, promptVersion: 'study-question-v2' }; }
+    catch (cause) { throw new StudyGenerationUnavailableError('Invalid study question response', { cause }); }
+  }
+  private async complete(messages: { role: 'system' | 'user'; content: string }[], schema: unknown, wholeBook = false, outputTokens = wholeBook ? 16384 : 4096): Promise<string> {
+    if (!/^[A-Za-z0-9_-]{32,512}$/.test(this.apiKey)) throw new StudyGenerationSetupError();
+    if (wholeBook && Buffer.byteLength(JSON.stringify(messages), 'utf8') > 1000000) throw new StudyBookCapacityError();
+    try {
+      const modelsResponse = await this.send('https://openrouter.ai/api/v1/models', {
+        method: 'GET', redirect: 'error', signal: AbortSignal.timeout(90000), headers: { Accept: 'application/json' },
+      });
+      if (!modelsResponse.ok) { await modelsResponse.body?.cancel(); throw new StudyGenerationUnavailableError(); }
+      const catalog = z.object({ data: z.array(z.object({ id: z.string() }).passthrough()) }).parse(await readJson(modelsResponse, 8388608));
+      const model = freeModel.parse(catalog.data.find(model => model.id === FREE_STUDY_MODEL));
+      const request = JSON.stringify({ model: FREE_STUDY_MODEL, messages,
+        temperature: 0.2, max_tokens: outputTokens, reasoning: { effort: 'low', exclude: true },
+        response_format: model.supported_parameters.includes('structured_outputs') ? schema : { type: 'json_object' },
+        provider: { max_price: { prompt: 0, completion: 0, request: 0 }, require_parameters: true, allow_fallbacks: false },
+      });
+      if (wholeBook && (Buffer.byteLength(request, 'utf8') > 1000000 || !model.context_length || Buffer.byteLength(request, 'utf8') + outputTokens > model.context_length)) throw new StudyBookCapacityError();
+      const response = await this.send('https://openrouter.ai/api/v1/chat/completions', {
+        method: 'POST', redirect: 'error', signal: AbortSignal.timeout(wholeBook ? 180000 : 90000),
+        headers: { Authorization: `Bearer ${this.apiKey}`, 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: request,
+      });
+      if (!response.ok) {
+        await response.body?.cancel();
+        if (response.status === 401 || response.status === 403) throw new StudyGenerationSetupError();
+        if (response.status === 402 || response.status === 429) throw new StudyGenerationQuotaError();
+        throw new StudyGenerationUnavailableError();
+      }
+      const result = completion.parse(await readJson(response, 131072));
+      return result.choices[0]!.message.content;
+    } catch (cause) {
+      if (cause instanceof StudyGenerationSetupError || cause instanceof StudyGenerationQuotaError || cause instanceof StudyGenerationInputError) throw cause;
+      // Upstream messages/headers may contain credentials; only our generic error crosses the boundary.
+      throw new StudyGenerationUnavailableError('Free study generation unavailable', { cause });
+    }
+  }
+}

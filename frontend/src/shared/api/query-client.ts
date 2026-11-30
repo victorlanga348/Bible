@@ -37,6 +37,7 @@ export const queryKeys = {
   },
   studies: {
     detail: (studyId: string, version?: number) => ['studies', 'detail', studyId, { version }] as const,
+    questions: (studyId: string, version: number) => ['studies', 'questions', studyId, { version }] as const,
   },
   workspace: {
     studies: (cursor?: string | null) => ['workspace', 'studies', { cursor }] as const,

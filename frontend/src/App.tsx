@@ -14,7 +14,7 @@ import { ContextPanel } from './features/assistant/context-panel';
 export function AppContent() {
   const [activeTab, setActiveTab] = useState<NavTab>('reader');
   const [activeStudyReference, setActiveStudyReference] = useState<string>('GEN 1:1-3');
-  const [activeStudy, setActiveStudy] = useState<{ id: string; version: number } | null>(null);
+  const [activeStudy, setActiveStudy] = useState<{ id: string; version: number; scope?: 'book' } | null>(null);
   const [selectedStudy, setSelectedStudy] = useState<{ id: string; version: number } | null>(null);
   const [readerTarget, setReaderTarget] = useState<string>();
   const [isContextOpen, setIsContextOpen] = useState(() => !window.matchMedia('(max-width: 1023px)').matches);
@@ -42,7 +42,7 @@ export function AppContent() {
 
   const handleStudyChange = useCallback((s: import('./shared/api/contracts').StudyViewDto | null) => {
     if (!s) { setActiveStudy(null); return; }
-    setActiveStudy({ id: s.id, version: s.version });
+    setActiveStudy({ id: s.id, version: s.version, ...(s.reference.scope ? { scope: s.reference.scope } : {}) });
     setSelectedStudy({ id: s.id, version: s.version });
     if (s.reference?.normalized) {
       setActiveStudyReference(s.reference.normalized);
@@ -71,8 +71,10 @@ export function AppContent() {
         <ContextPanel
           activeStudyId={activeStudy?.id}
           activeStudyVersion={activeStudy?.version}
+          activeStudyScope={activeStudy?.scope}
           activeReference={activeStudyReference}
           onNavigateToPassage={handleNavigatePassage}
+          onOpenHistory={() => setActiveTab('history')}
         />
       }
     >

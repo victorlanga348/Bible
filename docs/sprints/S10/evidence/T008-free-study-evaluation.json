@@ -1,0 +1,889 @@
+{
+  "executedBy": "agy CLI",
+  "reviewedBy": "Codex",
+  "startedAt": "2026-11-26T19:01:05.741Z",
+  "completedAt": "2026-11-26T19:01:30.654Z",
+  "protocol": "PASS",
+  "semanticReview": "PASS for the four recorded cases",
+  "model": "baidu/ernie-5.5-flash-preview:free",
+  "reviewMethod": "Compared all twenty answers to the provided canonical chapter: names, chronology, claims about God and humanity, selected-verse focus, and one concrete personal application. Earlier failed candidates remain in T008_TEST_REPORT.",
+  "limits": "This evaluation covers these four cases. It does not guarantee correctness or availability for every future request. The small generic caveat in the MAT 5:9 answer about God is a stylistic limitation; the answer now provides supported information instead of claiming absence.",
+  "sources": [
+    {
+      "path": "backend/src/infrastructure/free-study-reading.ts",
+      "sha256": "dc9ee51e743f2950136d52ecd352fa93702923076a34b5f072ad6be10020ba78"
+    },
+    {
+      "path": "backend/src/infrastructure/study-reading-prompt.ts",
+      "sha256": "2e8e57611c050e472ebc5f4d12f7c83891ca5aaffdfcd1a9e858c774c854f1a8"
+    },
+    {
+      "path": "backend/src/infrastructure/study-reading.module.ts",
+      "sha256": "9611f340aba1444ce5848bcb93ae8b00d986b6dd44278e01da381bf051cd4d4b"
+    },
+    {
+      "path": "backend/src/modules/study/domain/study.ts",
+      "sha256": "b217389d6090e7510952b5581643e974ddac1c763ea5b9951abbc32e1c95efbc"
+    },
+    {
+      "path": "backend/src/modules/study/application/generate-structured-study.ts",
+      "sha256": "0632c5882d4be84d1664fcfc833dcb7ca8415978e01563b45387a2d3e6562967"
+    }
+  ],
+  "cases": [
+    {
+      "reference": "EST 1:1",
+      "elapsedMs": 5402,
+      "model": "baidu/ernie-5.5-flash-preview:free",
+      "usageCost": 0,
+      "selectedVerses": [
+        {
+          "number": 1,
+          "text": "E aconteceu nos dias de Assuero (o Assuero que reinou desde a Índia até Cuxe sobre cento e vinte e sete províncias), "
+        }
+      ],
+      "reading": {
+        "modelId": "baidu/ernie-5.5-flash-preview:free",
+        "promptVersion": "five-questions-openrouter-v6",
+        "context": {
+          "verses": [
+            {
+              "number": 1,
+              "text": "E aconteceu nos dias de Assuero (o Assuero que reinou desde a Índia até Cuxe sobre cento e vinte e sete províncias), "
+            },
+            {
+              "number": 2,
+              "text": "Que naqueles dias, quando o rei Assuero se sentou sobre o trono de seu reino, na fortaleza de Susã, "
+            },
+            {
+              "number": 3,
+              "text": "No terceiro ano de seu reinado, ele fez um banquete a todos seus príncipes e a seus servos, tendo diante dele o exército de Pérsia e da Média, os maiorais e os governadores das províncias, "
+            },
+            {
+              "number": 4,
+              "text": "Para mostrar as riquezas da glória de seu reino, e o esplendor de sua majestosa grandeza, por muitos dias: cento e oitenta dias. "
+            },
+            {
+              "number": 5,
+              "text": "E acabados aqueles dias, o rei fez um banquete a todo o povo que se achava na fortaleza de Susã, desde o maior até o menor, durante sete dias, no pátio do jardim do palácio real. "
+            },
+            {
+              "number": 6,
+              "text": "As cortinas eram de linho branco e azul celeste, amarradas com cordões de linho fino e púrpura, argolas de prata e colunas de mármore; os leitos eram de ouro e de prata, sobre um piso de pórfiro , mármore, madrepérola e pedras preciosas. "
+            },
+            {
+              "number": 7,
+              "text": "E dava-se de beber em taças de ouro, e as taças eram diferentes umas das outras; e havia muito vinho real, conforme a generosidade do rei. "
+            },
+            {
+              "number": 8,
+              "text": "E de acordo com a lei, a bebida era sem restrições; porque assim o rei tinha mandado a todos os oficiais de sua casa; que fizessem conforme a vontade de cada um. "
+            },
+            {
+              "number": 9,
+              "text": "Também a rainha Vasti fez banquete para as mulheres, na casa real do rei Assuero. "
+            },
+            {
+              "number": 10,
+              "text": "No sétimo dia, quando o coração do rei estava alegre do vinho, mandou a Meumã, Bizta, Harbona, Bigtá, Abagta, Zetar, e Carcas, sete eunucos que serviam diante do rei Assuero, "
+            },
+            {
+              "number": 11,
+              "text": "Que trouxessem à rainha Vasti com a coroa real diante do rei, para mostrar aos povos e aos príncipes sua beleza; pois ela tinha linda aparência. "
+            },
+            {
+              "number": 12,
+              "text": "Porém a rainha Vasti recusou vir à ordem do rei por meio dos eunucos; por isso o rei se enfureceu muito, e sua ira se acendeu nele. "
+            },
+            {
+              "number": 13,
+              "text": "Então o rei perguntou aos sábios que entendiam dos tempos (porque assim era o costume do rei para com todos os que sabiam a lei e o direito; "
+            },
+            {
+              "number": 14,
+              "text": "E os mais próximos dele eram Carsena, Setar, Adamata, Társis, Meres, Marsena, e Memucã, sete príncipes da Pérsia e da Média, que viam o rosto do rei, e se sentavam nas posições principais do reino) "
+            },
+            {
+              "number": 15,
+              "text": "O que se devia fazer segundo a lei com a rainha Vasti, por não ter cumprido a ordem do rei Assuero por meio dos eunucos. "
+            },
+            {
+              "number": 16,
+              "text": "Então Memucã disse na presença do rei e dos príncipes: A rainha Vasti pecou não somente contra o rei, mas também contra todos os príncipes, e contra todos os povos que há em todas as províncias do rei Assuero. "
+            },
+            {
+              "number": 17,
+              "text": "Pois o que a rainha fez será notícia a todas as mulheres, de modo que desprezarão seus maridos em seus olhos, quando lhes for dito: O rei Assuero mandou trazer diante de si à rainha Vasti, porém ela não veio. "
+            },
+            {
+              "number": 18,
+              "text": "Então neste dia as princesas da Pérsia e da Média dirão o mesmo a todos os príncipes do rei, quando ouvirem o que a rainha fez; e assim haverá muito desprezo e indignação. "
+            },
+            {
+              "number": 19,
+              "text": "Se for do agrado do rei, seja feito de sua parte um mandamento real, e escreva-se nas leis da Pérsia e da Média, e que não se possa revogar: que Vasti nunca mais venha diante do rei Assuero; e o reino dela seja dado a outra que seja melhor que ela. "
+            },
+            {
+              "number": 20,
+              "text": "E quando o mandamento que o rei ordenar for ouvido em todo o seu reino (ainda que seja grande), todas as mulheres darão honra a seus maridos, desde o maior até o menor. "
+            },
+            {
+              "number": 21,
+              "text": "E esta palavra foi do agrado dos olhos do rei e dos príncipes, e o rei fez conforme o que Memucã havia dito; "
+            },
+            {
+              "number": 22,
+              "text": "Então enviou cartas a todas a províncias do rei, a cada província segundo sua escrita, e a cada povo segundo sua língua, que todo homem fosse senhor em sua casa, e falasse isto conforme a língua de cada povo. "
+            }
+          ],
+          "attribution": "Bíblia Livre (BLIVRE), copyright © 2018 Diego Santos, Mario Sérgio e Marco Teles. https://ebible.org/porbr2018/ . CC BY 4.0. Aviso editorial 2022-03-08; snapshot identificado pelo SHA-256 da fonte.",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "answers": [
+          {
+            "kind": "context",
+            "text": "O versículo situa a passagem no tempo em que Assuero reinava, desde a Índia até Cuxe, sobre cento e vinte e sete províncias. O contexto imediato mostra esse rei sentado no trono do seu reino, na fortaleza de Susã, e oferecendo um banquete aos príncipes e servos no terceiro ano do seu reinado.",
+            "verseNumbers": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "kind": "meaning",
+            "text": "O texto apresenta o cenário em que os acontecimentos ocorrem: nos dias de Assuero, um rei cujo domínio ia desde a Índia até Cuxe e abrangia cento e vinte e sete províncias. A frase introdutória delimita o tempo e identifica o rei e a extensão do seu governo.",
+            "verseNumbers": [
+              1
+            ]
+          },
+          {
+            "kind": "god",
+            "text": "Este trecho não descreve explicitamente Deus.",
+            "verseNumbers": [
+              1
+            ]
+          },
+          {
+            "kind": "humanity",
+            "text": "Aparece Assuero, um homem que reina sobre cento e vinte e sete províncias, de um território que vai da Índia a Cuxe. O contexto acrescenta que ele se senta sobre o trono do seu reino, na fortaleza de Susã, e faz um banquete aos seus príncipes e servos, com o exército diante dele.",
+            "verseNumbers": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "kind": "application",
+            "text": "Como reflexão pessoal, posso hoje reservar dez minutos para escrever numa folha quais são as responsabilidades que estão sob os meus cuidados, à semelhança do alcance de domínio descrito no texto.",
+            "verseNumbers": [
+              1
+            ]
+          }
+        ]
+      },
+      "review": {
+        "fiveQuestions": "PASS",
+        "groundingAndChronology": "PASS",
+        "selectedFocus": "PASS",
+        "personalAction": "PASS",
+        "providerCost": "PASS: zero"
+      }
+    },
+    {
+      "reference": "MAT 5:9",
+      "elapsedMs": 5028,
+      "model": "baidu/ernie-5.5-flash-preview:free",
+      "usageCost": 0,
+      "selectedVerses": [
+        {
+          "number": 9,
+          "text": "Benditos são os pacíficos, porque eles serão chamados filhos de Deus. "
+        }
+      ],
+      "reading": {
+        "modelId": "baidu/ernie-5.5-flash-preview:free",
+        "promptVersion": "five-questions-openrouter-v6",
+        "context": {
+          "verses": [
+            {
+              "number": 1,
+              "text": "E quando Jesus viu as multidões, subiu a um monte; e sentando-se, achegaram-se a ele os seus discípulos. "
+            },
+            {
+              "number": 2,
+              "text": "Então ele abriu sua boca e lhes ensinou, dizendo: "
+            },
+            {
+              "number": 3,
+              "text": "Benditos são os humildes de espírito, porque deles é o Reino dos céus. "
+            },
+            {
+              "number": 4,
+              "text": "Benditos são os que choram, porque eles serão consolados. "
+            },
+            {
+              "number": 5,
+              "text": "Benditos são os mansos, porque eles herdarão a terra. "
+            },
+            {
+              "number": 6,
+              "text": "Benditos são os que têm fome e sede de justiça, porque eles serão saciados. "
+            },
+            {
+              "number": 7,
+              "text": "Benditos são os misericordiosos, porque eles alcançarão misericórdia. "
+            },
+            {
+              "number": 8,
+              "text": "Benditos são os limpos de coração, porque eles verão a Deus. "
+            },
+            {
+              "number": 9,
+              "text": "Benditos são os pacíficos, porque eles serão chamados filhos de Deus. "
+            },
+            {
+              "number": 10,
+              "text": "Benditos são os que sofrem perseguição por causa da justiça, porque deles é o Reino dos céus. "
+            },
+            {
+              "number": 11,
+              "text": "Benditos sois vós, quando vos insultarem, perseguirem, e mentirem, falando contra vós todo mal por minha causa. "
+            },
+            {
+              "number": 12,
+              "text": "Jubilai e alegrai-vos, porque grande é vossa recompensa nos céus; pois assim perseguiram aos profetas que foram antes de vós. "
+            },
+            {
+              "number": 13,
+              "text": "Vós sois o sal da terra; mas se o sal perder seu sabor, com que se salgará? Para nada mais presta, a não ser para se lançar fora, e ser pisado pelas pessoas. "
+            },
+            {
+              "number": 14,
+              "text": "Vós sois a luz do mundo; não se pode esconder uma cidade fundada sobre o monte; "
+            },
+            {
+              "number": 15,
+              "text": "Nem se acende a lâmpada para se pôr debaixo de um cesto, mas sim na luminária, e ilumina a todos quantos estão na casa. "
+            },
+            {
+              "number": 16,
+              "text": "Assim brilhe vossa luz diante das pessoas, para que vejam vossas boas obras, e glorifiquem ao vosso Pai, que está nos céus. "
+            },
+            {
+              "number": 17,
+              "text": "Não penseis que vim para revogar a Lei ou os Profetas; não vim para revogar, mas sim para cumprir. "
+            },
+            {
+              "number": 18,
+              "text": "Porque em verdade vos digo que, até que o céu e a terra passem, nem um jota nem um til passará da Lei até que tudo se cumpra. "
+            },
+            {
+              "number": 19,
+              "text": "Portanto qualquer um que desobedecer a um destes menores mandamentos, e assim ensinar às pessoas, será chamado o menor no Reino dos céus; porém qualquer que os cumprir e ensinar, esse será chamado grande no Reino dos céus. "
+            },
+            {
+              "number": 20,
+              "text": "Porque eu vos digo que se a vossa justiça não for maior que a dos escribas e dos fariseus, de maneira nenhuma entrareis no Reino dos céus. "
+            },
+            {
+              "number": 21,
+              "text": "Ouvistes o que foi dito aos antigos: “Não cometerás homicídio”; “mas qualquer um que cometer homicídio será réu do julgamento”. "
+            },
+            {
+              "number": 22,
+              "text": "Porém eu vos digo que qualquer um que se irar contra seu irmão sem razão será réu do julgamento. E qualquer um que disser a seu irmão: “Idiota!” será réu do tribunal. E qualquer que lhe disser: “Louco!” será réu do fogo do inferno. "
+            },
+            {
+              "number": 23,
+              "text": "Portanto, se trouxeres tua oferta ao altar, e ali te lembrares que teu irmão tem algo contra ti, "
+            },
+            {
+              "number": 24,
+              "text": "Deixa ali tua oferta diante do altar e vai primeiro reconciliar-te com teu irmão, e então vem oferecer a tua oferta. "
+            },
+            {
+              "number": 25,
+              "text": "Faze acordo depressa com teu adversário, enquanto estás com ele no caminho, para não acontecer que o adversário te entregue ao juiz, e o juiz te entregue ao oficial, e te lancem na prisão. "
+            },
+            {
+              "number": 26,
+              "text": "Em verdade te digo que não sairás dali enquanto não pagares a última moeda. "
+            },
+            {
+              "number": 27,
+              "text": "Ouvistes o que foi dito aos antigos: “Não adulterarás”. "
+            },
+            {
+              "number": 28,
+              "text": "Porém eu vos digo que qualquer um que olhar para uma mulher para a cobiçar, em seu coração já adulterou com ela. "
+            },
+            {
+              "number": 29,
+              "text": "Se o teu olho direito te faz pecar, arranca-o e lança-o de ti; porque é melhor para ti que um dos teus membros se perca do que o teu corpo todo seja lançado no inferno. "
+            },
+            {
+              "number": 30,
+              "text": "E se a tua mão direita te faz pecar, corta-a e lança-a de ti; porque é melhor para ti que um dos teus membros se perca do que o teu corpo todo seja lançado no inferno. "
+            },
+            {
+              "number": 31,
+              "text": "Também foi dito: “Qualquer um que se divorciar de sua mulher, dê a ela carta de divórcio. "
+            },
+            {
+              "number": 32,
+              "text": "Porém eu vos digo que qualquer um que se divorciar de sua mulher, a menos que seja por causa de pecado sexual, faz com que ela adultere; e qualquer um que se casar com a divorciada comete adultério. "
+            },
+            {
+              "number": 33,
+              "text": "Também ouvistes que foi dito aos antigos: “Não jurarás falsamente”, “mas cumprirás ao Senhor os teus juramentos”. "
+            },
+            {
+              "number": 34,
+              "text": "Porém eu vos digo que de maneira nenhuma jureis; nem pelo céu, porque é o trono de Deus; "
+            },
+            {
+              "number": 35,
+              "text": "Nem pela terra, porque é o suporte de seus pés; nem por Jerusalém, porque é a cidade do grande Rei. "
+            },
+            {
+              "number": 36,
+              "text": "Nem por tua cabeça jurarás, pois nem sequer um cabelo podes tornar branco ou preto. "
+            },
+            {
+              "number": 37,
+              "text": "Mas seja vosso falar: “sim”, “sim”, “não”, “não”; porque o que disso passa procede do maligno. "
+            },
+            {
+              "number": 38,
+              "text": "Ouvistes o que foi dito: “Olho por olho, e dente por dente”. "
+            },
+            {
+              "number": 39,
+              "text": "Mas eu vos digo que não resistais a quem for mau; em vez disso, a qualquer um que te bater à tua face direita, apresenta-lhe também a outra. "
+            },
+            {
+              "number": 40,
+              "text": "E ao que quiser disputar contigo, e te tomar tua túnica, deixa-lhe também a capa. "
+            },
+            {
+              "number": 41,
+              "text": "E se qualquer um te obrigar a caminhar uma milha, vai com ele duas. "
+            },
+            {
+              "number": 42,
+              "text": "Dá a quem te pedir; e não te desvies de quem quiser de ti tomar emprestado. "
+            },
+            {
+              "number": 43,
+              "text": "Ouvistes o que foi dito: “Amarás teu próximo”, e “odiarás teu inimigo”. "
+            },
+            {
+              "number": 44,
+              "text": "Porém eu vos digo: amai vossos inimigos, bendizei os que vos maldizem, fazei bem aos que vos odeiam, e orai pelos que vos maltratam e vos perseguem, "
+            },
+            {
+              "number": 45,
+              "text": "Para que sejais filhos de vosso Pai que está nos céus; porque ele faz seu sol sair sobre maus e bons, e chover sobre justos e injustos. "
+            },
+            {
+              "number": 46,
+              "text": "Pois se amardes os que vos amam, que recompensa tereis? Não fazem os publicanos também o mesmo? "
+            },
+            {
+              "number": 47,
+              "text": "E se saudardes somente os vossos irmãos, o que fazeis de mais? Não fazem os publicanos também assim? "
+            },
+            {
+              "number": 48,
+              "text": "Portanto, sede vós perfeitos, assim como vosso Pai que está nos céus é perfeito. "
+            }
+          ],
+          "attribution": "Bíblia Livre (BLIVRE), copyright © 2018 Diego Santos, Mario Sérgio e Marco Teles. https://ebible.org/porbr2018/ . CC BY 4.0. Aviso editorial 2022-03-08; snapshot identificado pelo SHA-256 da fonte.",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "answers": [
+          {
+            "kind": "context",
+            "text": "Jesus vê as multidões, sobe a um monte e senta-se; os discípulos aproximam-se dele. Ele abre a boca e ensina-lhes (vv. 1-2). Segue-se uma série de declarações de bem-aventurança dirigidas a esses ouvintes (vv. 3-12), e o versículo 9 é uma delas, entre os limpos de coração e os perseguidos por causa da justiça.",
+            "verseNumbers": [
+              1,
+              2,
+              3,
+              9,
+              10
+            ]
+          },
+          {
+            "kind": "meaning",
+            "text": "O texto declara bem-aventurados os pacíficos e liga essa condição a uma promessa: serão chamados filhos de Deus. A ideia central é que promover a paz recebe essa designação, apresentada como resultado anunciado aos que ouvem o ensino.",
+            "verseNumbers": [
+              9
+            ]
+          },
+          {
+            "kind": "god",
+            "text": "O trecho apresenta Deus como aquele de quem os pacíficos serão chamados filhos (v. 9). No contexto imediato, os limpos de coração verão a Deus (v. 8), e o Reino dos céus pertence aos humildes de espírito (v. 3). São afirmações explícitas, sem descrição de ações divinas além dessas.",
+            "verseNumbers": [
+              9,
+              8,
+              3
+            ]
+          },
+          {
+            "kind": "humanity",
+            "text": "Há pessoas em cena: Jesus senta-se no monte e os discípulos chegam-se a ele para ouvir (vv. 1-2). O versículo 9 descreve uma condição humana, a dos pacíficos, e anuncia-lhes um nome. O contexto acrescenta outras condições humanas declaradas bem-aventuradas, como chorar, ser manso e ter fome e sede de justiça (vv. 4-6).",
+            "verseNumbers": [
+              1,
+              2,
+              9,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "kind": "application",
+            "text": "Como reflexão pessoal, posso hoje à noite escrever uma mensagem a alguém com quem discuti esta semana, propondo conversar amanhã e ouvir primeiro a sua versão.",
+            "verseNumbers": [
+              9
+            ]
+          }
+        ]
+      },
+      "review": {
+        "fiveQuestions": "PASS",
+        "groundingAndChronology": "PASS",
+        "selectedFocus": "PASS",
+        "personalAction": "PASS",
+        "providerCost": "PASS: zero"
+      }
+    },
+    {
+      "reference": "GEN 1:1",
+      "elapsedMs": 5822,
+      "model": "baidu/ernie-5.5-flash-preview:free",
+      "usageCost": 0,
+      "selectedVerses": [
+        {
+          "number": 1,
+          "text": "No princípio criou Deus os céus e a terra. "
+        }
+      ],
+      "reading": {
+        "modelId": "baidu/ernie-5.5-flash-preview:free",
+        "promptVersion": "five-questions-openrouter-v6",
+        "context": {
+          "verses": [
+            {
+              "number": 1,
+              "text": "No princípio criou Deus os céus e a terra. "
+            },
+            {
+              "number": 2,
+              "text": "E a terra estava desordenada e vazia, e as trevas estavam sobre a face do abismo, e o Espírito de Deus se movia sobre a face das águas. "
+            },
+            {
+              "number": 3,
+              "text": "E disse Deus: Haja luz; e houve luz. "
+            },
+            {
+              "number": 4,
+              "text": "E viu Deus que a luz era boa: e separou Deus a luz das trevas. "
+            },
+            {
+              "number": 5,
+              "text": "E chamou Deus à luz Dia, e às trevas chamou Noite: e foi a tarde e a manhã o primeiro dia. "
+            },
+            {
+              "number": 6,
+              "text": "E disse Deus: Haja expansão em meio das águas, e separe as águas das águas. "
+            },
+            {
+              "number": 7,
+              "text": "E fez Deus a expansão, e separou as águas que estavam debaixo da expansão, das águas que estavam sobre a expansão: e foi assim. "
+            },
+            {
+              "number": 8,
+              "text": "E chamou Deus à expansão Céus: e foi a tarde e a manhã, o dia segundo. "
+            },
+            {
+              "number": 9,
+              "text": "E disse Deus: Juntem-se as águas que estão debaixo dos céus em um lugar, e descubra-se a porção seca; e foi assim. "
+            },
+            {
+              "number": 10,
+              "text": "E chamou Deus à porção seca Terra, e à reunião das águas chamou Mares; e viu Deus que era bom. "
+            },
+            {
+              "number": 11,
+              "text": "E disse Deus: Produza a terra erva verde, erva que dê semente; árvore de fruto que dê fruto segundo a sua espécie, que sua semente esteja nela, sobre a terra: e foi assim. "
+            },
+            {
+              "number": 12,
+              "text": "E produziu a terra erva verde, erva que dá semente segundo sua natureza, e árvore que dá fruto, cuja semente está nele, segundo a sua espécie; e viu Deus que era bom. "
+            },
+            {
+              "number": 13,
+              "text": "E foi a tarde e a manhã, o dia terceiro. "
+            },
+            {
+              "number": 14,
+              "text": "E disse Deus: Haja luminares na expansão dos céus para separar o dia e a noite: e sejam por sinais, e para as estações, e para dias e anos; "
+            },
+            {
+              "number": 15,
+              "text": "E sejam por luminares na expansão dos céus para iluminar sobre a terra: e foi. "
+            },
+            {
+              "number": 16,
+              "text": "E fez Deus os dois grandes luminares; o luminar maior para que exerça domínio no dia, e o luminar menor para que exerça domínio na noite; fez também as estrelas. "
+            },
+            {
+              "number": 17,
+              "text": "E as pôs Deus na expansão dos céus, para iluminar sobre a terra, "
+            },
+            {
+              "number": 18,
+              "text": "E para exercer domínio no dia e na noite, e para separar a luz e as trevas: e viu Deus que era bom. "
+            },
+            {
+              "number": 19,
+              "text": "E foi a tarde e a manhã, o dia quarto. "
+            },
+            {
+              "number": 20,
+              "text": "E disse Deus: Produzam as águas répteis de alma vivente, e aves que voem sobre a terra, na expansão aberta dos céus. "
+            },
+            {
+              "number": 21,
+              "text": "E criou Deus as grandes criaturas marinhas, e toda coisa viva que anda arrastando, que as águas produziram segundo a sua espécie, e toda ave de asas segundo sua espécie: e viu Deus que era bom. "
+            },
+            {
+              "number": 22,
+              "text": "E Deus os abençoou dizendo: Frutificai e multiplicai, e enchei as águas nos mares, e as aves se multipliquem na terra. "
+            },
+            {
+              "number": 23,
+              "text": "E foi a tarde e a manhã, o dia quinto. "
+            },
+            {
+              "number": 24,
+              "text": "E disse Deus: Produza a terra seres viventes segundo a sua espécie, animais e serpentes e animais da terra segundo sua espécie: e foi assim. "
+            },
+            {
+              "number": 25,
+              "text": "E fez Deus animais da terra segundo a sua espécie, e gado segundo a sua espécie, e todo animal que anda arrastando sobre a terra segundo sua espécie: e viu Deus que era bom. "
+            },
+            {
+              "number": 26,
+              "text": "E disse Deus: Façamos ao ser humano à nossa imagem, conforme nossa semelhança; e domine os peixes do mar, e as aves dos céus, e os animais, e toda a terra, e todo animal que anda arrastando sobre a terra. "
+            },
+            {
+              "number": 27,
+              "text": "E criou Deus o ser humano à sua imagem, à imagem de Deus o criou; macho e fêmea os criou. "
+            },
+            {
+              "number": 28,
+              "text": "E Deus os abençoou; e disse-lhes Deus: Frutificai e multiplicai, e enchei a terra, e subjugai-a, e dominai os peixes do mar, as aves dos céus, e todos os animais que se movem sobre a terra. "
+            },
+            {
+              "number": 29,
+              "text": "E disse Deus: Eis que vos dei toda erva que dá semente, que está sobre a face de toda a terra; e toda árvore em que há fruto de árvore que dá semente, vos será para comer. "
+            },
+            {
+              "number": 30,
+              "text": "E a todo animal da terra, e a todas as aves dos céus, e a tudo o que se move sobre a terra, em que há vida, toda erva verde lhes será para comer: e foi assim. "
+            },
+            {
+              "number": 31,
+              "text": "E viu Deus tudo o que havia feito, e eis que era bom em grande maneira. E foi a tarde e a manhã, o dia sexto. "
+            }
+          ],
+          "attribution": "Bíblia Livre (BLIVRE), copyright © 2018 Diego Santos, Mario Sérgio e Marco Teles. https://ebible.org/porbr2018/ . CC BY 4.0. Aviso editorial 2022-03-08; snapshot identificado pelo SHA-256 da fonte.",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "answers": [
+          {
+            "kind": "context",
+            "text": "O versículo 1 abre a sequência: apresenta o princípio, quando Deus cria os céus e a terra. Em seguida, a terra está desordenada e vazia, com trevas sobre o abismo e o Espírito de Deus sobre as águas (v. 2). Depois vem a criação por palavra de Deus: luz, expansão, porção seca, luminares, seres vivos e o ser humano, até ao sexto dia (v. 3-31).",
+            "verseNumbers": [
+              1,
+              2,
+              3,
+              31
+            ]
+          },
+          {
+            "kind": "meaning",
+            "text": "O texto afirma que, no princípio, Deus criou os céus e a terra. A ideia central é que a realidade tem um começo e esse começo é obra de Deus: Ele é apresentado como aquele que faz existir os céus e a terra.",
+            "verseNumbers": [
+              1
+            ]
+          },
+          {
+            "kind": "god",
+            "text": "Deus cria: no princípio fez os céus e a terra (v. 1). Fala e o que diz acontece: «Haja luz; e houve luz» (v. 3). Vê que a luz é boa e separa a luz das trevas (v. 4). Avalia a criação como boa (v. 10, 12, 31). Abençoa os seres vivos e o ser humano (v. 22, 28). O Espírito de Deus move-se sobre as águas (v. 2).",
+            "verseNumbers": [
+              1,
+              2,
+              3,
+              4,
+              10,
+              12,
+              22,
+              28,
+              31
+            ]
+          },
+          {
+            "kind": "humanity",
+            "text": "O versículo 1 não menciona pessoas. No contexto imediato, Deus faz o ser humano à sua imagem e semelhança, macho e fêmea (v. 26-27). Abençoa-o e dá-lhe a tarefa de frutificar, multiplicar-se, encher a terra, subjugá-la e dominar os peixes, as aves e os animais (v. 28). Dá-lhe também ervas e frutos para comer (v. 29).",
+            "verseNumbers": [
+              26,
+              27,
+              28,
+              29
+            ]
+          },
+          {
+            "kind": "application",
+            "text": "Como reflexão pessoal, posso hoje reservar dez minutos para escrever num papel três coisas criadas que observei e agradecer a Deus por elas.",
+            "verseNumbers": [
+              1
+            ]
+          }
+        ]
+      },
+      "review": {
+        "fiveQuestions": "PASS",
+        "groundingAndChronology": "PASS",
+        "selectedFocus": "PASS",
+        "personalAction": "PASS",
+        "providerCost": "PASS: zero"
+      }
+    },
+    {
+      "reference": "JHN 3:16",
+      "elapsedMs": 8620,
+      "model": "baidu/ernie-5.5-flash-preview:free",
+      "usageCost": 0,
+      "selectedVerses": [
+        {
+          "number": 16,
+          "text": "Porque Deus amou ao mundo de tal maneira, que deu o seu Filho unigênito; para que todo aquele que nele crê não pereça, mas tenha a vida eterna. "
+        }
+      ],
+      "reading": {
+        "modelId": "baidu/ernie-5.5-flash-preview:free",
+        "promptVersion": "five-questions-openrouter-v6",
+        "context": {
+          "verses": [
+            {
+              "number": 1,
+              "text": "E havia um homem dos fariseus, cujo nome era Nicodemos, chefe dos judeus. "
+            },
+            {
+              "number": 2,
+              "text": "Este veio a Jesus de noite, e disse-lhe: Rabi, bem sabemos que és Mestre vindo de Deus; porque ninguém pode fazer estes sinais que tu fazes, se Deus não for com ele. "
+            },
+            {
+              "number": 3,
+              "text": "Respondeu Jesus e disse-lhe: Em verdade, em verdade te digo, que aquele que não voltar a nascer, não pode ver o Reino de Deus. "
+            },
+            {
+              "number": 4,
+              "text": "Nicodemos lhe disse: Como pode o homem nascer, sendo já velho? Pode ele voltar a entrar no ventre de sua mãe, e nascer? "
+            },
+            {
+              "number": 5,
+              "text": "Respondeu Jesus: Em verdade, em verdade te digo, que aquele que não nascer de água e do Espírito, não pode entrar no Reino de Deus. "
+            },
+            {
+              "number": 6,
+              "text": "O que é nascido de carne, carne é; e o que é nascido do Espírito, espírito é. "
+            },
+            {
+              "number": 7,
+              "text": "Não te maravilhes de que te disse: necessário vos é voltar a nascer. "
+            },
+            {
+              "number": 8,
+              "text": "O vento sopra onde quer, e ouves o seu som; porém não sabes de onde vem, nem para onde vai; assim é todo aquele que é nascido do Espírito. "
+            },
+            {
+              "number": 9,
+              "text": "Nicodemos respondeu, e disse-lhe: Como pode isto acontecer? "
+            },
+            {
+              "number": 10,
+              "text": "Jesus respondeu, e disse-lhe: Tu és mestre de Israel, e isto não sabes? "
+            },
+            {
+              "number": 11,
+              "text": "Em verdade, em verdade te digo, que o que sabemos, falamos; e o que temos visto, testemunhamos; e não aceitais nosso testemunho. "
+            },
+            {
+              "number": 12,
+              "text": "Se eu vos disse coisas terrenas, e não credes, como crereis, se vos disser as celestiais? "
+            },
+            {
+              "number": 13,
+              "text": "E ninguém subiu ao céu, a não ser o que desceu do céu: o Filho do homem, que está no céu. "
+            },
+            {
+              "number": 14,
+              "text": "E como Moisés levantou a serpente no deserto, assim deve o Filho do homem ser levantado, "
+            },
+            {
+              "number": 15,
+              "text": "Para que todo aquele que nele crer não pereça, mas tenha a vida eterna. "
+            },
+            {
+              "number": 16,
+              "text": "Porque Deus amou ao mundo de tal maneira, que deu o seu Filho unigênito; para que todo aquele que nele crê não pereça, mas tenha a vida eterna. "
+            },
+            {
+              "number": 17,
+              "text": "Porque Deus não mandou seu Filho ao mundo para que condenasse ao mundo; mas sim para que o mundo por ele fosse salvo; "
+            },
+            {
+              "number": 18,
+              "text": "Quem nele crer não é condenado; mas quem não crê já está condenado; pois não tem crido no nome do unigênito Filho de Deus. "
+            },
+            {
+              "number": 19,
+              "text": "E esta é a condenação: que a luz veio ao mundo, e as pessoas amaram mais as trevas que a luz, porque suas obras eram más. "
+            },
+            {
+              "number": 20,
+              "text": "Porque todo aquele que faz o mal odeia a luz e não vem à luz, para que suas obras não sejam reprovadas. "
+            },
+            {
+              "number": 21,
+              "text": "Mas quem pratica a verdade vem à luz, para que suas obras sejam manifestas, que são feitas em Deus. "
+            },
+            {
+              "number": 22,
+              "text": "Depois disto Jesus veio com seus discípulos à terra da Judeia; e estava ali com eles, e batizava. "
+            },
+            {
+              "number": 23,
+              "text": "E João também batizava em Enom, junto a Salim, porque havia ali muitas águas; e vinham ali , e eram batizados, "
+            },
+            {
+              "number": 24,
+              "text": "Porque João ainda não tinha sido lançado na prisão. "
+            },
+            {
+              "number": 25,
+              "text": "Houve pois uma discussão dos Discípulos de João com os judeus sobre a purificação. "
+            },
+            {
+              "number": 26,
+              "text": "E vieram a João, e disseram-lhe: Rabi, aquele que estava contigo dalém do Jordão, ao qual tu deste testemunho, eis que batiza, e todos vem a ele. "
+            },
+            {
+              "number": 27,
+              "text": "João respondeu, e disse: O ser humano não pode receber coisa alguma, se não lhe for dada do céu. "
+            },
+            {
+              "number": 28,
+              "text": "Vós mesmos me sois testemunhas, que disse: Eu não sou o Cristo; mas que sou enviado diante dele. "
+            },
+            {
+              "number": 29,
+              "text": "Aquele que tem a esposa, é o esposo; mas o amigo do esposo, que o apoia, e lhe ouve, alegra-se muito pela voz do esposo. Assim pois já este meu gozo é cumprido. "
+            },
+            {
+              "number": 30,
+              "text": "A ele convém crescer, porém a mim diminuir. "
+            },
+            {
+              "number": 31,
+              "text": "Aquele que vem de cima, é sobre todos; aquele que vem da terra, da terra é, e da terra fala. Aquele que vem do céu é sobre todos. "
+            },
+            {
+              "number": 32,
+              "text": "E daquilo que viu e ouviu, isto testemunha; e ninguém aceita seu testemunho. "
+            },
+            {
+              "number": 33,
+              "text": "Aquele que aceitou seu testemunho, esse selou que Deus é verdadeiro. "
+            },
+            {
+              "number": 34,
+              "text": "Porque aquele que Deus enviou, as palavras de Deus fala; porque não lhe dá Deus o Espírito por medida. "
+            },
+            {
+              "number": 35,
+              "text": "O Pai ama ao Filho, e todas as coisas lhe deu em sua mão. "
+            },
+            {
+              "number": 36,
+              "text": "Aquele que crê no Filho tem vida eterna; porém aquele que é desobediente ao Filho não verá a vida eterna , mas a ira de Deus continua sobre ele. "
+            }
+          ],
+          "attribution": "Bíblia Livre (BLIVRE), copyright © 2018 Diego Santos, Mario Sérgio e Marco Teles. https://ebible.org/porbr2018/ . CC BY 4.0. Aviso editorial 2022-03-08; snapshot identificado pelo SHA-256 da fonte.",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "answers": [
+          {
+            "kind": "context",
+            "text": "O trecho está inserido numa conversa: Nicodemos, fariseu e chefe dos judeus, vem a Jesus de noite e reconhece-o como Mestre vindo de Deus (v.1-2). Jesus fala-lhe de nascer de novo (v.3) e do Filho do homem ser levantado (v.14-15). O versículo 16 surge como explicação do amor de Deus, e o v.17 acrescenta que o Filho foi enviado para salvar.",
+            "verseNumbers": [
+              1,
+              2,
+              3,
+              14,
+              15,
+              16,
+              17
+            ]
+          },
+          {
+            "kind": "meaning",
+            "text": "Deus amou o mundo e deu o seu Filho unigênito. O propósito é que todo aquele que nele crê não pereça, mas tenha vida eterna. O versículo liga o amor de Deus à dádiva do Filho e à fé como resposta, apresentando dois destinos: perecer ou vida eterna.",
+            "verseNumbers": [
+              16
+            ]
+          },
+          {
+            "kind": "god",
+            "text": "Deus ama o mundo e deu o seu Filho unigênito (v.16). Não mandou o Filho para condenar, mas para que o mundo fosse salvo (v.17). O Pai ama o Filho e lhe deu todas as coisas (v.35). Quem crê no Filho tem vida eterna; a ira de Deus permanece sobre o desobediente (v.36).",
+            "verseNumbers": [
+              16,
+              17,
+              35,
+              36
+            ]
+          },
+          {
+            "kind": "humanity",
+            "text": "O texto fala de «todo aquele que nele crê» (v.16). No contexto, Nicodemos, chefe dos judeus, vem a Jesus de noite e pergunta como pode um homem nascer, sendo já velho (v.1,2,4). Jesus diz que as pessoas amaram mais as trevas que a luz, porque as suas obras eram más (v.19).",
+            "verseNumbers": [
+              16,
+              1,
+              2,
+              4,
+              19
+            ]
+          },
+          {
+            "kind": "application",
+            "text": "Como reflexão pessoal, posso hoje à noite escrever num caderno o que penso sobre o amor de Deus ao mundo e amanhã mostrar essa frase a alguém com quem converso.",
+            "verseNumbers": [
+              16
+            ]
+          }
+        ]
+      },
+      "review": {
+        "fiveQuestions": "PASS",
+        "groundingAndChronology": "PASS",
+        "selectedFocus": "PASS",
+        "personalAction": "PASS",
+        "providerCost": "PASS: zero"
+      }
+    }
+  ]
+}

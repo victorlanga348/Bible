@@ -21,12 +21,15 @@ import { CrossRefPanel } from '../cross-ref/cross-ref-panel';
 import type { AiAnalysisDto } from '../../shared/api/contracts';
 import { StudyNotes } from '../workspace/study-notes';
 import { ConversationPanel } from './conversation-panel';
+import { StudyQuestions } from './study-questions';
 
 interface ContextPanelProps {
   activeStudyId?: string;
   activeStudyVersion?: number;
+  activeStudyScope?: 'book';
   activeReference?: string;
   onNavigateToPassage?: (reference: string) => void;
+  onOpenHistory?: () => void;
 }
 
 export function ContextPanel(props: ContextPanelProps) {
@@ -36,8 +39,10 @@ export function ContextPanel(props: ContextPanelProps) {
 function ContextPanelContent({
   activeStudyId,
   activeStudyVersion = 1,
+  activeStudyScope,
   activeReference = 'GEN 1:1-3',
   onNavigateToPassage,
+  onOpenHistory,
 }: ContextPanelProps) {
   const [tab, setTab] = useState<'assistant' | 'notes' | 'links'>('assistant');
   const [question, setQuestion] = useState('');
@@ -52,6 +57,7 @@ function ContextPanelContent({
 
   const handleSendQuestion = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
+    if (activeStudyScope === 'book') return;
     const trimmed = question.trim();
     if (!trimmed || abortControllerRef.current) return;
 
@@ -202,6 +208,9 @@ function ContextPanelContent({
             aria-labelledby="tab-assistant"
             className="space-y-[1.25rem]"
           >
+            <StudyQuestions studyId={activeStudyId} studyVersion={activeStudyVersion} reference={activeReference} onOpenHistory={onOpenHistory} />
+            {activeStudyScope !== 'book' && <section aria-label="Pesquisa histórica em Josefo" className="space-y-[1rem] border-t border-[var(--border)] pt-[1rem]">
+            <h3 className="font-editorial-heading text-[1.1rem] font-semibold">Pesquisa histórica em Josefo</h3>
             {/* Aviso Hermenêutico do Modelo Local */}
             <div className="p-[0.75rem] rounded-[var(--radius-md)] bg-[var(--surface-muted)] border border-[var(--border)] text-[0.75rem] font-ui text-[var(--foreground-muted)] space-y-[0.35rem]">
               <div className="flex items-center gap-[0.35rem] font-semibold text-[var(--foreground)]">
@@ -337,7 +346,8 @@ function ContextPanelContent({
                 <p className="text-[0.8rem]">Nenhuma pergunta realizada para este estudo.</p>
               </div>
             )}
-            {isAuthenticated && activeStudyId && <ConversationPanel studyId={activeStudyId} studyVersion={activeStudyVersion} />}
+            {isAuthenticated && activeStudyId && activeStudyScope !== 'book' && <ConversationPanel studyId={activeStudyId} studyVersion={activeStudyVersion} />}
+            </section>}
           </div>
         )}
 
@@ -364,10 +374,10 @@ function ContextPanelContent({
             <p className="text-[0.8rem] text-[var(--foreground-muted)] font-ui">
               Passagens paralelas e referências cruzadas vinculadas:
             </p>
-            <CrossRefPanel
+            {activeStudyScope === 'book' ? <p className="font-ui text-[0.875rem] text-[var(--foreground-muted)]">Consulta as citações de cada resposta e do plano no estudo do livro. As referências cruzadas desta área estão disponíveis para estudos de passagens.</p> : <CrossRefPanel
               reference={activeReference}
               onNavigateToPassage={onNavigateToPassage}
-            />
+            />}
           </div>
         )}
       </div>
@@ -378,7 +388,7 @@ function ContextPanelContent({
           <Layers className="w-[0.75rem] h-[0.75rem]" /> Estudo {activeStudyId ? 'Conectado' : 'Não Selecionado'}
         </span>
         <span className="flex items-center gap-[0.25rem]">
-          <AlertCircle className="w-[0.75rem] h-[0.75rem]" /> Qwen3-1.7B CPU
+          <AlertCircle className="w-[0.75rem] h-[0.75rem]" /> Assistente de estudo
         </span>
       </div>
     </div>

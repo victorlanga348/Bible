@@ -1,0 +1,40 @@
+{
+  "task": "S10-T008",
+  "scope": "Diagnóstico de limite gratuito ao selecionar todos os capítulos e versículos; sem mudança de comportamento",
+  "startedAt": "2026-11-27T13:19:24.171Z",
+  "completedAt": "2026-11-27T13:19:28.844Z",
+  "executor": "Codex",
+  "command": "rtk proxy node backend/reports/s10-t008-20261127-limit-diagnostic.cjs",
+  "runtimeHomeMatchesDiagnostic": true,
+  "requestedSelection": { "book": "GEN", "chapters": "all", "verses": "all" },
+  "actualReference": "GEN 1:1",
+  "selectedVerses": 1,
+  "contextVerses": 31,
+  "contextBytes": 3652,
+  "model": "baidu/ernie-5.5-flash-preview:free",
+  "before": { "http": 200, "dailyUsed": 1, "dailyLimit": 50, "dailyRemaining": 49 },
+  "catalogHttp": 200,
+  "completion": {
+    "http": 200,
+    "elapsedMs": 3081,
+    "cost": 0,
+    "finishReason": "stop",
+    "maximumPrice": { "prompt": 0, "completion": 0, "request": 0 },
+    "fallbacks": false,
+    "answerCount": 6
+  },
+  "after": { "http": 200, "dailyUsed": 1, "dailyLimit": 50, "dailyRemaining": 49 },
+  "studyDatabaseWrites": 0,
+  "originalFailureReproduced": false,
+  "originalProviderRefusalCause": "NOT_CONFIRMED: previous response body discarded by application",
+  "semanticContentReview": "NOT_RUN: diagnostic checks protocol and error path, not study accuracy",
+  "wholeBookGeneration": "NOT_IMPLEMENTED: selector maps all chapters to first verse; backend uses one chapter",
+  "agy": {
+    "conversation": "000ae334-cde5-422f-8fbe-9aa9de38584a",
+    "scope": "Static read-only review",
+    "initialAttempt": "TIMEOUT_60s",
+    "resumedAttempt": "SUCCESS",
+    "accepted": "Selector reference mapping and HTTP402/429 error mapping checked against source by Codex",
+    "rejected": "Unproven assertion that provider saturation was confirmed operationally"
+  }
+}

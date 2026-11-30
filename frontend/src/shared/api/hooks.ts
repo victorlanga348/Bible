@@ -20,6 +20,7 @@ import type {
   CrossReferencePageDto,
   CrossReferenceRelationDto,
   AiAnalysisDto,
+  StudyQuestionAnswerDto,
 } from './contracts';
 
 // 1. Health
@@ -123,11 +124,12 @@ export function useCreateStudy() {
   const qc = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ translationId, reference }: { translationId: string; reference: string }) =>
+    mutationFn: ({ translationId, reference, guided }: { translationId: string; reference: string; guided?: boolean }) =>
       request<StudyViewDto>('/studies', {
         method: 'POST',
         token,
-        body: { translationId, reference },
+        body: { translationId, reference, ...(guided === undefined ? {} : { guided }) },
+        ...(guided ? { timeoutMs: 310000 } : {}),
       }),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['workspace', 'studies'] });
@@ -140,11 +142,12 @@ export function useReviseStudy() {
   const qc = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ studyId, expectedVersion }: { studyId: string; expectedVersion: number }) =>
+    mutationFn: ({ studyId, expectedVersion, guided }: { studyId: string; expectedVersion: number; guided?: boolean }) =>
       request<StudyViewDto>(`/studies/${studyId}/versions`, {
         method: 'POST',
         token,
-        body: { expectedVersion },
+        body: { expectedVersion, ...(guided === undefined ? {} : { guided }) },
+        ...(guided ? { timeoutMs: 310000 } : {}),
       }),
     onSuccess: (data) => {
       qc.invalidateQueries({ queryKey: queryKeys.studies.detail(data.id) });
@@ -187,6 +190,7 @@ export function useDeleteStudy() {
     mutationFn: (studyId: string) => request<void>(`/workspace/studies/${studyId}`, { method: 'DELETE', token }),
     onSuccess: (_data, studyId) => {
       qc.removeQueries({ queryKey: ['studies', 'detail', studyId] });
+      qc.removeQueries({ queryKey: ['studies', 'questions', studyId] });
       qc.removeQueries({ queryKey: ['workspace', 'notes', studyId] });
       void qc.invalidateQueries({ queryKey: ['workspace'] });
     },
@@ -336,6 +340,14 @@ export function useCreateCrossReference() {
 }
 
 // 7. AI Assistant
+export function useStudyQuestion() {
+  const { token } = useSession();
+  return useMutation({ retry: false,
+    mutationFn: ({ studyId, studyVersion, question, signal }: { studyId: string; studyVersion: number; question: string; signal: AbortSignal }) =>
+      request<StudyQuestionAnswerDto>(`/studies/${studyId}/questions`, { method: 'POST', token, body: { studyVersion, question }, signal, timeoutMs: 300000 }),
+  });
+}
+
 export function useCreateAiAnalysis() {
   const { token } = useSession();
 

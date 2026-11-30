@@ -11,12 +11,15 @@ import { LibraryCanonAdapter } from './infrastructure/library-canon-adapter';
 import { LibrarySourceAdapter } from './infrastructure/library-source-adapter';
 import { PrismaStudyRepository } from './infrastructure/prisma-study-repository';
 import { StudyController } from './presentation/study.controller';
+import { STUDY_READING, STUDY_QUESTIONS, type StudyReadingPort, type StudyQuestionsPort } from './application/ports';
+import { CuratedBookAuthorship } from './infrastructure/curated-book-authorship';
 
 @Module({ imports: [BiblicalCanonModule, SourceLibraryModule], controllers: [StudyController], providers: [
+  { provide: CuratedBookAuthorship, useFactory: () => new CuratedBookAuthorship() },
   { provide: LibraryCanonAdapter, useFactory: (canon: CanonLibrary) => new LibraryCanonAdapter(canon), inject: [CanonLibrary] },
   { provide: LibrarySourceAdapter, useFactory: (sources: SourceLibrary, links: SourcePassageLinks) => new LibrarySourceAdapter(sources, links), inject: [SourceLibrary, SourcePassageLinks] },
-  { provide: GenerateStructuredStudy, useFactory: (canon: LibraryCanonAdapter, sources: LibrarySourceAdapter) => new GenerateStructuredStudy(canon, sources), inject: [LibraryCanonAdapter, LibrarySourceAdapter] },
+  { provide: GenerateStructuredStudy, useFactory: (canon: LibraryCanonAdapter, sources: LibrarySourceAdapter, reading?: StudyReadingPort) => new GenerateStructuredStudy(canon, sources, reading), inject: [LibraryCanonAdapter, LibrarySourceAdapter, { token: STUDY_READING, optional: true }] },
   { provide: PrismaStudyRepository, useFactory: (database: Database) => new PrismaStudyRepository(database), inject: [Database] },
-  { provide: StudyLibrary, useFactory: (builder: GenerateStructuredStudy, store: PrismaStudyRepository, sources: LibrarySourceAdapter) => new StudyLibrary(builder, store, sources), inject: [GenerateStructuredStudy, PrismaStudyRepository, LibrarySourceAdapter] },
+  { provide: StudyLibrary, useFactory: (builder: GenerateStructuredStudy, store: PrismaStudyRepository, sources: LibrarySourceAdapter, authorship: CuratedBookAuthorship, questions?: StudyQuestionsPort) => new StudyLibrary(builder, store, sources, authorship, questions), inject: [GenerateStructuredStudy, PrismaStudyRepository, LibrarySourceAdapter, CuratedBookAuthorship, { token: STUDY_QUESTIONS, optional: true }] },
 ], exports: [StudyLibrary] })
 export class StudyModule {}

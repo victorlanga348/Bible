@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "src/modules/study/application/study-library.ts",
+    "src/modules/study/application/apply-authorship.ts",
+    "src/modules/study/infrastructure/curated-book-authorship.ts",
+    "test/unit/study-authorship.spec.ts",
+    "test/unit/book-authorship-catalog.spec.ts",
+    "test/unit/study-reading.spec.ts"
+  ]
+}

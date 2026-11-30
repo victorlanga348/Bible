@@ -1,0 +1,459 @@
+{
+  "task": "S10-T010",
+  "verifiedAt": "2026-11-28T17:40:59.551Z",
+  "reviewedBy": "Codex",
+  "catalogVersion": "biblical-authorship-v1",
+  "purpose": "Bibliographic verification; original Portuguese summaries, no copied full commentary.",
+  "sources": [
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-genesis/",
+      "http": 200,
+      "title": "Introduction to Genesis",
+      "sha256": "cbb173fe2bb8dfc44cff368c095d10ec33f80d1e70b8419e9ff84467d7954a75",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-exodus/",
+      "http": 200,
+      "title": "Introduction to Exodus",
+      "sha256": "a2a9816f22b4fa99593ea6f1971df8fd4ee3e668b6c7bc506fc154fb8c1eeac7",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-leviticus/",
+      "http": 200,
+      "title": "Introduction to Leviticus",
+      "sha256": "98cc57961d8b18566e9b0874f3e422c6a50cfcb9a1776e8c2664306565c743d6",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-numbers/",
+      "http": 200,
+      "title": "Introduction to Numbers",
+      "sha256": "ed0f785fc8b176d6529e84d98ff1627003caecbdddd2f07c5c3ee5f5bdb72550",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-deuteronomy/",
+      "http": 200,
+      "title": "ESV Global Study Bible: deuteronomy",
+      "sha256": "d3c6abe08fae1c40b80c3ff4fc6556b33bc63e2aafada00a622dd87aa57c4be0",
+      "hashKind": "retained text excerpt"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-joshua/",
+      "http": 200,
+      "title": "Introduction to Joshua",
+      "sha256": "72e002c8d205186466504f5f9064d3f1bff0490ee9fab9ab627e260213caefd9",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-judges/",
+      "http": 200,
+      "title": "Introduction to Judges",
+      "sha256": "04dd78b4f80c99caf16994fe673edc69a1f5e068a8c02481bbe928aefc14c373",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-ruth/",
+      "http": 200,
+      "title": "Introduction to Ruth",
+      "sha256": "63a264c123045f2f9ffd751b217dff6b23539d41d47fc3a4e9e5a68ee077141e",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-1-2-samuel/",
+      "http": 200,
+      "title": "Introduction to 1–2 Samuel",
+      "sha256": "78378e01ffcf090ec1ef6b5d782c4f3d887ca747f43cc7957f2433e2e748e43a",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-1-2-kings/",
+      "http": 200,
+      "title": "Introduction to 1–2 Kings",
+      "sha256": "a97b9965fe856d879446dcc4447c241f126d7d5e72828b0a03f8dc300f272dd1",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-1-2-chronicles/",
+      "http": 200,
+      "title": "Introduction to 1–2 Chronicles",
+      "sha256": "b52be09e7ccdcffd8814b933fb830d5022996756178abbaec4fa51bea14712f5",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-esther/",
+      "http": 200,
+      "title": "Introduction to Esther",
+      "sha256": "6dc561a27d73d1feea2ea688c0eeceb6e67d07b3e7a8270c0450d3e443216a60",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-job/",
+      "http": 200,
+      "title": "Introduction to Job",
+      "sha256": "df5f1172f2610f2c9fa1d82b94e68ae137b7508ddb85d5e4f35d93d9ec650b16",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-the-psalms/",
+      "http": 200,
+      "title": "Introduction to The Psalms",
+      "sha256": "aa0ad9990db50be3489660ce32c09d036e2666c52aede005ced6fee6228d56f0",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-proverbs/",
+      "http": 200,
+      "title": "Introduction to Proverbs",
+      "sha256": "964b18925d16f1f2f9e0271c386f2ef9db984af59246c8f2fcb6fe7546f3c064",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-ecclesiastes/",
+      "http": 200,
+      "title": "Introduction to Ecclesiastes",
+      "sha256": "d396248a1c2c84beefa6b1922befd708b0f127929d6165297beff4b316f4bd88",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-the-song-of-solomon/",
+      "http": 200,
+      "title": "Introduction to The Song of Solomon",
+      "sha256": "9671f2fa5ad93f9045e0bda008378309a44df33bb67afc44b1cb18c6dee5bd8f",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-isaiah/",
+      "http": 200,
+      "title": "Introduction to Isaiah",
+      "sha256": "aac5616ed57eba32aaf8076e56c0d37d181ab5968db3e0ee6c3f9ee2dfc16b47",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-jeremiah/",
+      "http": 200,
+      "title": "Introduction to Jeremiah",
+      "sha256": "7861649948d450a127cc7f5400a8e97b579ce85b42f85b4c6b0ca8a6293835bf",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-lamentations/",
+      "http": 200,
+      "title": "Introduction to Lamentations",
+      "sha256": "9800357b2ba55e71efca1bb87cfeb6339455b0d228267aed20e1a6dfa7c32c18",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-ezekiel/",
+      "http": 200,
+      "title": "Introduction to Ezekiel",
+      "sha256": "d18fd371e0186e777081ec006702d624b9a34689faaf198d6bac8a4faa9bdb22",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-daniel/",
+      "http": 200,
+      "title": "Introduction to Daniel",
+      "sha256": "89fa45fdea7c62a98d0f4bff4538d2e38ced41fb9728d83f742d8f7134dc5b6b",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-hosea/",
+      "http": 200,
+      "title": "Introduction to Hosea",
+      "sha256": "2bda2a404cd4bcbecba2908e546aa19980296c55155be91f822749ab6add2d87",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-joel/",
+      "http": 200,
+      "title": "Introduction to Joel",
+      "sha256": "64a99c00f70de3c7bc9e9072a67bbe06f8fd7f3d4e56dd8da353250ffd8aecec",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-amos/",
+      "http": 200,
+      "title": "Introduction to Amos",
+      "sha256": "a89916b9ab25f18581fd19cbafe02429fcd92e5892ecb521614afab295d0e88e",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-obadiah/",
+      "http": 200,
+      "title": "Introduction to Obadiah",
+      "sha256": "5cb3520afe386899b43591b55bc1e675305e4a043d06956ea43252907b16e968",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-jonah/",
+      "http": 200,
+      "title": "Introduction to Jonah",
+      "sha256": "e76785e8e1bf435c794f04adb2c3e284618a5ff1f4c7f6079110468d0613802a",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-micah/",
+      "http": 200,
+      "title": "Introduction to Micah",
+      "sha256": "a47772407a9d6e2c17cb74b6b32a72ec051b319dcb3e2d785581d72a4aa0548a",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-nahum/",
+      "http": 200,
+      "title": "Introduction to Nahum",
+      "sha256": "05669fe6bac744d466b572570d5a2d084caacc59a5534e348de1a4af8f107c8c",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-habakkuk/",
+      "http": 200,
+      "title": "Introduction to Habakkuk",
+      "sha256": "f30ca21a8fde415ea57fa71434a2accdc5f497474983776d3157731040058496",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-zephaniah/",
+      "http": 200,
+      "title": "Introduction to Zephaniah",
+      "sha256": "9c918111fbd79d5da4b46be4094ab299de7ab4bd9009df13ff93290fd9d73f4e",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-haggai/",
+      "http": 200,
+      "title": "Introduction to Haggai",
+      "sha256": "312e89adcc57a3ba095988592744320de9973faed35d2a8da179f2db926d2695",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-zechariah/",
+      "http": 200,
+      "title": "Introduction to Zechariah",
+      "sha256": "0cf45bfc195944a94a917d25444238b5a17ec5bf19a5a9a8d56429e549346ae7",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-malachi/",
+      "http": 200,
+      "title": "Introduction to Malachi",
+      "sha256": "ca056bc998ce96c57988a96a791f1a88fc5f2e257390843c058148cbafcf406a",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-matthew/",
+      "http": 200,
+      "title": "Introduction to Matthew",
+      "sha256": "f58825c600bc4dd77652945e8d23bf385df292249206c4e6506f966f919e5da8",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-mark/",
+      "http": 200,
+      "title": "Introduction to Mark",
+      "sha256": "41f196c85504901d9808d43def5474a162a03a8367cdb55c516c640b07155aed",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-luke/",
+      "http": 200,
+      "title": "Introduction to Luke",
+      "sha256": "0a57ffecac74943658e0cf3d4c1565436eb26b3e86842c5b5deeff305185bc2b",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-john/",
+      "http": 200,
+      "title": "Introduction to John",
+      "sha256": "4be66d9c79a18f831f38224a9a7117d9b5d4e8b03be4c6f6f82b4167b5c0e52d",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-acts/",
+      "http": 200,
+      "title": "Introduction to Acts",
+      "sha256": "d1b0ad4e9bf59c4eaba4906332766a5955bf72beae15ad9eed0b75caec2d88ca",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-romans/",
+      "http": 200,
+      "title": "Introduction to Romans",
+      "sha256": "aeb71c6b04956853e9f489530fa3812f39b2d747bc4be5ae2515a878ac849947",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-1-corinthians/",
+      "http": 200,
+      "title": "Introduction to 1 Corinthians",
+      "sha256": "555e4f18585afdd386fef96ca8f8897f87b7f321b0c3b4f4bee9fdbb78a8c039",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-2-corinthians/",
+      "http": 200,
+      "title": "Introduction to 2 Corinthians",
+      "sha256": "f3ce6350efcbd5e726a9ea1be9d2193867fdd9c20a3ebd2217bec235f3bd8373",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-galatians/",
+      "http": 200,
+      "title": "Introduction to Galatians",
+      "sha256": "4e3d68657d2a5d7345c8be2df3a7bfe90dc5ab8914ec7f476ad347122240f0c6",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-ephesians/",
+      "http": 200,
+      "title": "Introduction to Ephesians",
+      "sha256": "c85b23b7bad9f0a74263e350c4bd6c0065b71f750914617aaa75259db5f883d3",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-philippians/",
+      "http": 200,
+      "title": "Introduction to Philippians",
+      "sha256": "d261e3d29437d824ea664e6f5b87ec0e2866603922b770fb7de7b13917b6d0a6",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-colossians/",
+      "http": 200,
+      "title": "Introduction to Colossians",
+      "sha256": "30fc81d20f2513980a7fb1ad453d21c00e35f9b928692d9a790459f246ff1d78",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-1-thessalonians/",
+      "http": 200,
+      "title": "Introduction to 1 Thessalonians",
+      "sha256": "c6a623761d7887474a467aaa54e5f31dd2668e92dde3ca2adb886e868bba0fa2",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-2-thessalonians/",
+      "http": 200,
+      "title": "Introduction to 2 Thessalonians",
+      "sha256": "8a236763545b4257dd52afc7d35563012d253f088ff97a0115836ca10ece7a7a",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-1-timothy/",
+      "http": 200,
+      "title": "Introduction to 1 Timothy",
+      "sha256": "48568078c29cfd8a0475da85b2b0195adbf1bac9bbd502a7700fc00c73c23fbb",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-2-timothy/",
+      "http": 200,
+      "title": "Introduction to 2 Timothy",
+      "sha256": "23b78002054a681062185603e463c74cab64e8d30cb64dd9aa4b2874d16e0a1d",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-titus/",
+      "http": 200,
+      "title": "Introduction to Titus",
+      "sha256": "b617cf3083bacf223538a3ac4271f023e391184dabad9e326c0e47a50a3bf7ee",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-philemon/",
+      "http": 200,
+      "title": "Introduction to Philemon",
+      "sha256": "1cd368f2fa4691f09250c2955fadebb32b61f8b8570c8a5c8548329f956ba05f",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-hebrews/",
+      "http": 200,
+      "title": "Introduction to Hebrews",
+      "sha256": "ab0df53b5154845e06885b5ed689254bbe00cbec3d150ba7bb8b438a59048b64",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-james/",
+      "http": 200,
+      "title": "Introduction to James",
+      "sha256": "64cb7d5096a6e082d3bbdf9ad166e13fd49b8c7a53c533c6d976593a43fec436",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-1-peter/",
+      "http": 200,
+      "title": "Introduction to 1 Peter",
+      "sha256": "b78b6effd32b2f30695fce09468cbd77d21e089fe30e307eb7b9ce4adcaff498",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-2-peter/",
+      "http": 200,
+      "title": "Introduction to 2 Peter",
+      "sha256": "28c9f45ce6dc8e29d2d0c11c766d495e8cd1f523566d403b81dbf76fdfa705e0",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-jude/",
+      "http": 200,
+      "title": "Introduction to Jude",
+      "sha256": "0042ebdbecb7ebb67630a7bc7885933b17a071f170426b65ada0900d8d795213",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-revelation/",
+      "http": 200,
+      "title": "Introduction to Revelation",
+      "sha256": "d55699384063d0a7fe992590327f4e8936da724127761afe3f5b9745a14ce733",
+      "hashKind": "html"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-ezra/",
+      "http": 200,
+      "title": "ESV Global Study Bible: ezra",
+      "sha256": "6158c56ba47accacb7589e865793db1b9a47c14c66ae15278e51b4a17344c032",
+      "hashKind": "retained text excerpt"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-nehemiah/",
+      "http": 200,
+      "title": "ESV Global Study Bible: nehemiah",
+      "sha256": "608767335203721834b57adc1f1024e53952469aedcb32cb1db5e0cc40e10034",
+      "hashKind": "retained text excerpt"
+    },
+    {
+      "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-1-3-john/",
+      "http": 200,
+      "title": "ESV Global Study Bible: 1-3-john",
+      "sha256": "8a32fd17af65669699c88fbf90388ae43b0c9feec1c0d33be3bf05d136ca7ba2",
+      "hashKind": "retained text excerpt"
+    },
+    {
+      "url": "https://www.sefaria.org/Bava_Batra.14b?lang=bi",
+      "verifiedVia": "https://www.sefaria.org/api/texts/Bava_Batra.14b?context=0",
+      "http": 200,
+      "title": "Bava Batra 14b",
+      "sha256": "53e622d087f8a786d4d8f49af58184e3f24feb7c44168010712303b05e263cc6",
+      "hashKind": "retained authorship passage excerpts"
+    },
+    {
+      "url": "https://www.sefaria.org/Bava_Batra.15a?lang=bi",
+      "verifiedVia": "https://www.sefaria.org/api/texts/Bava_Batra.15a?context=0",
+      "http": 200,
+      "title": "Bava Batra 15a",
+      "sha256": "1ef15639b5fa85139b6f14a498347c4562761b137b3b8fa090e4915c43deb610",
+      "hashKind": "retained authorship passage excerpts"
+    },
+    {
+      "url": "https://www.biblegateway.com/resources/encyclopedia-of-the-bible/Book-Jonah",
+      "http": 200,
+      "title": "Bible Gateway: Book of Jonah",
+      "sha256": "937a6981b4b111cd6e30cc2b84f45a145d029049001842bfbf5d47e3e45ee5ac",
+      "hashKind": "html"
+    }
+  ]
+}

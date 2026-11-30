@@ -67,6 +67,7 @@ export interface ResolvedReferenceDto {
   fromVerse: number;
   toVerse: number;
   normalized: string;
+  scope?: 'book';
 }
 
 export interface SourcePermissionsDto {
@@ -132,10 +133,28 @@ export interface StudyInterpretationDto {
   evidenceIds: string[];
 }
 
+export interface StudyReadingDto {
+  context: { verses: VerseDto[]; attribution: string; licenseUrl: string };
+  answers: { kind: 'authorship' | 'context' | 'meaning' | 'god' | 'humanity' | 'application'; text: string; verseNumbers: number[] }[];
+  modelId: string;
+  promptVersion: string;
+}
+
+export interface StudyQuestionAnswerDto {
+  question: string;
+  text: string;
+  basis: 'scripture' | 'authorship' | 'insufficient-context';
+  references: { chapter: number; verse: number; text: string }[];
+  modelId: string;
+  promptVersion: string;
+  authorship?: BookAuthorshipDto;
+}
+
 export interface StudyViewDto {
   id: string;
   version: number;
   createdAt: string;
+  authorship?: BookAuthorshipDto;
   reference: ResolvedReferenceDto;
   passage: {
     verses: VerseDto[];
@@ -146,6 +165,24 @@ export interface StudyViewDto {
   evidence: StudyEvidenceDto[];
   interpretations: StudyInterpretationDto[];
   limitations: string[];
+  reading?: StudyReadingDto;
+  bookReading?: BookStudyReadingDto;
+}
+
+export interface BookAuthorshipDto {
+  bookCode: string;
+  summary: string;
+  classification: 'traditional' | 'identified' | 'multiple' | 'unknown';
+  sources: { title: string; url: string }[];
+  catalogVersion: string;
+}
+
+export interface BookStudyReadingDto {
+  context: { bookName: string; chapters: { number: number; verses: VerseDto[] }[]; attribution: string; licenseUrl: string };
+  answers: { kind: StudyReadingDto['answers'][number]['kind']; text: string; references: { chapter: number; verse: number }[] }[];
+  outline: { fromChapter: number; toChapter: number; title: string; text: string; references: { chapter: number; verse: number }[] }[];
+  modelId: string;
+  promptVersion: string;
 }
 
 export interface WorkspaceStudyItemDto {

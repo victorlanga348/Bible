@@ -5,6 +5,8 @@
   "engines": { "node": ">=24.16.0 <25", "npm": ">=11.13.0 <12" },
   "scripts": {
     "dev": "node scripts/dev.cjs",
-    "test:dev": "node --test scripts/dev.test.cjs"
+    "test:dev": "node --test scripts/dev.test.cjs",
+    "configure:study": "node scripts/configure-study.cjs",
+    "test:study-setup": "node --test scripts/configure-study.test.cjs"
   }
 }

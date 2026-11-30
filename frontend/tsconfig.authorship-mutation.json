@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.mutation.json",
+  "include": [
+    "src/features/studies/authorship-details.tsx",
+    "src/features/studies/study-reading.tsx",
+    "src/features/studies/book-study-reading.tsx",
+    "src/features/studies/study-view.tsx",
+    "src/test/study-authorship.spec.tsx",
+    "src/test/study-authorship-flow.spec.tsx",
+    "src/test/study-reading.spec.tsx",
+    "src/test/book-study-reading.spec.tsx",
+    "src/test/book-study-revision.spec.tsx",
+    "src/test/study-selector.spec.tsx"
+  ]
+}

@@ -24,6 +24,8 @@ beforeEach(() => {
   vi.mocked(request).mockImplementation(async (path, options) => {
     if (options?.method && options.method !== 'GET' && rejectWrites) throw 'technical dependency failure';
     if (rejectReads) throw 'technical dependency failure';
+    if (path === '/translations/porbr2018/books') return { books: [{ code: 'GEN', name: 'Gênesis', chapterCount: 50, order: 1 }] };
+    if (path.endsWith('/verses')) return { verses: studyFixture().passage.verses };
     if (path === '/workspace/studies') return { items: [studyFixture()], nextCursor: null };
     if (path.endsWith('/notes')) return options?.method === 'POST' ? noteFixture() : { items: notes, nextCursor: null };
     if (path === '/workspace/favorites' || path.endsWith('/conversations')) return { items: [], nextCursor: null };
@@ -86,7 +88,8 @@ it('validates whitespace, UTF8 bounds and duplicate pending note submissions', a
 it('uses study creation and revision fallbacks without announcing a CAS conflict for unrelated errors', async () => {
   const view = mount(<StudyView />);
   fireEvent.change(screen.getByLabelText('Referência do estudo'), { target: { value: '  ' } });
-  fireEvent.click(screen.getByRole('button', { name: 'Gerar Estudo' })); expect(request).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByRole('button', { name: 'Gerar Estudo' }));
+  expect(vi.mocked(request).mock.calls.filter(([, options]) => options?.method === 'POST')).toHaveLength(0);
   fireEvent.change(screen.getByLabelText('Referência do estudo'), { target: { value: ' GEN 1:1 ' } });
   fireEvent.click(screen.getByRole('button', { name: 'Gerar Estudo' })); await screen.findByText('Falha ao processar o estudo.');
   view.unmount(); mount(<StudyView activeStudyId={studyId} activeStudyVersion={3} />); await screen.findByText('Versão 3');

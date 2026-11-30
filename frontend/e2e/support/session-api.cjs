@@ -10,13 +10,13 @@ const dependency = createRequire(path.join(backend, 'package.json'));
 const own = name => dependency(path.join(backend, 'dist', name));
 dependency('reflect-metadata');
 
-exports.startSessionApi = async function startSessionApi({ workflows = false, accounts = false, originPort = 32123 } = {}) {
+exports.startSessionApi = async function startSessionApi({ workflows = false, accounts = false, studyReading = false, originPort = 5174, apiPort = 32123 } = {}) {
   const previousDirectory = process.cwd();
   process.chdir(backend); // Production admissions are resolved from the backend working directory.
   const { parseRuntimeConfig, assertTestTarget } = own('config/runtime-config.js');
   const env = { ...process.env, ...parseEnv(fs.readFileSync(path.join(backend, '.env.test'), 'utf8')), NODE_ENV: 'test', PORT: String(originPort),
     GOOGLE_CLIENT_ID: '123456789012-protocoltest.apps.googleusercontent.com', jwtSecret: randomBytes(40).toString('base64url') };
-  if (workflows) {
+  if (workflows || studyReading) {
     const privateConfig = parseEnv(fs.readFileSync(path.join(backend, '.env'), 'utf8'));
     if (!privateConfig.BIBLE_AI_HOME) throw new Error('Native AI home is unavailable');
     env.BIBLE_AI_HOME = privateConfig.BIBLE_AI_HOME;
@@ -42,6 +42,7 @@ exports.startSessionApi = async function startSessionApi({ workflows = false, ac
         own('infrastructure/access.module.js').AccessModule.register(config.jwtSecret),
         own('infrastructure/google-auth.module.js').GoogleAuthModule.register(config),
         ...(accounts ? [own('infrastructure/password-auth.module.js').PasswordAuthModule.register(config)] : []),
+        own('infrastructure/study-reading.module.js').StudyReadingModule.register(config),
         own('modules/biblical-canon/module.js').BiblicalCanonModule,
         own('modules/source-library/module.js').SourceLibraryModule,
         own('modules/study/module.js').StudyModule,
@@ -66,7 +67,7 @@ exports.startSessionApi = async function startSessionApi({ workflows = false, ac
         throw error;
       }
     };
-    await app.init(); await app.listen(32123, '127.0.0.1');
+    await app.init(); await app.listen(apiPort, '127.0.0.1');
     if (accounts) {
       // Both account and source workflows need the same admitted Genesis fixture.
       // The database/role identity above is checked before this deterministic test reset.

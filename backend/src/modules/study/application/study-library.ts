@@ -1,12 +1,30 @@
 import type { WriteScope } from '../../../application/write-scope';
 import type { PageWindow, PageCursor } from '../../../application/pagination';
 import type { StudySummary } from './ports';
-import type { StudyBuilderPort, StudySourcesPort, StudyStorePort } from './ports';
+import type { StudyBuilderPort, StudySourcesPort, StudyStorePort, StudyAuthorshipPort, StudyQuestionsPort } from './ports';
+import { authorshipReadings } from './apply-authorship';
 import type { Study, StudyView } from '../domain/study';
-import { StudyConflictError, StudyNotFoundError, StudyInputError } from './errors';
+import { StudyConflictError, StudyNotFoundError, StudyInputError, StudyGenerationSetupError, StudyGenerationUnavailableError, StudyQuestionUnavailableError } from './errors';
+import type { StudyQuestionContext, StudyQuestionAnswer } from '../domain/study-question';
+import { reviewQuestionAnswer } from './review-question-answer';
 
 export class StudyLibrary {
-  constructor(private readonly builder: StudyBuilderPort, private readonly store: StudyStorePort, private readonly sources: StudySourcesPort) {}
+  constructor(private readonly builder: StudyBuilderPort, private readonly store: StudyStorePort, private readonly sources: StudySourcesPort, private readonly authorship?: StudyAuthorshipPort, private readonly questions?: StudyQuestionsPort) {}
+  async ask(ownerId: string, id: string, version: number, question: string): Promise<StudyQuestionAnswer> {
+    const trimmed = question.trim();
+    if (!trimmed || !Number.isSafeInteger(version) || version < 1 || /[\uD800-\uDFFF]|\p{Cc}/u.test(trimmed) || new TextEncoder().encode(trimmed).byteLength > 500) throw new StudyInputError();
+    const study = await this.read(ownerId, id, version);
+    if (!this.questions) throw new StudyGenerationSetupError();
+    const context: StudyQuestionContext = Object.freeze({ reference: study.reference,
+      chapters: study.bookReading?.context.chapters ?? Object.freeze([Object.freeze({ number: study.reference.chapter, verses: study.reading?.context.verses ?? study.passage.verses })]),
+      ...(study.authorship ? { authorship: study.authorship } : {}),
+    });
+    try { return reviewQuestionAnswer(context, trimmed, await this.questions.answer(context, trimmed)); }
+    catch (cause) {
+      if (cause instanceof StudyGenerationUnavailableError) throw new StudyQuestionUnavailableError('Study question unavailable', { cause });
+      throw cause;
+    }
+  }
   async metadata(ownerId: string, id: string, version?: number): Promise<StudySummary> {
     const summary = await this.store.metadata(ownerId, id, version);
     if (!summary) throw new StudyNotFoundError();
@@ -21,9 +39,15 @@ export class StudyLibrary {
   async guardActive<T>(ownerId: string, id: string, write: (scope: WriteScope) => Promise<T>): Promise<T> { return this.store.guardActive(ownerId, id, write); }
   async beginDelete(ownerId: string, id: string): Promise<void> { await this.store.beginDelete(ownerId, id); }
   async finishDelete(ownerId: string, id: string): Promise<void> { await this.store.finishDelete(ownerId, id); }
-  private async deliver(study: Study): Promise<StudyView> { return study.forDelivery(await this.sources.availability(study.content.evidence)); }
-  async create(ownerId: string, translationId: string, reference: string): Promise<StudyView> {
-    const content = await this.builder.execute(translationId, reference);
+  private async deliver(study: Study): Promise<StudyView> {
+    const view = study.forDelivery(await this.sources.availability(study.content.evidence));
+    const authorship = this.authorship?.find(view.reference.bookCode);
+    return authorship === undefined ? view : Object.freeze({ ...view, authorship, ...authorshipReadings(view, authorship) });
+  }
+  async create(ownerId: string, translationId: string, reference: string, guided = false): Promise<StudyView> {
+    const generated = guided ? await this.builder.execute(translationId, reference, true) : await this.builder.execute(translationId, reference);
+    const authorship = this.authorship?.find(generated.reference.bookCode);
+    const content = authorship === undefined ? generated : { ...generated, ...authorshipReadings(generated, authorship) };
     return this.deliver(await this.store.create(ownerId, content));
   }
   async read(ownerId: string, id: string, version?: number): Promise<StudyView> {
@@ -31,11 +55,14 @@ export class StudyLibrary {
     if (study === null) throw new StudyNotFoundError();
     return this.deliver(study);
   }
-  async revise(ownerId: string, id: string, expectedVersion: number): Promise<StudyView> {
+  async revise(ownerId: string, id: string, expectedVersion: number, guided = false): Promise<StudyView> {
     const study = await this.store.find(ownerId, id);
     if (study === null) throw new StudyNotFoundError();
     if (study.version !== expectedVersion || expectedVersion === Number.MAX_SAFE_INTEGER) throw new StudyConflictError();
-    const content = await this.builder.execute(study.content.reference.translationId, study.content.reference.normalized);
+    const generated = guided ? await this.builder.execute(study.content.reference.translationId, study.content.reference.normalized, true)
+      : await this.builder.execute(study.content.reference.translationId, study.content.reference.normalized);
+    const authorship = this.authorship?.find(generated.reference.bookCode);
+    const content = authorship === undefined ? generated : { ...generated, ...authorshipReadings(generated, authorship) };
     let revised: Study;
     try { revised = await this.store.append(ownerId, id, expectedVersion, content); }
     catch (cause) { if (cause instanceof StudyConflictError && await this.store.find(ownerId, id) === null) throw new StudyNotFoundError(); throw cause; }

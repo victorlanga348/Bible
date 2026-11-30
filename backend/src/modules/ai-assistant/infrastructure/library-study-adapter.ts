@@ -18,6 +18,7 @@ export class LibraryStudyContextAdapter implements StudyContextPort {
   async read(ownerId: string, studyId: string, version: number): Promise<AiStudyContext> {
     try {
       const study = await this.library.read(ownerId, studyId, version);
+      if (study.reference.scope === 'book') throw new AiUnavailableError('Whole-book follow-up analysis is not available');
       const reference = new AnalysisReference(study.reference);
       const evidenceRefs = Object.freeze(study.evidence.map(row => Object.freeze({ sourceId: row.sourceId, excerptId: row.excerptId, textSha256: row.textSha256, locator: row.locator })));
       return Object.freeze({ id: study.id, version: study.version, reference, evidenceRefs });
