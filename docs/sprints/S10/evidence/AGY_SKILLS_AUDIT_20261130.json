@@ -1,0 +1,2429 @@
+{
+  "at": "2026-11-30T17:39:21.551Z",
+  "sourceRevision": "3ef6eb442baf940b443220b4dd9f238100b265cf",
+  "task": "S10-T005, skills audit only; no application change or project completion",
+  "installation": {
+    "skills": 44,
+    "copied": 42,
+    "reusedIdentical": 2,
+    "originalsUnchanged": true,
+    "completedUpstreamPackages": 13,
+    "structuralFailures": 0,
+    "pythonValidator": {
+      "status": "BLOCKED",
+      "reason": "PyYAML missing; no project dependency installed; structural JS validation recorded separately"
+    },
+    "nativeSearch": {
+      "skill": "ui-ux-pro-max",
+      "status": "NOT_RUN",
+      "reason": "data/scripts are regular pointer files; existing native package preserved"
+    },
+    "unavailableUpstreams": [
+      {
+        "repo": "vasilyu1983/AI-Agents-public",
+        "status": 404,
+        "action": "No substitute repository guessed; original local skill retained with missing reference inventory"
+      }
+    ]
+  },
+  "skills": [
+    {
+      "name": "algorithmic-art",
+      "installedName": "algorithmic-art",
+      "status": "COPIED",
+      "originalSha256": "f5ebae02ab0e2395f5cba8a2dc0595f74d342a90acec9e8f34f33ff8af02ba16",
+      "installedSha256": "a3f27ea90e4eb548569f27cc1f7a46f244498d2123ba9a39ca67cda6b636cb1e",
+      "files": 2,
+      "upstream": null,
+      "adaptations": [],
+      "structuralValidation": {
+        "result": "PASS",
+        "engine": "Existing js-yaml parser and Codex name/description/frontmatter checks; Python validator unavailable without PyYAML",
+        "errors": [],
+        "warnings": [],
+        "missingReferences": []
+      },
+      "audit": {
+        "status": "NOT_APPLICABLE",
+        "scope": "Não há geração de arte procedural neste pedido."
+      }
+    },
+    {
+      "name": "animate-skill",
+      "installedName": "animate-skill",
+      "status": "COPIED",
+      "originalSha256": "1f6fc32db24096cf89659fa52cba276a122abb75d00d9a4224fbb1ee70817a12",
+      "installedSha256": "e56ff41bc1937a5459dbe8ae4c90ca790780962faafb0863cdacacd0653157d7",
+      "files": 2,
+      "upstream": null,
+      "adaptations": [
+        "Quoted source description containing YAML colon"
+      ],
+      "structuralValidation": {
+        "result": "PASS",
+        "engine": "Existing js-yaml parser and Codex name/description/frontmatter checks; Python validator unavailable without PyYAML",
+        "errors": [],
+        "warnings": [],
+        "missingReferences": []
+      },
+      "audit": {
+        "status": "PARTIAL",
+        "scope": "Revisão de animação/pulsação sob reduced-motion; nenhum efeito novo criado."
+      }
+    },
+    {
+      "name": "brandkit",
+      "installedName": "brandkit",
+      "status": "COPIED",
+      "originalSha256": "1d8d03c6763aabc3fef7143cf46158972c77bee4c4281733d81c246311d81f90",
+      "installedSha256": "20a5f3ba5d42b7c6f7d8fefcdfda3e51501cd7d7790257ae116b59ffdbcdf26b",
+      "files": 2,
+      "upstream": null,
+      "adaptations": [],
+      "structuralValidation": {
+        "result": "PASS",
+        "engine": "Existing js-yaml parser and Codex name/description/frontmatter checks; Python validator unavailable without PyYAML",
+        "errors": [],
+        "warnings": [],
+        "missingReferences": []
+      },
+      "audit": {
+        "status": "NOT_APPLICABLE",
+        "scope": "Nenhuma marca externa solicitada; identidade editorial existente preservada."
+      }
+    },
+    {
+      "name": "canvas-design",
+      "installedName": "canvas-design",
+      "status": "COPIED",
+      "originalSha256": "67546ebdaf49c9f39c15b230454e3422dc8cdc58fb4ca3e17ed33d5e3e1b1dff",
+      "installedSha256": "630770366426a30a9a542aca1def6844885ec30651a013bc44912910239bc8fc",
+      "files": 2,
+      "upstream": null,
+      "adaptations": [],
+      "structuralValidation": {
+        "result": "PASS",
+        "engine": "Existing js-yaml parser and Codex name/description/frontmatter checks; Python validator unavailable without PyYAML",
+        "errors": [],
+        "warnings": [],
+        "missingReferences": []
+      },
+      "audit": {
+        "status": "NOT_APPLICABLE",
+        "scope": "Não há criação de imagem/cartaz/peça gráfica."
+      }
+    },
+    {
+      "name": "cloudflare-web-perf",
+      "installedName": "cloudflare-web-perf",
+      "status": "COPIED",
+      "originalSha256": "6317ef9977ee9192720291f3e07a68c154156961a55fc79b114da8948755bf81",
+      "installedSha256": "6419805dd01d1c56c82337b58a45435bc7a4174ccfb9c87fa43eb96eeffa42fd",
+      "files": 2,
+      "upstream": null,
+      "adaptations": [
+        "MCP-only prerequisite replaced with installed Chrome/Playwright/CDP; unsupported insights stay NOT_RUN"
+      ],
+      "structuralValidation": {
+        "result": "PASS",
+        "engine": "Existing js-yaml parser and Codex name/description/frontmatter checks; Python validator unavailable without PyYAML",
+        "errors": [],
+        "warnings": [],
+        "missingReferences": []
+      },
+      "audit": {
+        "status": "APPLIED",
+        "scope": "Trace CDP, rede, paints e métricas locais; adaptação MCP documentada."
+      }
+    },
+    {
+      "name": "color-expert",
+      "installedName": "color-expert",
+      "status": "COPIED",
+      "originalSha256": "36211faf32a989da606064b99827664c74cc957b44a318bebd9d945e8452ee86",
+      "installedSha256": "f7b4b2a054c1ac4c589662f8325bd43ee2da9d315fcf5dec35b2bd639408fa8e",
+      "files": 2,
+      "upstream": null,
+      "adaptations": [],
+      "structuralValidation": {
+        "result": "PASS",
+        "engine": "Existing js-yaml parser and Codex name/description/frontmatter checks; Python validator unavailable without PyYAML",
+        "errors": [],
+        "warnings": [],
+        "missingReferences": []
+      },
+      "audit": {
+        "status": "PARTIAL",
+        "scope": "Contraste e composição alfa observados; não é auditoria dos140guias ou criação de paleta."
+      }
+    },
+    {
+      "name": "content-strategy",
+      "installedName": "content-strategy",
+      "status": "COPIED",
+      "originalSha256": "fabd4fb0cb1650a80e64145b37a1c062b980d7db324f04f1a965092f38fabbcd",
+      "installedSha256": "8a6ba34ffc331a9936e2548910330b3449a0dc22d5f3f1c4a7b050b3b9fbf058",
+      "files": 2,
+      "upstream": null,
+      "adaptations": [],
+      "structuralValidation": {
+        "result": "PASS",
+        "engine": "Existing js-yaml parser and Codex name/description/frontmatter checks; Python validator unavailable without PyYAML",
+        "errors": [],
+        "warnings": [],
+        "missingReferences": []
+      },
+      "audit": {
+        "status": "APPLIED",
+        "scope": "Inventário e hierarquia de cânone, IA, notas, proveniência e ajuda; fontes/limites preservados."
+      }
+    },
+    {
+      "name": "copywriting-skill",
+      "installedName": "copywriting-skill",
+      "status": "COPIED",
+      "originalSha256": "6ccb48dc8ec82a53fb94de9702411f2a41754c155de30ab37ec03039a946bd9e",
+      "installedSha256": "3a281f2b65bd93a61c46f6ed0f128a997379927add073cd1e7b56c1be0e968b1",
+      "files": 2,
+      "upstream": null,
+      "adaptations": [
+        "Quoted source description containing YAML colon"
+      ],
+      "structuralValidation": {
+        "result": "PASS",
+        "engine": "Existing js-yaml parser and Codex name/description/frontmatter checks; Python validator unavailable without PyYAML",
+        "errors": [],
+        "warnings": [],
+        "missingReferences": []
+      },
+      "audit": {
+        "status": "NOT_APPLICABLE",
+        "scope": "Não há campanha/SEO/email comercial; microcopy coberta por UX writing."
+      }
+    },
+    {
+      "name": "css-animation-skill",
+      "installedName": "css-animation-skill",
+      "status": "COPIED",
+      "originalSha256": "993acb8f5b94213917094f3a68482b7bfd80c7dd9e386ea584534c10da2872bb",
+      "installedSha256": "2b17a8a9390b4c83e4ad9a3c27a445dbb3d04c0c9359656187a13f8ef070abf8",
+      "files": 2,
+      "upstream": null,
+      "adaptations": [],
+      "structuralValidation": {
+        "result": "PASS",
+        "engine": "Existing js-yaml parser and Codex name/description/frontmatter checks; Python validator unavailable without PyYAML",
+        "errors": [],
+        "warnings": [],
+        "missingReferences": []
+      },
+      "audit": {
+        "status": "NOT_APPLICABLE",
+        "scope": "Walkthrough/feature demo animado não solicitado; nenhum Claude-in-Chrome instalado."
+      }
+    },
+    {
+      "name": "dark-pattern-audit",
+      "installedName": "dark-pattern-audit",
+      "status": "COPIED",
+      "originalSha256": "8cef66dc00e9c343873bb62bcd9e4b9eb07c99a670e45c1b48d5147a0224c140",
+      "installedSha256": "c9a47181b729a9fae11af34ee4d94debc4e9aa12aa27119753a4982c441cc7cb",
+      "files": 19,
+      "upstream": [
+        "SidKH/skills",
+        "ce87f31a2adeeb99ef64ff4a5eabcfd12e8029c4"
+      ],
+      "adaptations": [
+        "Preserved source explicit-only invocation as Codex policy",
+        "Moved unsupported frontmatter key to source metadata: disable-model-invocation"
+      ],
+      "structuralValidation": {
+        "result": "PASS",
+        "engine": "Existing js-yaml parser and Codex name/description/frontmatter checks; Python validator unavailable without PyYAML",
+        "errors": [],
+        "warnings": [],
+        "missingReferences": []
+      },
+      "audit": {
+        "status": "APPLIED",
+        "scope": "Catálogo e pesquisa estática em código/copy; candidatos revistos, sem padrões persuasivos confirmados."
+      }
+    },
+    {
+      "name": "design-auditor",
+      "installedName": "design-auditor",
+      "status": "COPIED",
+      "originalSha256": "442c5748a2f829e3d347be786db214159bbb0c6affe4252d73835670689099dd",
+      "installedSha256": "052a2511cf5ae073341e4482db0c0edcdd1571f8e5f9b199dcffe8af59c8fdd5",
+      "files": 18,
+      "upstream": [
+        "Ashutos1997/claude-design-auditor-skill",
+        "e7a1f3153d8e7cbf485924a1b92b6110aa0be299"
+      ],
+      "adaptations": [
+        "Moved unsupported frontmatter key to source metadata: version"
+      ],
+      "structuralValidation": {
+        "result": "PASS",
+        "engine": "Existing js-yaml parser and Codex name/description/frontmatter checks; Python validator unavailable without PyYAML",
+        "errors": [],
+        "warnings": [],
+        "missingReferences": []
+      },
+      "audit": {
+        "status": "APPLIED",
+        "scope": "19categorias, critérios web pertinentes, achados deduplicados e notas heurísticas."
+      }
+    },
+    {
+      "name": "design-brief",
+      "installedName": "design-brief",
+      "status": "COPIED",
+      "originalSha256": "ac3b4d6a0427ba786188d6b5507b6c363aa663115123d935c9831a5b457cdb43",
+      "installedSha256": "7a0df34b0727b4083d787a598e0b150280abf2d6e4d436af159b16c3448038ce",
+      "files": 2,
+      "upstream": null,
+      "adaptations": [
+        "Quoted source description containing YAML colon"
+      ],
+      "structuralValidation": {
+        "result": "PASS",
+        "engine": "Existing js-yaml parser and Codex name/description/frontmatter checks; Python validator unavailable without PyYAML",
+        "errors": [],
+        "warnings": [],
+        "missingReferences": []
+      },
+      "audit": {
+        "status": "NOT_APPLICABLE",
+        "scope": "Sem novo briefing de produto ou redesign; plano de auditoria e PRODUCT existentes usados."
+      }
+    },
+    {
+      "name": "design-consultation",
+      "installedName": "design-consultation",
+      "status": "COPIED",
+      "originalSha256": "51a83572741b2f923e8b2c58d7c449d4c412454edc4516b7fd4959ef58213fd6",
+      "installedSha256": "9c990ff238406ed1141bec11e1153c724b4a24a1b0620b9d2384ae878a2e4551",
+      "files": 2,
+      "upstream": null,
+      "adaptations": [
+        "Quoted source description containing YAML colon"
+      ],
+      "structuralValidation": {
+        "result": "PASS",
+        "engine": "Existing js-yaml parser and Codex name/description/frontmatter checks; Python validator unavailable without PyYAML",
+        "errors": [],
+        "warnings": [],
+        "missingReferences": []
+      },
+      "audit": {
+        "status": "NOT_APPLICABLE",
+        "scope": "Não há criação de design system do zero."
+      }
+    },
+    {
+      "name": "design-debt-audit",
+      "installedName": "design-debt-audit",
+      "status": "COPIED",
+      "originalSha256": "dbf3f1151283bf05309bda2a06e4632a0581af0a93425fad3b2b9c1a116e1bd3",
+      "installedSha256": "71eb1d44af77c8ec566c204a628b57c0a624714e743a3dd20766740d9d91077c",
+      "files": 2,
+      "upstream": null,
+      "adaptations": [],
+      "structuralValidation": {
+        "result": "PASS",
+        "engine": "Existing js-yaml parser and Codex name/description/frontmatter checks; Python validator unavailable without PyYAML",
+        "errors": [],
+        "warnings": [],
+        "missingReferences": []
+      },
+      "audit": {
+        "status": "APPLIED",
+        "scope": "Registo de dívida, severidade/frequência/esforço e critérios de correção."
+      }
+    },
+    {
+      "name": "design-html",
+      "installedName": "design-html",
+      "status": "COPIED",
+      "originalSha256": "eea8906702207e1f5dc348bec6d93db707d4655b72c84243241f63099d96dea3",
+      "installedSha256": "994c847fedebcd70f7e1fb81a92f0972940d2c734d36523c6272cfe35219dc03",
+      "files": 2,
+      "upstream": null,
+      "adaptations": [],
+      "structuralValidation": {
+        "result": "PASS",
+        "engine": "Existing js-yaml parser and Codex name/description/frontmatter checks; Python validator unavailable without PyYAML",
+        "errors": [],
+        "warnings": [],
+        "missingReferences": []
+      },
+      "audit": {
+        "status": "NOT_APPLICABLE",
+        "scope": "Não há implementação de mockup/novo HTML de produto."
+      }
+    },
+    {
+      "name": "design-impact-reporting",
+      "installedName": "design-impact-reporting",
+      "status": "COPIED",
+      "originalSha256": "0ce36e1fde617c1cf21a176f287960d2d7f44ac8004769c70256701166c9ca31",
+      "installedSha256": "5b675bd6caca5f65ca4ba4e73637fbab982e700a9e8371e8b29bdc93215f6c4c",
+      "files": 2,
+      "upstream": null,
+      "adaptations": [],
+      "structuralValidation": {
+        "result": "PASS",
+        "engine": "Existing js-yaml parser and Codex name/description/frontmatter checks; Python validator unavailable without PyYAML",
+        "errors": [],
+        "warnings": [],
+        "missingReferences": []
+      },
+      "audit": {
+        "status": "PARTIAL",
+        "scope": "Métricas técnicas/baseline e impacto esperado; sem SUS/NPS/conversão ou causalidade inventados."
+      }
+    },
+    {
+      "name": "design-review-garrytan",
+      "installedName": "design-review-garrytan",
+      "status": "COPIED",
+      "originalSha256": "7e507f537edc8f2e7f4092018a8a1add7914afaf454760cb77c036fe13f4a586",
+      "installedSha256": "0622ce7f0561e1460a45f2be00ff97d7c9d1606188b850820ced7100a7d646c3",
+      "files": 2,
+      "upstream": null,
+      "adaptations": [
+        "Quoted source description containing YAML colon"
+      ],
+      "structuralValidation": {
+        "result": "PASS",
+        "engine": "Existing js-yaml parser and Codex name/description/frontmatter checks; Python validator unavailable without PyYAML",
+        "errors": [],
+        "warnings": [],
+        "missingReferences": []
+      },
+      "audit": {
+        "status": "NOT_APPLICABLE",
+        "scope": "Fluxo de reparação/gstack/commits de UI fora desta fase diagnóstica; revisão visual coberta pelos perfis aplicados."
+      }
+    },
+    {
+      "name": "design-system-governance",
+      "installedName": "design-system-governance",
+      "status": "COPIED",
+      "originalSha256": "a1b17ea162b282da577ac8d02ae61c503241336215a716e5060b54f736d6da05",
+      "installedSha256": "2e2eb92a3ec28e47632e2b13bcce7ab3187a61c258c07151925ed20289bd4bf5",
+      "files": 2,
+      "upstream": null,
+      "upstreamResources": {
+        "repo": "Owl-Listener/designer-skills",
+        "revision": "9a6930cf84a822eb458624bd11c61aac5bbdf224"
+      },
+      "adaptations": [
+        "Quoted source description containing YAML colon",
+        "Replaced local README incorrectly presented as governance skill with actual pinned upstream skill; archived original retained"
+      ],
+      "structuralValidation": {
+        "result": "PASS",
+        "engine": "Existing js-yaml parser and Codex name/description/frontmatter checks; Python validator unavailable without PyYAML",
+        "errors": [],
+        "warnings": [],
+        "missingReferences": []
+      },
+      "audit": {
+        "status": "PARTIAL",
+        "scope": "Fontes de verdade e gates do projeto pessoal; modelo multiequipa não aplicável."
+      }
+    },
+    {
+      "name": "design-tokens-skill",
+      "installedName": "design-tokens-skill",
+      "status": "COPIED",
+      "originalSha256": "6b0b233c29bd6089f2a4a8c94de71ace2ba39a9e7299c3b33e1ce118af417e82",
+      "installedSha256": "a73c43be224183c1e5ddea358f0687b5a683207cd4df42233aca5c7e8604ece5",
+      "files": 15,
+      "upstream": null,
+      "upstreamResources": {
+        "repo": "ilikescience/design-tokens-skill",
+        "revision": "787f9724ecc171715d132cdde2215a7ab88d8b0d"
+      },
+      "adaptations": [
+        "Completed supporting resources from pinned upstream; retained copied local skill body"
+      ],
+      "structuralValidation": {
+        "result": "PASS",
+        "engine": "Existing js-yaml parser and Codex name/description/frontmatter checks; Python validator unavailable without PyYAML",
+        "errors": [],
+        "warnings": [],
+        "missingReferences": []
+      },
+      "audit": {
+        "status": "PARTIAL",
+        "scope": "Variáveis/aliases CSS; exportação/validação DTCG não aplicável sem ficheiro DTCG."
+      }
+    },
+    {
+      "name": "extract-design-md",
+      "installedName": "extract-design-md",
+      "status": "COPIED",
+      "originalSha256": "7bb7c3b98a13fcb57523d8c01b73c4cbf4e4359e4d51ee2a89bce692d0cfc37a",
+      "installedSha256": "d8f0fc5caf4e7895b267b97174fe6e2373da9d094688579b0bb8ee5e57a0f268",
+      "files": 10,
+      "upstream": null,
+      "upstreamResources": {
+        "repo": "google-labs-code/stitch-skills",
+        "revision": "39e9ba2941c68c8ec50c00543680137ff5bf2bea"
+      },
+      "adaptations": [
+        "Completed full pinned upstream package after local stub reference gaps were detected; original archive retained",
+        "Aligned upstream name with preserved Codex directory"
+      ],
+      "structuralValidation": {
+        "result": "PASS",
+        "engine": "Existing js-yaml parser and Codex name/description/frontmatter checks; Python validator unavailable without PyYAML",
+        "errors": [],
+        "warnings": [],
+        "missingReferences": []
+      },
+      "audit": {
+        "status": "NOT_APPLICABLE",
+        "scope": "Projeto não contém output Google Stitch a extrair."
+      }
+    },
+    {
+      "name": "fixing-accessibility",
+      "installedName": "fixing-accessibility",
+      "status": "COPIED",
+      "originalSha256": "e30a0107fc6ea1187f991a172cc012a4c660673ee5f81cc975765cdc609e0bcb",
+      "installedSha256": "e1d128dd4453437b0a091db0e77502d369086d5e9164c4f407a197b12c4f64df",
+      "files": 2,
+      "upstream": null,
+      "adaptations": [],
+      "structuralValidation": {
+        "result": "PASS",
+        "engine": "Existing js-yaml parser and Codex name/description/frontmatter checks; Python validator unavailable without PyYAML",
+        "errors": [],
+        "warnings": [],
+        "missingReferences": []
+      },
+      "audit": {
+        "status": "APPLIED",
+        "scope": "Nomes AX, teclado/foco/Escape, ARIA, formulários, contraste e estados."
+      }
+    },
+    {
+      "name": "format-storybook",
+      "installedName": "format-storybook",
+      "status": "COPIED",
+      "originalSha256": "2e4f801f2f301c34c6ca0cd6e47a3ee99a8c009b5e68c0333c47bd620684d58b",
+      "installedSha256": "7785a7cf706c6a1282f193e8b134acaf0025c89a90e7df6492bc1a6b6f082dd7",
+      "files": 7,
+      "upstream": null,
+      "upstreamResources": {
+        "repo": "mikemai2awesome/agent-skills",
+        "revision": "5ca6fcf3a2d8a181ad597825dc799a250ccae7cd"
+      },
+      "adaptations": [
+        "Completed full pinned upstream package after local stub reference gaps were detected; original archive retained"
+      ],
+      "structuralValidation": {
+        "result": "PASS",
+        "engine": "Existing js-yaml parser and Codex name/description/frontmatter checks; Python validator unavailable without PyYAML",
+        "errors": [],
+        "warnings": [],
+        "missingReferences": []
+      },
+      "audit": {
+        "status": "NOT_APPLICABLE",
+        "scope": "Não há Storybook no projeto; não criar dependência para executar a skill."
+      }
+    },
+    {
+      "name": "frontend-design",
+      "installedName": "agy-frontend-design",
+      "status": "COPIED",
+      "originalSha256": "8b86d3b5c063efaea12ca28941920cd83674f9012605973f223627412c866270",
+      "installedSha256": "5e600f9fb57bdd5bf2a6cc9d23e6093d0f6c914049e01f053e22807f5ee3c78b",
+      "files": 3,
+      "upstream": null,
+      "adaptations": [
+        "Namespaced name; existing Codex skill preserved"
+      ],
+      "structuralValidation": {
+        "result": "PASS",
+        "engine": "Existing js-yaml parser and Codex name/description/frontmatter checks; Python validator unavailable without PyYAML",
+        "errors": [],
+        "warnings": [],
+        "missingReferences": []
+      },
+      "audit": {
+        "status": "NOT_APPLICABLE",
+        "scope": "Variante importada agy-frontend-design para criação; não há nova interface/redesign neste pedido."
+      }
+    },
+    {
+      "name": "impeccable",
+      "installedName": "impeccable",
+      "status": "REUSED_IDENTICAL",
+      "originalSha256": "23d203b9c731c2245dfc026f8fb5245ff0fbff41b997139e2d28cf0fc78546ea",
+      "installedSha256": "23d203b9c731c2245dfc026f8fb5245ff0fbff41b997139e2d28cf0fc78546ea",
+      "files": 59,
+      "upstream": null,
+      "adaptations": [],
+      "structuralValidation": {
+        "result": "PASS",
+        "engine": "Existing js-yaml parser and Codex name/description/frontmatter checks; Python validator unavailable without PyYAML",
+        "errors": [],
+        "warnings": [
+          "Unsupported fields: version"
+        ],
+        "missingReferences": []
+      },
+      "audit": {
+        "status": "APPLIED",
+        "scope": "Contexto carregado, cinco dimensões, detector em seis ficheiros e revisão manual."
+      }
+    },
+    {
+      "name": "information-architecture-and-navigation",
+      "installedName": "information-architecture-and-navigation",
+      "status": "COPIED",
+      "originalSha256": "4d0c387084c820ec9aaee3afa965a6b1dc192527adba47677f317c044343e1d3",
+      "installedSha256": "52bcd34a3e30b9547ce746a7c43fb72e36f8904b6b137222d5c0a1a68b21e04d",
+      "files": 2,
+      "upstream": null,
+      "adaptations": [
+        "Quoted source description containing YAML colon"
+      ],
+      "structuralValidation": {
+        "result": "PASS",
+        "engine": "Existing js-yaml parser and Codex name/description/frontmatter checks; Python validator unavailable without PyYAML",
+        "errors": [],
+        "warnings": [],
+        "missingReferences": []
+      },
+      "audit": {
+        "status": "PARTIAL",
+        "scope": "Rotas, estado/contexto, menus e tabs; sem card sorting/tree testing humano."
+      }
+    },
+    {
+      "name": "interfaces-that-feel",
+      "installedName": "interfaces-that-feel",
+      "status": "COPIED",
+      "originalSha256": "53e277f212707f3eeb772cad1b28939118123205ac5c96f5fb12e75f674c423a",
+      "installedSha256": "263015c09f4f2464d8a62f794943a39e2ad2a868a4685ae55906b4bfa6d7b862",
+      "files": 2,
+      "upstream": null,
+      "adaptations": [],
+      "structuralValidation": {
+        "result": "PASS",
+        "engine": "Existing js-yaml parser and Codex name/description/frontmatter checks; Python validator unavailable without PyYAML",
+        "errors": [],
+        "warnings": [],
+        "missingReferences": []
+      },
+      "audit": {
+        "status": "PARTIAL",
+        "scope": "Revisão profissional de feedback e recuperação; sem alegar emoções de participantes."
+      }
+    },
+    {
+      "name": "make-interfaces-better",
+      "installedName": "make-interfaces-better",
+      "status": "COPIED",
+      "originalSha256": "e79c1f289984652c4da7fb3174d2fd919a3dc9127f89a2b03318a5532555048d",
+      "installedSha256": "83d34fe93fc422bf68fbc3a3cec22f09687b87daef013e503b5fab33e1df2875",
+      "files": 8,
+      "upstream": null,
+      "upstreamResources": {
+        "repo": "jakubkrehel/make-interfaces-feel-better",
+        "revision": "6d9f2f1df10e8ce2ae1708598a73b0506fb98794"
+      },
+      "adaptations": [
+        "Completed supporting resources from pinned upstream; retained copied local skill body"
+      ],
+      "structuralValidation": {
+        "result": "PASS",
+        "engine": "Existing js-yaml parser and Codex name/description/frontmatter checks; Python validator unavailable without PyYAML",
+        "errors": [],
+        "warnings": [],
+        "missingReferences": []
+      },
+      "audit": {
+        "status": "PARTIAL",
+        "scope": "Tipografia/transições e revisão do resultado; impacto de transições não medido não vira defeito."
+      }
+    },
+    {
+      "name": "mobile-app-design",
+      "installedName": "mobile-app-design",
+      "status": "COPIED",
+      "originalSha256": "fdfbbe308b0a2ec541eb2ccf0a680560634da6c6d0c1f9c650fe508b9f39381f",
+      "installedSha256": "bd0d49aebf9fad9c0c69f31cbd5a031e1242baa42125aeb1645afb2d64f6ef86",
+      "files": 2,
+      "upstream": null,
+      "adaptations": [],
+      "structuralValidation": {
+        "result": "PASS",
+        "engine": "Existing js-yaml parser and Codex name/description/frontmatter checks; Python validator unavailable without PyYAML",
+        "errors": [],
+        "warnings": [],
+        "missingReferences": []
+      },
+      "audit": {
+        "status": "PARTIAL",
+        "scope": "Web responsiva e toque emulado; não certifica iOS/Android ou dispositivo físico."
+      }
+    },
+    {
+      "name": "neo-user-journey",
+      "installedName": "neo-user-journey",
+      "status": "COPIED",
+      "originalSha256": "b0bf554452632a3b9cb8e8fcbe5a40ca469b687b04ae635f88e32b1573695e41",
+      "installedSha256": "6c4d795bb3266dadf63d70c71ede5fa993acd9d51bbb151837651ab32cc77b33",
+      "files": 15,
+      "upstream": [
+        "Cornjebus/neo-user-journey",
+        "cd4e40d1e40cef2749bb46cdf05a9ec0c59eab7b"
+      ],
+      "adaptations": [
+        "Aligned frontmatter name with Codex directory"
+      ],
+      "structuralValidation": {
+        "result": "PASS",
+        "engine": "Existing js-yaml parser and Codex name/description/frontmatter checks; Python validator unavailable without PyYAML",
+        "errors": [],
+        "warnings": [],
+        "missingReferences": []
+      },
+      "audit": {
+        "status": "APPLIED",
+        "scope": "Percursos Playwright e walkthrough técnico; não representa pesquisa com utilizadores humanos."
+      }
+    },
+    {
+      "name": "p5js-hermes",
+      "installedName": "p5js-hermes",
+      "status": "COPIED",
+      "originalSha256": "30955d1fb07b971c36db6a43e049fb50a0bac8876d2659afb6ae6ba7a45027f6",
+      "installedSha256": "3a0ba11a66f796372b044714fa7333fe5c73cc9d81a5753d127899ffe0954a98",
+      "files": 18,
+      "upstream": null,
+      "upstreamResources": {
+        "repo": "nousresearch/hermes-agent",
+        "revision": "326bc6eabae2c0bdf289fccb41f7b0c443adaf18"
+      },
+      "adaptations": [
+        "Completed full pinned upstream package after local stub reference gaps were detected; original archive retained",
+        "Aligned upstream name with preserved Codex directory"
+      ],
+      "structuralValidation": {
+        "result": "PASS",
+        "engine": "Existing js-yaml parser and Codex name/description/frontmatter checks; Python validator unavailable without PyYAML",
+        "errors": [],
+        "warnings": [],
+        "missingReferences": []
+      },
+      "audit": {
+        "status": "NOT_APPLICABLE",
+        "scope": "Não há aplicação p5.js ou arte generativa."
+      }
+    },
+    {
+      "name": "plan-design-review",
+      "installedName": "plan-design-review",
+      "status": "COPIED",
+      "originalSha256": "8b304a36ab26fa282b4de369fe28de90f9a85d41994f935b36e8ba26797aaece",
+      "installedSha256": "95e204b93c1bfb12626eaf693dc39bef1d1967e92a596b55c282701d60dcc8ef",
+      "files": 2,
+      "upstream": null,
+      "adaptations": [],
+      "structuralValidation": {
+        "result": "PASS",
+        "engine": "Existing js-yaml parser and Codex name/description/frontmatter checks; Python validator unavailable without PyYAML",
+        "errors": [],
+        "warnings": [],
+        "missingReferences": []
+      },
+      "audit": {
+        "status": "NOT_APPLICABLE",
+        "scope": "Não há plano de nova UI a corrigir; tarefa é auditoria da implementação existente."
+      }
+    },
+    {
+      "name": "product-position",
+      "installedName": "product-position",
+      "status": "COPIED",
+      "originalSha256": "55a624d16b92a0b57058dd7d00ed3ee38a95395290f84e307d63bcf059cc851a",
+      "installedSha256": "e7bc184224546659d76e0306c80f477a18c3c36b78b6d4c5efa83d8239873d3f",
+      "files": 2,
+      "upstream": null,
+      "adaptations": [],
+      "structuralValidation": {
+        "result": "PASS",
+        "engine": "Existing js-yaml parser and Codex name/description/frontmatter checks; Python validator unavailable without PyYAML",
+        "errors": [],
+        "warnings": [],
+        "missingReferences": []
+      },
+      "audit": {
+        "status": "NOT_APPLICABLE",
+        "scope": "Não há posicionamento comercial B2B/SaaS."
+      }
+    },
+    {
+      "name": "project-standards",
+      "installedName": "project-standards",
+      "status": "COPIED",
+      "originalSha256": "059a27b74af428d144bd41a93a99fed0e14bc916d8c788abb3e8069419966c3d",
+      "installedSha256": "915b05841dfb388d2c861db6678563c992f656c9397e486d669190bee7b28cb3",
+      "files": 1,
+      "upstream": null,
+      "adaptations": [
+        "Scoped third-party personal defaults to compatible review guidance; did not adopt them as user-wide architecture preferences"
+      ],
+      "structuralValidation": {
+        "result": "PASS",
+        "engine": "Existing js-yaml parser and Codex name/description/frontmatter checks; Python validator unavailable without PyYAML",
+        "errors": [],
+        "warnings": [],
+        "missingReferences": []
+      },
+      "audit": {
+        "status": "PARTIAL",
+        "scope": "Apenas checks compatíveis; não reorganiza backend/frontend nem substitui NestJS/contratos."
+      }
+    },
+    {
+      "name": "remotion-best-practices",
+      "installedName": "remotion-best-practices",
+      "status": "COPIED",
+      "originalSha256": "173c04c86fa4416d61f073f197a4571952a5aa94ec43bca399220c7ec9e8c00d",
+      "installedSha256": "c2c24c4757a1d2149491a33154f7e2e8638b40ec4e301e509dd4eeef3454363c",
+      "files": 134,
+      "upstream": null,
+      "upstreamResources": {
+        "repo": "remotion-dev/skills",
+        "revision": "10b5cd071dbddba63e0cf14f651a0dea529eae53"
+      },
+      "adaptations": [
+        "Completed full pinned upstream package after local stub reference gaps were detected; original archive retained"
+      ],
+      "structuralValidation": {
+        "result": "PASS",
+        "engine": "Existing js-yaml parser and Codex name/description/frontmatter checks; Python validator unavailable without PyYAML",
+        "errors": [],
+        "warnings": [],
+        "missingReferences": []
+      },
+      "audit": {
+        "status": "NOT_APPLICABLE",
+        "scope": "Não há vídeo/Remotion a produzir."
+      }
+    },
+    {
+      "name": "search-ux",
+      "installedName": "search-ux",
+      "status": "COPIED",
+      "originalSha256": "fb7531da8fad3b58b92172b687660bedd33fda7a04632caf9276c6833e553c10",
+      "installedSha256": "bd4e635b25200fd18101ec0197c4a9cb134331b7035f250239adebde9d41d0b1",
+      "files": 2,
+      "upstream": null,
+      "adaptations": [],
+      "structuralValidation": {
+        "result": "PASS",
+        "engine": "Existing js-yaml parser and Codex name/description/frontmatter checks; Python validator unavailable without PyYAML",
+        "errors": [],
+        "warnings": [],
+        "missingReferences": []
+      },
+      "audit": {
+        "status": "APPLIED",
+        "scope": "Pesquisa, zero-resultados, conservação da query e recuperação."
+      }
+    },
+    {
+      "name": "shader-dev",
+      "installedName": "shader-dev",
+      "status": "COPIED",
+      "originalSha256": "fc2ccce72012a049e330e941541d768bd729c2c754560ad7460fea3c82541e9d",
+      "installedSha256": "2f12fae28df9d73ab43132fa2fbf9be09c9b7635bb576b45f7b1f84429b5e441",
+      "files": 76,
+      "upstream": null,
+      "upstreamResources": {
+        "repo": "MiniMax-AI/skills",
+        "revision": "02853d885acb1abc157477ce00c4d98a8ed14a71"
+      },
+      "adaptations": [
+        "Quoted source description containing YAML colon",
+        "Completed full pinned upstream package after local stub reference gaps were detected; original archive retained"
+      ],
+      "structuralValidation": {
+        "result": "PASS",
+        "engine": "Existing js-yaml parser and Codex name/description/frontmatter checks; Python validator unavailable without PyYAML",
+        "errors": [],
+        "warnings": [],
+        "missingReferences": []
+      },
+      "audit": {
+        "status": "NOT_APPLICABLE",
+        "scope": "Não há WebGL/GLSL/shaders no escopo."
+      }
+    },
+    {
+      "name": "software-ux-research",
+      "installedName": "software-ux-research",
+      "status": "COPIED",
+      "originalSha256": "b8f113d1843ef9392b53745496ae3d9b4147eff68e7816b7884472a1222c2b39",
+      "installedSha256": "5067ffc8c8533bd62cf59ad17120ab1b684d6491dee0ff360b09e879bc081d27",
+      "files": 2,
+      "upstream": null,
+      "adaptations": [],
+      "structuralValidation": {
+        "result": "PASS",
+        "engine": "Existing js-yaml parser and Codex name/description/frontmatter checks; Python validator unavailable without PyYAML",
+        "errors": [],
+        "warnings": [],
+        "missingReferences": [
+          "../software-ui-ux-design/SKILL.md",
+          "../software-accessibility/SKILL.md",
+          "../qa-testing-accessibility/SKILL.md",
+          "../qa-observability/SKILL.md",
+          "references/consumer-experience-quality.md",
+          "references/ai-in-research.md",
+          "references/agentic-evaluation-methods.md",
+          "references/usability-testing-guide.md",
+          "references/survey-design-guide.md",
+          "references/ux-audit-framework.md",
+          "references/priority-based-ux-audit.md",
+          "references/ux-metrics-framework.md",
+          "references/research-repository-management.md",
+          "references/ab-testing-implementation.md",
+          "references/non-technical-user-research.md",
+          "references/ia-testing-guide.md",
+          "references/evaluative-methods-guide.md",
+          "references/consumer-recruiting-guide.md",
+          "references/research-frameworks.md",
+          "references/customer-journey-mapping.md",
+          "references/competitive-ux-analysis.md",
+          "references/review-mining-playbook.md",
+          "references/pain-point-extraction.md",
+          "references/feedback-tools-guide.md",
+          "references/demographic-research-methods.md",
+          "references/remote-research-patterns.md",
+          "references/evaluative-research-loop.md",
+          "references/bigtech-feedback-patterns.md",
+          "data/sources.json",
+          "assets/research-plan-template.md",
+          "assets/testing/usability-test-plan.md",
+          "assets/testing/usability-testing-checklist.md",
+          "assets/audits/heuristic-evaluation-template.md",
+          "assets/audits/ux-audit-report-template.md",
+          "assets/metrics/ux-metrics-dashboard.md"
+        ]
+      },
+      "audit": {
+        "status": "PARTIAL",
+        "scope": "Método local lido;35referências ausentes e upstream404; pesquisa humana não executada."
+      }
+    },
+    {
+      "name": "taste-design-stitch",
+      "installedName": "taste-design-stitch",
+      "status": "COPIED",
+      "originalSha256": "f96e744916483e5b9c28f95cb9471e672f5045b9de87fa6b6d50bccd493dc17f",
+      "installedSha256": "e810b910dd39cc144d91d61ba5a364a6fb195bf6eec31b638929930bf3760cca",
+      "files": 2,
+      "upstream": null,
+      "adaptations": [],
+      "structuralValidation": {
+        "result": "PASS",
+        "engine": "Existing js-yaml parser and Codex name/description/frontmatter checks; Python validator unavailable without PyYAML",
+        "errors": [],
+        "warnings": [],
+        "missingReferences": []
+      },
+      "audit": {
+        "status": "NOT_APPLICABLE",
+        "scope": "Não há output Google Stitch."
+      }
+    },
+    {
+      "name": "taste-skill",
+      "installedName": "agy-taste-skill",
+      "status": "COPIED",
+      "originalSha256": "8995b5f9fcccb5798882cba162ab6768fc5c34e1084b6eaaac6d526c82c5b1bf",
+      "installedSha256": "3b22ea708ec9a216070e0bea625b1d782c87823b28c04fa37e01dcfc89292e4f",
+      "files": 2,
+      "upstream": null,
+      "adaptations": [
+        "Namespaced name; existing Codex skill preserved"
+      ],
+      "structuralValidation": {
+        "result": "PASS",
+        "engine": "Existing js-yaml parser and Codex name/description/frontmatter checks; Python validator unavailable without PyYAML",
+        "errors": [],
+        "warnings": [],
+        "missingReferences": []
+      },
+      "audit": {
+        "status": "NOT_APPLICABLE",
+        "scope": "Variante agy-taste-skill para criação; não substituir a identidade aprovada durante diagnóstico."
+      }
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "installedName": "ui-ux-pro-max",
+      "status": "REUSED_IDENTICAL",
+      "originalSha256": "f571a0ab228ad3ad3ac41a51c2c3450a9edb6ac3eb65f16baf5b459d01d53689",
+      "installedSha256": "f571a0ab228ad3ad3ac41a51c2c3450a9edb6ac3eb65f16baf5b459d01d53689",
+      "files": 3,
+      "upstream": null,
+      "adaptations": [],
+      "structuralValidation": {
+        "result": "PASS",
+        "engine": "Existing js-yaml parser and Codex name/description/frontmatter checks; Python validator unavailable without PyYAML",
+        "errors": [],
+        "warnings": [],
+        "missingReferences": []
+      },
+      "audit": {
+        "status": "PARTIAL",
+        "scope": "Checklist prioritário lido/aplicado; busca automática não executada: data/scripts são ficheiros-pointers."
+      }
+    },
+    {
+      "name": "user-research-cookiy",
+      "installedName": "user-research-cookiy",
+      "status": "COPIED",
+      "originalSha256": "a0a8316b482458717618b2e97bcf6d79f77c448ce3c5842ec26d95c920c381d9",
+      "installedSha256": "4798f84d3a8819f7213d87f82c0c458191406829e9a91eda821498eae960498d",
+      "files": 30,
+      "upstream": null,
+      "upstreamResources": {
+        "repo": "cookiy-ai/user-research-skill",
+        "revision": "4aa62a47150e17b00bcade08f340aeb7755fd2c0"
+      },
+      "adaptations": [
+        "Quoted source description containing YAML colon",
+        "Completed supporting resources from pinned upstream"
+      ],
+      "structuralValidation": {
+        "result": "PASS",
+        "engine": "Existing js-yaml parser and Codex name/description/frontmatter checks; Python validator unavailable without PyYAML",
+        "errors": [],
+        "warnings": [],
+        "missingReferences": []
+      },
+      "audit": {
+        "status": "NOT_APPLICABLE",
+        "scope": "Sem entrevistas/participantes/Cookiy; nenhum dado enviado a serviço externo de pesquisa."
+      }
+    },
+    {
+      "name": "ux-writing-skill",
+      "installedName": "ux-writing-skill",
+      "status": "COPIED",
+      "originalSha256": "12880baabaaa123ffc988236064a30f16e7237be3c310432127ba61eb14cf28d",
+      "installedSha256": "8d03e9c7d7129177e50ab62bf439683edc57e202e090d2a9632aec285a57b52b",
+      "files": 2,
+      "upstream": null,
+      "adaptations": [],
+      "structuralValidation": {
+        "result": "PASS",
+        "engine": "Existing js-yaml parser and Codex name/description/frontmatter checks; Python validator unavailable without PyYAML",
+        "errors": [],
+        "warnings": [],
+        "missingReferences": []
+      },
+      "audit": {
+        "status": "APPLIED",
+        "scope": "Textos de ações/erros/vazio/ajuda, consistência e clareza."
+      }
+    },
+    {
+      "name": "wiggle-claude-skill",
+      "installedName": "wiggle-claude-skill",
+      "status": "COPIED",
+      "originalSha256": "63d2a932d0842958f615ae10d822b4a39e33081e897fb0c6a7acc8e68c25dbd2",
+      "installedSha256": "ddfbfb2f17ae5d1ed847e69ac560926446f512fcf345e9f954f2e9c9d3e03b6d",
+      "files": 39,
+      "upstream": null,
+      "upstreamResources": {
+        "repo": "talknerdytome-labs/wiggle-claude-skill",
+        "revision": "134544b0d56272781a7585abdeb781417d2bdb8e"
+      },
+      "adaptations": [
+        "Completed full pinned upstream package after local stub reference gaps were detected; original archive retained",
+        "Aligned upstream name with preserved Codex directory"
+      ],
+      "structuralValidation": {
+        "result": "PASS",
+        "engine": "Existing js-yaml parser and Codex name/description/frontmatter checks; Python validator unavailable without PyYAML",
+        "errors": [],
+        "warnings": [],
+        "missingReferences": []
+      },
+      "audit": {
+        "status": "NOT_APPLICABLE",
+        "scope": "Não há animação de logótipo/Lottie/GIF solicitada."
+      }
+    },
+    {
+      "name": "work-with-design-systems",
+      "installedName": "work-with-design-systems",
+      "status": "COPIED",
+      "originalSha256": "0f70f0f9265283296220bf55a7fd265c942e74833acdca94f26c3379a0f54aa6",
+      "installedSha256": "8b8572ec777b7af1fe26a61f3fa9fa2fc00bf0f4ad31f8baeeb4bf252eb33d39",
+      "files": 2,
+      "upstream": null,
+      "adaptations": [],
+      "structuralValidation": {
+        "result": "PASS",
+        "engine": "Existing js-yaml parser and Codex name/description/frontmatter checks; Python validator unavailable without PyYAML",
+        "errors": [],
+        "warnings": [],
+        "missingReferences": []
+      },
+      "audit": {
+        "status": "NOT_APPLICABLE",
+        "scope": "Fluxo Figma não aplicável a este repositório sem ficheiro/sessão Figma."
+      }
+    }
+  ],
+  "frontendSources": [
+    {
+      "file": "frontend/src/App.css",
+      "sha256": "6e25a776d3e8102da5bacb3cb99f4a5fc662a2e01e6143140671a556d28c3d5c"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "sha256": "76219e76e1a51139150e8b0f19d1f0aa3da031df2025d2ac0bdbef86f557c467"
+    },
+    {
+      "file": "frontend/src/features/assistant/context-panel.tsx",
+      "sha256": "a08e02501338d4def051379b6194de9eef8bdef82ca083ae4095f9f8c699ed5b"
+    },
+    {
+      "file": "frontend/src/features/assistant/conversation-panel.tsx",
+      "sha256": "07c56f846ba27fb62bfb492c925651920df0ca16bc1d94335e51c15dc632f513"
+    },
+    {
+      "file": "frontend/src/features/assistant/study-questions.tsx",
+      "sha256": "4755644a9cbe9a31587ddf8743cf2049701dc564f00a6bc63d5a76ff5c96013b"
+    },
+    {
+      "file": "frontend/src/features/canon/reader-view.tsx",
+      "sha256": "c2ab3006806281991a6c1114ad5ddc81a11783ac5d5cacd226c9de50cb990b08"
+    },
+    {
+      "file": "frontend/src/features/canon/reading-preferences.tsx",
+      "sha256": "8e978f05e0c2b003bcf93876fc86696c74764e47b2214684f351b670f2f5e921"
+    },
+    {
+      "file": "frontend/src/features/canon/reference-search.tsx",
+      "sha256": "6b38c2efe1592ca7a4ff43889b847a2c56f8c38ff217772c4d1e930e99d2895c"
+    },
+    {
+      "file": "frontend/src/features/cross-ref/cross-ref-panel.tsx",
+      "sha256": "0af10c860118a4798b22f003a5953134e30fa8d3f95ed93dadcb0d598a7c86fd"
+    },
+    {
+      "file": "frontend/src/features/sources/sources-view.tsx",
+      "sha256": "7105670d5ef41affd183a2dfed6a446e6dd64da11ff5f1c09be0fdd5c4df0d50"
+    },
+    {
+      "file": "frontend/src/features/studies/authorship-details.tsx",
+      "sha256": "f269f4c6e96ef213885163becc3a903149cd232151a36fa643f81fba290ec0dd"
+    },
+    {
+      "file": "frontend/src/features/studies/book-study-reading.tsx",
+      "sha256": "fba20fce360dacd5e6de455a838a08f1a1b55a467a6c7d983dcbf135d0cc6e16"
+    },
+    {
+      "file": "frontend/src/features/studies/study-reading.tsx",
+      "sha256": "d15e5cf6be201e24b3c3754d52794ad7b8e5099fdc47a51349f2e2a080a9ed93"
+    },
+    {
+      "file": "frontend/src/features/studies/study-view.tsx",
+      "sha256": "137c8aa9c4d29c267e8cc1b16de22ec778b10e8d75bd4c77b55ccf86cda5a47a"
+    },
+    {
+      "file": "frontend/src/features/workspace/history-view.tsx",
+      "sha256": "252ada9b73b19c06d33c45f3d70572f720aa83ab7b7a38db820a597e4aad4fa0"
+    },
+    {
+      "file": "frontend/src/features/workspace/study-notes.tsx",
+      "sha256": "764d1add6630667b5b5352ca2cec4df935f3a69934e7d29f088c7aba02e9b138"
+    },
+    {
+      "file": "frontend/src/index.css",
+      "sha256": "cf7bcf3470d7be7aec6c619c12a2a4f381dd6a049b396c148b782a1be2f9fc16"
+    },
+    {
+      "file": "frontend/src/main.tsx",
+      "sha256": "6e9e5807fcbd48b75a96db5cbef36c996262196be42e6d4760dc86babbe61ad2"
+    },
+    {
+      "file": "frontend/src/server/api-proxy.ts",
+      "sha256": "4bd5b1dd197cfe8f639d301e0dc265cb1d5e9c99bcfa94e7126ca4ea82af2e0c"
+    },
+    {
+      "file": "frontend/src/shared/api/api-url.ts",
+      "sha256": "35d507544d07fd3ddc2d3aa284aaa77261d4066fb867a1ffea980d1f480349f3"
+    },
+    {
+      "file": "frontend/src/shared/api/client.ts",
+      "sha256": "7ad5c8e71bd1313673ac24e96975cca91107ccde54c0d80d649d7f2cf5a63f45"
+    },
+    {
+      "file": "frontend/src/shared/api/contracts.ts",
+      "sha256": "905f01daf5de07d45bae0ffcdb05de64cc643db12b9dbb1c120027da07a7513b"
+    },
+    {
+      "file": "frontend/src/shared/api/hooks.ts",
+      "sha256": "77a36e72a95ba4504bb18c927cce22241298c5b69232fd187a8140d587a7dc0f"
+    },
+    {
+      "file": "frontend/src/shared/api/http-client.ts",
+      "sha256": "35cd0943ebc950640aecf3c714316d05920a0ce66c95e4d9aafacbb3bb898b95"
+    },
+    {
+      "file": "frontend/src/shared/api/query-client.ts",
+      "sha256": "b8e35f3fa93964db3849280c7cc772863eeb640a4f613b6ade7891b84fde12d2"
+    },
+    {
+      "file": "frontend/src/shared/api/retry-after.ts",
+      "sha256": "3b181473c77d66cb2b4fe35afb8774af0cdde1baae1060e08e1088e77314c157"
+    },
+    {
+      "file": "frontend/src/shared/api/services.ts",
+      "sha256": "4d5e4743236a172a6c2278869d806b7cc7ae9c9e28ce9fbd055605be747b5a72"
+    },
+    {
+      "file": "frontend/src/shared/auth/google-identity.ts",
+      "sha256": "4d75fddca1d63635675f193d953453e349a3be4ab5835003a84e006d64f4cd79"
+    },
+    {
+      "file": "frontend/src/shared/auth/google-sign-in.tsx",
+      "sha256": "12e10838fe68fc9857aeef00bf5e8d5d70e6d601162b8399a177518142f735aa"
+    },
+    {
+      "file": "frontend/src/shared/auth/password-sign-in.tsx",
+      "sha256": "f9539b312d6626e929472517a29e6a35f46dd8b3c3b4d1d75df1993249a0424f"
+    },
+    {
+      "file": "frontend/src/shared/hooks/use-cursor-pages.ts",
+      "sha256": "3f0ec672af52a215fbf85f1dc82ce533c1976aca99c7f6a7aa06844b9442afaf"
+    },
+    {
+      "file": "frontend/src/shared/hooks/use-session.tsx",
+      "sha256": "5faf17eb14658ab65c377854b2a4ab19045bd3c9950086ea765703c77bc93524"
+    },
+    {
+      "file": "frontend/src/shared/hooks/use-theme.tsx",
+      "sha256": "aee9a324d32ef45b6cb5de8c0c71c3f08793994b8d0676dedfc8f4fc0536a56f"
+    },
+    {
+      "file": "frontend/src/shared/lib/utils.ts",
+      "sha256": "d6cf1d2c25e92eba18c73f11c9676f0a7099020f1010396b94fa4c0356e7fc9a"
+    },
+    {
+      "file": "frontend/src/shared/ui/badge.tsx",
+      "sha256": "c81e6a8601bff258811b011385dae579da0107be3a5237102d543b490db0e1ca"
+    },
+    {
+      "file": "frontend/src/shared/ui/button.tsx",
+      "sha256": "6524436d7fee11ed6d88e9ea514455b5917e2f72c97ebb1bfae30673e7e38ffe"
+    },
+    {
+      "file": "frontend/src/shared/ui/cursor-controls.tsx",
+      "sha256": "1a16369a7cb939e719b73494d28795b6d66d987e9f7f9296f193fb91b7ca9c03"
+    },
+    {
+      "file": "frontend/src/shared/ui/dialog.tsx",
+      "sha256": "0eeef285ffaa2e33f741f2c7ba3215be3821b15ab1af8e97c238a85e3a57589a"
+    },
+    {
+      "file": "frontend/src/shared/ui/input.tsx",
+      "sha256": "6484e9005f1b7a2a48e501c9d0ca1a00a5e109de0e07fb500a73fa0e82c75d54"
+    },
+    {
+      "file": "frontend/src/shared/ui/shell.tsx",
+      "sha256": "5de252f47c68033c34bacce9a6b49e95a9d1ae1650418406959c0527d27cb70b"
+    },
+    {
+      "file": "frontend/src/shared/ui/skeleton.tsx",
+      "sha256": "44edf8f0d6211b24dcf2f86c872de21ab34eff389c468bc6a6c27bc795cb8062"
+    },
+    {
+      "file": "frontend/src/shared/ui/toast.tsx",
+      "sha256": "5d66ed71bf91e3de2487ceeac3a600f867e74f0c9454790890af1bce6ae9ccbc"
+    }
+  ],
+  "tokens": {
+    "definitions": 35,
+    "references": 40,
+    "unresolved": [
+      "--accent-bg",
+      "--accent-border",
+      "--text-h",
+      "--social-bg",
+      "--shadow"
+    ],
+    "unresolvedClassification": {
+      "allFrom": "frontend/src/App.css",
+      "imported": false,
+      "presentInProductionCss": false,
+      "runtimeUnresolved": []
+    }
+  },
+  "browser": {
+    "version": "158.0.8127.38",
+    "engine": "Chrome headless, production Vite preview + actual Nest/PostgreSQL test",
+    "checks": [
+      {
+        "label": "production-cold-load",
+        "result": "PASS",
+        "detail": {
+          "labLcpMs": 812,
+          "labCls": 0.09319448811806566,
+          "traceEvents": 2026,
+          "artifact": "bible-desktop-cold.json",
+          "theme": "light",
+          "width": 1366,
+          "overflow": false,
+          "contrastCandidates": 0,
+          "unnamedControls": 0,
+          "undersizedCandidates": 10
+        }
+      },
+      {
+        "label": "bible-1366-light",
+        "result": "PASS",
+        "detail": {
+          "artifact": "bible-1366-light.json",
+          "theme": "light",
+          "width": 1366,
+          "overflow": false,
+          "contrastCandidates": 0,
+          "unnamedControls": 0,
+          "undersizedCandidates": 10
+        }
+      },
+      {
+        "label": "study-empty-1366-light",
+        "result": "PASS",
+        "detail": {
+          "artifact": "study-empty-1366-light.json",
+          "theme": "light",
+          "width": 1366,
+          "overflow": false,
+          "contrastCandidates": 0,
+          "unnamedControls": 0,
+          "undersizedCandidates": 2
+        }
+      },
+      {
+        "label": "sources-1366-light",
+        "result": "PASS",
+        "detail": {
+          "artifact": "sources-1366-light.json",
+          "theme": "light",
+          "width": 1366,
+          "overflow": false,
+          "contrastCandidates": 2,
+          "unnamedControls": 0,
+          "undersizedCandidates": 3
+        }
+      },
+      {
+        "label": "history-signed-out-1366-light",
+        "result": "PASS",
+        "detail": {
+          "artifact": "history-signed-out-1366-light.json",
+          "theme": "light",
+          "width": 1366,
+          "overflow": false,
+          "contrastCandidates": 0,
+          "unnamedControls": 0,
+          "undersizedCandidates": 2
+        }
+      },
+      {
+        "label": "bible-1366-dark",
+        "result": "PASS",
+        "detail": {
+          "artifact": "bible-1366-dark.json",
+          "theme": "dark",
+          "width": 1366,
+          "overflow": false,
+          "contrastCandidates": 0,
+          "unnamedControls": 0,
+          "undersizedCandidates": 10
+        }
+      },
+      {
+        "label": "study-empty-1366-dark",
+        "result": "PASS",
+        "detail": {
+          "artifact": "study-empty-1366-dark.json",
+          "theme": "dark",
+          "width": 1366,
+          "overflow": false,
+          "contrastCandidates": 0,
+          "unnamedControls": 0,
+          "undersizedCandidates": 2
+        }
+      },
+      {
+        "label": "sources-1366-dark",
+        "result": "PASS",
+        "detail": {
+          "artifact": "sources-1366-dark.json",
+          "theme": "dark",
+          "width": 1366,
+          "overflow": false,
+          "contrastCandidates": 0,
+          "unnamedControls": 0,
+          "undersizedCandidates": 3
+        }
+      },
+      {
+        "label": "history-signed-out-1366-dark",
+        "result": "PASS",
+        "detail": {
+          "artifact": "history-signed-out-1366-dark.json",
+          "theme": "dark",
+          "width": 1366,
+          "overflow": false,
+          "contrastCandidates": 0,
+          "unnamedControls": 0,
+          "undersizedCandidates": 2
+        }
+      },
+      {
+        "label": "bible-375-light",
+        "result": "FAIL",
+        "error": "locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Abrir Menu', exact: true })\u001b[22m\n"
+      },
+      {
+        "label": "study-empty-375-light",
+        "result": "FAIL",
+        "error": "locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Abrir Menu', exact: true })\u001b[22m\n"
+      },
+      {
+        "label": "sources-375-light",
+        "result": "FAIL",
+        "error": "locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Abrir Menu', exact: true })\u001b[22m\n"
+      },
+      {
+        "label": "history-signed-out-375-light",
+        "result": "FAIL",
+        "error": "locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Abrir Menu', exact: true })\u001b[22m\n"
+      },
+      {
+        "label": "bible-375-dark",
+        "result": "PASS",
+        "detail": {
+          "artifact": "bible-375-dark.json",
+          "theme": "dark",
+          "width": 375,
+          "overflow": false,
+          "contrastCandidates": 0,
+          "unnamedControls": 1,
+          "undersizedCandidates": 6
+        }
+      },
+      {
+        "label": "study-empty-375-dark",
+        "result": "PASS",
+        "detail": {
+          "artifact": "study-empty-375-dark.json",
+          "theme": "dark",
+          "width": 375,
+          "overflow": false,
+          "contrastCandidates": 0,
+          "unnamedControls": 0,
+          "undersizedCandidates": 1
+        }
+      },
+      {
+        "label": "sources-375-dark",
+        "result": "PASS",
+        "detail": {
+          "artifact": "sources-375-dark.json",
+          "theme": "dark",
+          "width": 375,
+          "overflow": false,
+          "contrastCandidates": 0,
+          "unnamedControls": 0,
+          "undersizedCandidates": 2
+        }
+      },
+      {
+        "label": "history-signed-out-375-dark",
+        "result": "PASS",
+        "detail": {
+          "artifact": "history-signed-out-375-dark.json",
+          "theme": "dark",
+          "width": 375,
+          "overflow": false,
+          "contrastCandidates": 0,
+          "unnamedControls": 0,
+          "undersizedCandidates": 1
+        }
+      },
+      {
+        "label": "bible-375-light-resolved",
+        "result": "FAIL",
+        "error": "locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /Ativar Modo (Escuro|Claro)/ })\u001b[22m\n"
+      },
+      {
+        "label": "study-empty-375-light-resolved",
+        "result": "FAIL",
+        "error": "locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Abrir Menu', exact: true })\u001b[22m\n"
+      },
+      {
+        "label": "sources-375-light-resolved",
+        "result": "FAIL",
+        "error": "locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Abrir Menu', exact: true })\u001b[22m\n"
+      },
+      {
+        "label": "history-signed-out-375-light-resolved",
+        "result": "FAIL",
+        "error": "locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Abrir Menu', exact: true })\u001b[22m\n"
+      },
+      {
+        "label": "reader-mobile-accessible-controls",
+        "result": "PASS",
+        "detail": {
+          "unnamed": 1,
+          "artifact": "reader-mobile-unnamed.json"
+        }
+      },
+      {
+        "label": "bible-375-light-final",
+        "result": "PASS",
+        "detail": {
+          "artifact": "bible-375-light-final.json",
+          "theme": "light",
+          "width": 375,
+          "overflow": false,
+          "contrastCandidates": 0,
+          "unnamedControls": 1,
+          "undersizedCandidates": 6
+        }
+      },
+      {
+        "label": "study-empty-375-light-final",
+        "result": "PASS",
+        "detail": {
+          "artifact": "study-empty-375-light-final.json",
+          "theme": "light",
+          "width": 375,
+          "overflow": false,
+          "contrastCandidates": 0,
+          "unnamedControls": 0,
+          "undersizedCandidates": 1
+        }
+      },
+      {
+        "label": "sources-375-light-final",
+        "result": "PASS",
+        "detail": {
+          "artifact": "sources-375-light-final.json",
+          "theme": "light",
+          "width": 375,
+          "overflow": false,
+          "contrastCandidates": 2,
+          "unnamedControls": 0,
+          "undersizedCandidates": 2
+        }
+      },
+      {
+        "label": "history-signed-out-375-light-final",
+        "result": "PASS",
+        "detail": {
+          "artifact": "history-signed-out-375-light-final.json",
+          "theme": "light",
+          "width": 375,
+          "overflow": false,
+          "contrastCandidates": 0,
+          "unnamedControls": 0,
+          "undersizedCandidates": 1
+        }
+      },
+      {
+        "label": "mobile-theme-accessible-name",
+        "result": "PASS",
+        "detail": {
+          "artifact": "mobile-menu-light.json",
+          "theme": "light",
+          "width": 375,
+          "overflow": false,
+          "contrastCandidates": 0,
+          "unnamedControls": 1,
+          "undersizedCandidates": 1,
+          "themeControlPresent": true,
+          "themeControlNamed": false
+        }
+      },
+      {
+        "label": "account-dialog-keyboard-and-errors",
+        "result": "PASS",
+        "detail": {
+          "focusTrapped": true,
+          "mismatch": {
+            "invalid": null,
+            "describedBy": null
+          },
+          "focusRestored": false,
+          "activeAfterClose": {
+            "tag": "BODY",
+            "id": "",
+            "text": "\n    Pular para o conteúdo principalΩBíblia AppInvestigaçãoBíbliaEstudo EstruturadoFontes "
+          }
+        }
+      },
+      {
+        "label": "technical-account-and-populated-fixtures",
+        "result": "PASS",
+        "detail": {
+          "accountCreated": true,
+          "fixtures": 2,
+          "actualInference": 0,
+          "artifact": "history-fixtures-light.json",
+          "theme": "light",
+          "width": 1366,
+          "overflow": false,
+          "contrastCandidates": 0,
+          "unnamedControls": 0,
+          "undersizedCandidates": 2
+        }
+      },
+      {
+        "label": "populated-book-and-question-fixture",
+        "result": "FAIL",
+        "error": "locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /Abrir estudo NUM/ })\u001b[22m\n"
+      },
+      {
+        "label": "populated-book-and-question-fixture-resolved",
+        "result": "PASS",
+        "detail": {
+          "artifact": "book-populated-light.json",
+          "theme": "light",
+          "width": 1366,
+          "overflow": false,
+          "contrastCandidates": 0,
+          "unnamedControls": 0,
+          "undersizedCandidates": 3,
+          "questionHttp": 201,
+          "replyFromPriorRealFixture": true,
+          "actualInference": 0
+        }
+      },
+      {
+        "label": "populated-1366-light",
+        "result": "PASS",
+        "detail": {
+          "artifact": "book-1366-light.json",
+          "theme": "light",
+          "width": 1366,
+          "overflow": false,
+          "contrastCandidates": 0,
+          "unnamedControls": 0,
+          "undersizedCandidates": 3
+        }
+      },
+      {
+        "label": "populated-1366-dark",
+        "result": "PASS",
+        "detail": {
+          "artifact": "book-1366-dark.json",
+          "theme": "dark",
+          "width": 1366,
+          "overflow": false,
+          "contrastCandidates": 0,
+          "unnamedControls": 0,
+          "undersizedCandidates": 3
+        }
+      },
+      {
+        "label": "populated-375-light",
+        "result": "PASS",
+        "detail": {
+          "artifact": "book-375-light.json",
+          "theme": "light",
+          "width": 375,
+          "overflow": false,
+          "contrastCandidates": 0,
+          "unnamedControls": 0,
+          "undersizedCandidates": 2
+        }
+      },
+      {
+        "label": "populated-375-dark",
+        "result": "PASS",
+        "detail": {
+          "artifact": "book-375-dark.json",
+          "theme": "dark",
+          "width": 375,
+          "overflow": false,
+          "contrastCandidates": 0,
+          "unnamedControls": 0,
+          "undersizedCandidates": 2
+        }
+      },
+      {
+        "label": "context-tabs-keyboard",
+        "result": "PASS",
+        "detail": {
+          "arrowRight": true,
+          "home": true,
+          "end": true,
+          "noteSaved": true
+        }
+      },
+      {
+        "label": "reflow-320",
+        "result": "PASS",
+        "detail": {
+          "artifact": "book-reflow-320.json",
+          "theme": "light",
+          "width": 320,
+          "overflow": false,
+          "contrastCandidates": 0,
+          "unnamedControls": 0,
+          "undersizedCandidates": 2
+        }
+      },
+      {
+        "label": "reflow-768",
+        "result": "PASS",
+        "detail": {
+          "artifact": "book-reflow-768.json",
+          "theme": "light",
+          "width": 768,
+          "overflow": false,
+          "contrastCandidates": 0,
+          "unnamedControls": 0,
+          "undersizedCandidates": 2
+        }
+      },
+      {
+        "label": "reflow-683",
+        "result": "PASS",
+        "detail": {
+          "artifact": "book-reflow-683.json",
+          "theme": "light",
+          "width": 683,
+          "overflow": false,
+          "contrastCandidates": 0,
+          "unnamedControls": 0,
+          "undersizedCandidates": 2
+        }
+      },
+      {
+        "label": "source-search-recovery",
+        "result": "PASS",
+        "detail": {
+          "queryRetained": true,
+          "clearByEditing": true,
+          "resultsRecovered": true
+        }
+      },
+      {
+        "label": "reader-loading-reduced-motion",
+        "result": "FAIL",
+        "error": "expect(locator).toBeVisible() failed\n\nLocator: getByRole('button', { name: /Versículo 1\\. Assim foram/ })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('button', { name: /Versículo 1\\. Assim foram/ }) with timeout 5000ms\n  - waiting for getByRole('button', { name: /Versículo 1\\. Assim foram/ })\n"
+      },
+      {
+        "label": "reader-loading-recovery-resolved",
+        "result": "PASS",
+        "detail": {
+          "chapter": 2,
+          "canonicalVerseExact": true,
+          "loadingCaptured": true,
+          "reducedMotionAnimations": [
+            {
+              "name": "pulse",
+              "duration": 2000,
+              "iterations": null,
+              "infinite": true
+            },
+            {
+              "name": "pulse",
+              "duration": 2000,
+              "iterations": null,
+              "infinite": true
+            },
+            {
+              "name": "pulse",
+              "duration": 2000,
+              "iterations": null,
+              "infinite": true
+            },
+            {
+              "name": "pulse",
+              "duration": 2000,
+              "iterations": null,
+              "infinite": true
+            },
+            {
+              "name": "pulse",
+              "duration": 2000,
+              "iterations": null,
+              "infinite": true
+            },
+            {
+              "name": "pulse",
+              "duration": 2000,
+              "iterations": null,
+              "infinite": true
+            },
+            {
+              "name": "pulse",
+              "duration": 2000,
+              "iterations": null,
+              "infinite": true
+            },
+            {
+              "name": "pulse",
+              "duration": 2000,
+              "iterations": null,
+              "infinite": true
+            },
+            {
+              "name": "pulse",
+              "duration": 2000,
+              "iterations": null,
+              "infinite": true
+            },
+            {
+              "name": "pulse",
+              "duration": 2000,
+              "iterations": null,
+              "infinite": true
+            },
+            {
+              "name": "pulse",
+              "duration": 2000,
+              "iterations": null,
+              "infinite": true
+            },
+            {
+              "name": "pulse",
+              "duration": 2000,
+              "iterations": null,
+              "infinite": true
+            },
+            {
+              "name": "pulse",
+              "duration": 2000,
+              "iterations": null,
+              "infinite": true
+            },
+            {
+              "name": "pulse",
+              "duration": 2000,
+              "iterations": null,
+              "infinite": true
+            },
+            {
+              "name": "pulse",
+              "duration": 2000,
+              "iterations": null,
+              "infinite": true
+            },
+            {
+              "name": "pulse",
+              "duration": 2000,
+              "iterations": null,
+              "infinite": true
+            },
+            {
+              "name": "pulse",
+              "duration": 2000,
+              "iterations": null,
+              "infinite": true
+            },
+            {
+              "name": "pulse",
+              "duration": 2000,
+              "iterations": null,
+              "infinite": true
+            }
+          ]
+        }
+      },
+      {
+        "label": "english-source-language-markup",
+        "result": "PASS",
+        "detail": {
+          "pageLanguage": "pt-BR",
+          "nearestLanguage": "pt-BR",
+          "explicitLanguage": null
+        }
+      },
+      {
+        "label": "new-generation-rejection-context",
+        "result": "FAIL",
+        "error": "expect(locator).toBeVisible() failed\n\nLocator: getByText(/Pergunta sobre NUM, versão 1/)\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByText(/Pergunta sobre NUM, versão 1/) with timeout 5000ms\n  - waiting for getByText(/Pergunta sobre NUM, versão 1/)\n"
+      },
+      {
+        "label": "new-generation-rejection-context-resolved",
+        "result": "PASS",
+        "detail": {
+          "http": 503,
+          "technicalRefusal": true,
+          "oldStudyStillVisible": true,
+          "contextCleared": true,
+          "snapshotVersion": 1,
+          "actualInference": 0
+        }
+      },
+      {
+        "label": "skip-link-keyboard",
+        "result": "PASS",
+        "detail": {
+          "activeTag": "MAIN",
+          "activeId": "main-content",
+          "outline": "solid"
+        }
+      },
+      {
+        "label": "emulated-touch-navigation",
+        "result": "PASS",
+        "detail": {
+          "synthesizedTouch": true,
+          "physicalDevice": false,
+          "menuAndNavigation": true
+        }
+      },
+      {
+        "label": "audit-final-invariants",
+        "result": "PASS",
+        "detail": {
+          "pageErrors": 0,
+          "actualInferenceRequests": 0,
+          "fixtureCalls": 2,
+          "controlledRefusals": 1
+        }
+      }
+    ],
+    "executed": 48,
+    "executionPass": 37,
+    "executionFail": 11,
+    "pageErrors": [],
+    "upstream": [
+      {
+        "method": "GET",
+        "path": "/api/v1/models",
+        "fixtureReplay": true,
+        "simulatedBusy": false,
+        "testDouble": true
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/chat/completions",
+        "fixtureReplay": true,
+        "simulatedBusy": false,
+        "testDouble": true
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/models",
+        "fixtureReplay": false,
+        "simulatedBusy": true,
+        "testDouble": true
+      }
+    ],
+    "actualInferenceRequests": 0,
+    "closedOwnResources": true
+  },
+  "performance": {
+    "kind": "single local unthrottled cold-load sample; not field metrics or Lighthouse",
+    "lcpMs": 812,
+    "cls": 0.09319448811806566,
+    "ttfbMs": 4.800000000745058,
+    "longTasks": [],
+    "traceEvents": 2026,
+    "note": "Network.responseReceived encodedDataLength is header-stage data, not final asset transfer size; not used as bundle byte measurement",
+    "buildAssets": [
+      {
+        "file": "index-CMpSieAJ.js",
+        "bytes": 155681
+      },
+      {
+        "file": "index-SC4ix2y-.css",
+        "bytes": 36381
+      },
+      {
+        "file": "rolldown-runtime-WkwZ5CU-.js",
+        "bytes": 599
+      },
+      {
+        "file": "vendor-icons-BjQQL7UP.js",
+        "bytes": 20619
+      },
+      {
+        "file": "vendor-query-CmHY1zBg.js",
+        "bytes": 35272
+      },
+      {
+        "file": "vendor-radix-CKVTHd_h.js",
+        "bytes": 62416
+      },
+      {
+        "file": "vendor-react-CZLP-BSZ.js",
+        "bytes": 206792
+      }
+    ]
+  },
+  "detector": {
+    "command": "impeccable.cmd detect --json on shell, reader, sources, context panel, password form and skeleton",
+    "files": 6,
+    "result": [],
+    "sha256": "50056c08ce479cc2f54c4d6595a4264bdf32bf84f2995d59ff3bd513897ab414"
+  },
+  "artefacts": [
+    {
+      "file": "reports/agy-skills-browser-20261130/bible-1366-dark.json",
+      "sha256": "1769073cc14823597e7bf2dc5466a38eaec641965036ffeb81c08919cc64d27a"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/bible-1366-dark.png",
+      "sha256": "5775ea97dc52c16ac2bb314021ca682031121ec3fc4f9584a81db8a86682ddc6"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/bible-1366-light.json",
+      "sha256": "aa57f5ebe20ce401df297129f01c7907af8e9ca059bd5f1d3ee820708dfae5b4"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/bible-1366-light.png",
+      "sha256": "86607ebc882638785d84a186b95f563d0ca59c4f97f496cdb1facd5387e83858"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/bible-375-dark.json",
+      "sha256": "d1e861baf7db764a244ea470e350f0f069a22282f903f49002adba3500ef454a"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/bible-375-dark.png",
+      "sha256": "707c544826919697429050c41b413d3a3714945240af99b1beeac30715b87223"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/bible-375-light-final.json",
+      "sha256": "a4a8ec87f5d14f37cb6bae0f6b5217e7cbbc6bf19988d2ab534744c8e1927258"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/bible-375-light-final.png",
+      "sha256": "a7425af3802c6ac69fc074f11bafe5a1dac25ccb3ba035c3b157f0196fe79488"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/bible-desktop-cold.json",
+      "sha256": "7adb0f70f9e1dce1c6b636cca9678abfa127edf22dfab84a23360581799b2faa"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/bible-desktop-cold.png",
+      "sha256": "86607ebc882638785d84a186b95f563d0ca59c4f97f496cdb1facd5387e83858"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/book-1366-dark.json",
+      "sha256": "e508a5daa86740b91afe0203dcbc420694f4a196ead6cf9729c9dac0f609e6ef"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/book-1366-dark.png",
+      "sha256": "39aad630b63a020ebc4cef258f6a9468ee5421604c4b36880824361fb432f133"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/book-1366-light.json",
+      "sha256": "4c0e09660fba6d90222d04b35557329679b5e996c873dd3823b8dc25bf554d99"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/book-1366-light.png",
+      "sha256": "b14997d3761648706b394040c599cfc84c190e190c8aef48a3cf64630bd555d3"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/book-375-dark.json",
+      "sha256": "c90129f6d82722f7fdecf6411fe9d06b75c03af2e1918f51cf1127cbb1cb5cb1"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/book-375-dark.png",
+      "sha256": "31bf7fe727868c979d467c276e664f88a9100df639ac8fbbb7c63e2bb1450036"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/book-375-light.json",
+      "sha256": "3c96d9a3fd6a2aa270c412722200f520cfb3fb481553ee9627b3a61baa973492"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/book-375-light.png",
+      "sha256": "20ac654734d7b1b02f4ade068729a1648a5393419bb60f5966ba39adb932ea01"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/book-populated-light.json",
+      "sha256": "4ce7deec7e18ce9e35354e2c3f3d9dd07117b005531b934d4e7b886b51c39dcf"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/book-populated-light.png",
+      "sha256": "4527cc7bcecc2fdfd638a7ef1e5023adc8330347d0b4535a9f60e62d8b8f8a1b"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/book-reflow-320.json",
+      "sha256": "f64e2d8e068c135af23157dc44b356256e258fecd72fd6b18925fe903e6367c8"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/book-reflow-320.png",
+      "sha256": "76b59e8c1399c7a0d224b698be694df8d50d0e0c2654171d45d8fec70ac21d99"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/book-reflow-683.json",
+      "sha256": "eb1dead02bd57fb0211abd9c3fd13268c18ea9e209f0c4e0f955ae15f208b59a"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/book-reflow-683.png",
+      "sha256": "0870d6334f2bb2e5dd8c5cebfdce1e236ac785d8325b54c899e3d8297a3816fa"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/book-reflow-768.json",
+      "sha256": "7ca2673f5f621c9c8b9ce3cfcbb992b3fc599317fcc5675e3ed3d7e4757e3712"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/book-reflow-768.png",
+      "sha256": "ec9d9224d16cdf8acd45a8c1610a75f53eaf9494fbfac2222f4198341ab31e53"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/english-language-markup.json",
+      "sha256": "4c4b9b274fa4c7a98896a03eab003f287eca413d3639db21352546ced494d3aa"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/failure-bible-375-light-resolved.png",
+      "sha256": "80627ac884d11bd9fb45eade58af32353b3d43ab4316084fcbf9b0839491f29c"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/failure-bible-375-light.png",
+      "sha256": "62baf945321a7868c16c3fb19318262c9910ed3ceb87c5dc7a46e57817866f58"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/failure-history-signed-out-375-light-resolved.png",
+      "sha256": "80627ac884d11bd9fb45eade58af32353b3d43ab4316084fcbf9b0839491f29c"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/failure-history-signed-out-375-light.png",
+      "sha256": "62baf945321a7868c16c3fb19318262c9910ed3ceb87c5dc7a46e57817866f58"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/failure-new-generation-rejection-context.png",
+      "sha256": "2755c1a7eccb50af337a4615f32fff62fcc70c0f37b18afead443934b440957a"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/failure-populated-book-and-question-fixture.png",
+      "sha256": "dd4aa6cabb557a3ef54bad226e23f7a6100bfc4853bbd8c19033634d2d500ea1"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/failure-reader-loading-reduced-motion.png",
+      "sha256": "4155f7325a1c4ccd103d29f13cec33fb7e4540985d28aba10dcb40f353c7dbce"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/failure-sources-375-light-resolved.png",
+      "sha256": "80627ac884d11bd9fb45eade58af32353b3d43ab4316084fcbf9b0839491f29c"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/failure-sources-375-light.png",
+      "sha256": "62baf945321a7868c16c3fb19318262c9910ed3ceb87c5dc7a46e57817866f58"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/failure-study-empty-375-light-resolved.png",
+      "sha256": "80627ac884d11bd9fb45eade58af32353b3d43ab4316084fcbf9b0839491f29c"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/failure-study-empty-375-light.png",
+      "sha256": "62baf945321a7868c16c3fb19318262c9910ed3ceb87c5dc7a46e57817866f58"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/generation-rejected-old-study.json",
+      "sha256": "03d75ab23960551773833c0550e5add888a00abe45f7704d92dc95968fefb237"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/generation-rejected-old-study.png",
+      "sha256": "64e44260dac1d323643063590801fbe25fb0247f230c90f98511d987b66ea62c"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/history-fixtures-light.json",
+      "sha256": "473b18422f9ba9342c297653ad8ab0d37f599673d90fd2658fff4d921274712f"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/history-fixtures-light.png",
+      "sha256": "dd4aa6cabb557a3ef54bad226e23f7a6100bfc4853bbd8c19033634d2d500ea1"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/history-signed-out-1366-dark.json",
+      "sha256": "5fdde2c9e54c9f26fe3aa06df97648906b4bbedf629c850e28b33df15dcbf90e"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/history-signed-out-1366-dark.png",
+      "sha256": "758351f10d9364605befaa1110a357871c3e20bae3ca8da33aff1554d5f5379b"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/history-signed-out-1366-light.json",
+      "sha256": "a666d2e11c2663fde1db904effe284dfbd8240e64c46fd2b4c60cd3c00603d0b"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/history-signed-out-1366-light.png",
+      "sha256": "332c7b48e6ef747b29d8ab2385bc1f58e10d33dc2e84ffd9dc098c6d130ba502"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/history-signed-out-375-dark.json",
+      "sha256": "24ecd4c5f50a5f84174c698d4f7774391c863fd9c079fbf80a56ff994fe12071"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/history-signed-out-375-dark.png",
+      "sha256": "20b4673d7a84dcae3e39de38fde214205d48cba8550d7b7dfe122fd47f7269f7"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/history-signed-out-375-light-final.json",
+      "sha256": "810b387456faf2566217598183317fc7cf7c54e9817ab841024d335ee5ab8520"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/history-signed-out-375-light-final.png",
+      "sha256": "53342d23edbc1e210d8e7a76a7800bc7447e1c7de2af32efb3d99bfedef27bae"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/mobile-menu-light.json",
+      "sha256": "1bc39c12ddcf22f77a4640d485f8ccd2d5fbabd6c263416bea29297c4fd8d492"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/mobile-menu-light.png",
+      "sha256": "db6fe879f538e74b13f4cb7eb5b555aeed12fe28c2db9874a556a14d3058afdc"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/mobile-theme-button.html",
+      "sha256": "a575634818c2335dacfb0a7afa0ad75a0b02b0f9f9dbfab0eacae50cab8a7db9"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/notes-empty-keyboard.json",
+      "sha256": "6a0244be8f82f990dc717c4ba53f32cb258a35e6c6c1dcef045cb51ee8b7b662"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/notes-empty-keyboard.png",
+      "sha256": "007a9970c4a2d3060a915a50d0954716da16a5190597b9e1c5a573251fa4e063"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/notes-populated.json",
+      "sha256": "6b532ebb804b48398cb2a6735a122479f37ac7b0042d99a26d3976ab9e9c5bde"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/notes-populated.png",
+      "sha256": "5086a56dd929a8e449c82ab926f054f79c453c113901fb37544e9492e0988383"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/production-cold-metrics.json",
+      "sha256": "bead9a499d53245ebc2460c64b1d6962d057530201084f055d5122e8ccabb582"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/production-cold-trace.json",
+      "sha256": "55b94dfbe093413fd54dc8aae19804418bf8530fd7ebd61a0c87f71d365074e1"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/question-375-dark.json",
+      "sha256": "7c99d590668e661b0b96c2e29197b15f0a5e7a83f716f930da82b7c0ba1ba625"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/question-375-dark.png",
+      "sha256": "c779aa08a1c77ac4183d04dda4cea2048d78d84265ebc4964f797ea41ca301e6"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/question-375-light.json",
+      "sha256": "a0dc093f75f02fc47714022dfbf048513b88ac5121e6da81ceb56f18160d95c1"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/question-375-light.png",
+      "sha256": "d257c36823435f49d12499e77ad9a77059b80a7caf644a510a8ce15a7243e1c8"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/question-fixture-light.json",
+      "sha256": "1e4619d0fc031375da9491a119f694a6493ebb451bd5cb9c0a59c25155b36f88"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/question-fixture-light.png",
+      "sha256": "b14997d3761648706b394040c599cfc84c190e190c8aef48a3cf64630bd555d3"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/reader-loading-reduced.json",
+      "sha256": "015306e8217f9bff58642ad4507877e1832ec528664d61b4d18fd46e07ab840e"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/reader-loading-reduced.png",
+      "sha256": "ff5ce195a655dbdf6b5fb7552802213ff5382c81fabc064e5c2f380935de7215"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/reader-mobile-unnamed.json",
+      "sha256": "07593e1e4c5a61c9ceb7c585ac92100241012e228d707e768e0c0f2ecc643103"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/references-book.json",
+      "sha256": "f95b19eeacd39abc280fb506dd49d94b79c3e69f3addc71481ba9589d4d68653"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/references-book.png",
+      "sha256": "b684907b97ecce9d93f30e639f55d9afd86b48433c294c57290ba8abc6e44f77"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/registration-mismatch-light.json",
+      "sha256": "85db7420b5d349c480dae056782064c6e714a6d3ba6aa7371b30393ee63e95dc"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/registration-mismatch-light.png",
+      "sha256": "ac8d88f8140b98aca527c5e65357c7dc1886ce049cc0f534ec756c8d4fd8e92c"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/report.json",
+      "sha256": "b588b6404419331ec6818f2c58349e2583544022dfd1f467e447b97f52476591"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/sources-1366-dark.json",
+      "sha256": "e554817b36a1f80162e4b08552e6f8db50749d613fc5bb77f80ec84e5d7b0c32"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/sources-1366-dark.png",
+      "sha256": "8f778056c61fcbb87be6642e358576264c605ae262268d637e53aeb157515c9e"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/sources-1366-light.json",
+      "sha256": "df93517476be953daea776fa3f407288e10366651f87c4eb4ff22749d25e4fd0"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/sources-1366-light.png",
+      "sha256": "9edb24c0fce21ce485f043a570b1e6824cb1c3dfa93a728eeb5300f4d398a92a"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/sources-375-dark.json",
+      "sha256": "5a7d61cb730be64eef6c93fe065ea4bf6ee34f57f1709249ee1b75fe39c1edf0"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/sources-375-dark.png",
+      "sha256": "6eacb01c1d004bf74a4e7ad3b7a47be0ab8065f1477d799b919da76c34fcd760"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/sources-375-light-final.json",
+      "sha256": "0471f0e8188da56c0a645a085d9beb64cc27a6ca0371970c2caa9b1849aab915"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/sources-375-light-final.png",
+      "sha256": "4022293266279148be5ddf19b234627ed6a0630962eb41da96fcfe4b628870f6"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/sources-zero-results.json",
+      "sha256": "a54a9b3293ab79fd1ecc274d8f74971b17c7ab826a6cec9877801f30513214cd"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/sources-zero-results.png",
+      "sha256": "7f6f16f359882818d34c5bf2660fe6da2f3aa05a689afdca0452b028bda57dea"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/study-empty-1366-dark.json",
+      "sha256": "e8d00f5aebde292e368a70ff07df2727ca3905fe676c7b63857c9f542177fdec"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/study-empty-1366-dark.png",
+      "sha256": "b9c68cf9d95fccde04a2ceba46f50cb2a28b5818903027bf54cc0ed50d5cc453"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/study-empty-1366-light.json",
+      "sha256": "f607e265b5cc15070a4d5c2b783cbd6c6475a1a0cf40287e94c801a4ef365f99"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/study-empty-1366-light.png",
+      "sha256": "250db078e40e63de5a988d727bb5283ab7ac5cf3d46c4d78f0c1fdfe9eb7d076"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/study-empty-375-dark.json",
+      "sha256": "1ca36cdac075a7829d80bc660cf96e2f6de8ebffe05060a9217f8fdef7355de3"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/study-empty-375-dark.png",
+      "sha256": "91537e1a19f0558ee39a9f61712839ece55bcf9447912003107f1f5e052d16c9"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/study-empty-375-light-final.json",
+      "sha256": "b2ac0d188b287a27fb746be2f7eea6d7e0165e8e1bee7f1bdc93e338af41f9aa"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/study-empty-375-light-final.png",
+      "sha256": "9c9482238d48942d1b958e74c7dfa59fb02f7113c81676cadb0b48c0d942fb0e"
+    },
+    {
+      "file": "reports/agy-skills-browser-20261130/touch-navigation.png",
+      "sha256": "22200f7caeba79e510e40070a20a34f6e7fddd783569f247d2f9c479be9f1ec0"
+    }
+  ],
+  "limits": [
+    "No NVDA/VoiceOver, physical device, Safari/Firefox or field INP measured",
+    "No new semantic AI evaluation; prior real outputs are explicit fixtures",
+    "No paid service, publication, agy or subagent used",
+    "Current project gates remain open; this is diagnostic, not a correction sprint"
+  ],
+  "focusRecheck": {
+    "source": "production frontend unchanged; all API calls explicitly offline fixtures, no backend data or writes",
+    "results": [
+      {
+        "close": "Escape",
+        "delayMs": 500,
+        "restored": false,
+        "activeTag": "BODY"
+      },
+      {
+        "close": "close-button",
+        "delayMs": 500,
+        "restored": false,
+        "activeTag": "BODY"
+      }
+    ],
+    "sha256": "085f6522b949dfb01cb534531e5403ab6825b69f6a5cf7bae332a29737ed9312"
+  },
+  "findingCounts": {
+    "aaObjectiveBlockers": 4,
+    "criticalUsability": 2,
+    "warnings": 2,
+    "tips": 3,
+    "total": 11
+  },
+  "scores": {
+    "heuristic": 25,
+    "accessibilityHeuristic": 35,
+    "impeccable": {
+      "accessibility": 1,
+      "performance": 3,
+      "theming": 2,
+      "responsive": 3,
+      "integrity": 3,
+      "total": 12,
+      "outOf": 20
+    }
+  },
+  "documentationAudit": {
+    "files": 8,
+    "markdown": 7,
+    "localLinks": 75,
+    "missing": 0,
+    "sensitiveMatches": 0,
+    "diffCheck": "PASS"
+  },
+  "ci": {
+    "at": "2026-11-30T17:53:45Z",
+    "source": "3ef6eb442baf940b443220b4dd9f238100b265cf",
+    "account": {
+      "run": 46466294713,
+      "status": "SUCCESS"
+    },
+    "backend": {
+      "run": 46466294829,
+      "status": "IN_PROGRESS"
+    },
+    "frontend": {
+      "run": 46466294638,
+      "status": "IN_PROGRESS"
+    }
+  }
+}

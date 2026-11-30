@@ -1,5 +1,7 @@
 # S10-T005 — recuperação do fornecedor e testes adicionais
 
+Seguimento diagnóstico2026-11-30: a [varredura por skills](AGY_SKILLS_AUDIT_REPORT.md) reproduziu perda de contexto após recusa de uma **nova criação** quando já existe um estudo aberto. A prova de revisão recusada deste relatório permanece válida; não cobre esse caminho distinto. AUD-008continua OPEN, sem alterar os resultados brutos anteriores.
+
 Retoma2026-11-30 após «corrija e faca mais». Branch fix/study-provider-recovery, base f8a9bfd. Codex executa sozinho; sem agy/subagentes, instalações, pagamento ou publicação de serviço. [Plano e contrato anteriores ao código](PROVIDER_RECOVERY_SPEC.md). T005 continua IN_PROGRESS; integração Git não comprova fecho dos gates.
 
 ## Comportamento entregue
