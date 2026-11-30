@@ -7,6 +7,36 @@ afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
 const respond = (body = '{}', status = 200) => vi.stubGlobal('fetch', vi.fn(async () => new Response(body, { status })));
 
 describe('request contracts and session-safe error feedback', () => {
+  it.each(['primary', 'service'])('shows a validated wait without retrying a busy provider (%s)', async client => {
+    vi.stubGlobal('fetch', vi.fn(async () => Response.json({ error: { code: 'STUDY_PROVIDER_BUSY', message: 'O fornecedor gratuito está ocupado.' } }, { status: 503, headers: { 'Retry-After': '30' } })));
+    const failure: unknown = await (client === 'primary' ? request('/studies') : apiClient('/studies')).catch(error => error as unknown);
+    expect(failure).toMatchObject({ status: 503, code: 'STUDY_PROVIDER_BUSY', retryAfterSeconds: 30, message: 'O fornecedor gratuito está ocupado. Aguarda 30 segundos antes de tentar novamente.' });
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it.each(['0', '-1', '3.5', 'NaN', 'Infinity', '86401', '+2', '2e1', '0x10'])('does not copy an invalid wait value %s into feedback', async header => {
+    vi.stubGlobal('fetch', vi.fn(async () => Response.json({ error: { code: 'STUDY_FREE_QUOTA', message: 'Aguarda.' } }, { status: 429, headers: { 'Retry-After': header } })));
+    const failure: unknown = await request('/studies').catch(error => error as unknown);
+    expect(failure).toMatchObject({ message: 'Aguarda.' }); expect(failure).not.toHaveProperty('retryAfterSeconds', expect.anything());
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not interpret a Retry-After on an unrelated failure as provider recovery', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => Response.json({ error: { code: 'INTERNAL_ERROR', message: 'Erro temporário.' } }, { status: 500, headers: { 'Retry-After': '30' } })));
+    const failure: unknown = await request('/studies').catch(error => error as unknown);
+    expect(failure).toMatchObject({ status: 500, message: 'Erro temporário.' });
+    expect(failure).not.toHaveProperty('retryAfterSeconds', expect.anything());
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    [1, 'Aguarda 1 segundo antes de tentar novamente.'],
+    [86400, 'Aguarda 86400 segundos antes de tentar novamente.'],
+  ] as const)('keeps the valid wait boundary %i readable', async (seconds, message) => {
+    vi.stubGlobal('fetch', vi.fn(async () => Response.json({ error: { code: 'STUDY_FREE_QUOTA', message: 'Limite temporário.' } }, { status: 429, headers: { 'Retry-After': String(seconds) } })));
+    await expect(request('/studies')).rejects.toMatchObject({ retryAfterSeconds: seconds, message: `Limite temporário. ${message}` });
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
   it('recognizes the actual reason from an expired native AbortSignal timeout', async () => {
     const signal = AbortSignal.timeout(1);
     await new Promise<void>(resolve => signal.addEventListener('abort', () => resolve(), { once: true }));

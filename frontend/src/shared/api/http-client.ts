@@ -4,6 +4,7 @@
  */
 
 import { apiRequestUrl } from './api-url';
+import { readRetryAfter, recoveryMessage } from './retry-after';
 export { getApiBaseUrl } from './api-url';
 
 export interface ApiErrorPayload {
@@ -15,13 +16,15 @@ export class ApiError extends Error {
   readonly code: string;
   readonly status: number;
   readonly payload: ApiErrorPayload;
+  readonly retryAfterSeconds?: number;
 
-  constructor(status: number, payload: ApiErrorPayload) {
-    super(payload.message || `Erro da API: ${payload.code}`);
+  constructor(status: number, payload: ApiErrorPayload, retryAfterSeconds?: number) {
+    super(recoveryMessage(payload.message || `Erro da API: ${payload.code}`, retryAfterSeconds));
     this.name = 'ApiError';
     this.status = status;
     this.code = payload.code;
     this.payload = payload;
+    this.retryAfterSeconds = retryAfterSeconds;
   }
 }
 
@@ -112,7 +115,7 @@ export async function request<T>(endpoint: string, options: HttpRequestOptions =
         window.dispatchEvent(new CustomEvent('biblia:unauthorized', { detail: errorPayload }));
       }
 
-      throw new ApiError(response.status, errorPayload);
+      throw new ApiError(response.status, errorPayload, readRetryAfter(response));
     }
 
     return data as T;

@@ -1,4 +1,5 @@
 import { apiRequestUrl } from './api-url';
+import { readRetryAfter, recoveryMessage } from './retry-after';
 export { getApiBaseUrl } from './api-url';
 
 export interface ApiErrorPayload {
@@ -9,12 +10,14 @@ export interface ApiErrorPayload {
 export class ApiError extends Error {
   readonly code: string;
   readonly status: number;
+  readonly retryAfterSeconds?: number;
 
-  constructor(status: number, payload: ApiErrorPayload) {
-    super(payload.message || `Erro da API: ${payload.code}`);
+  constructor(status: number, payload: ApiErrorPayload, retryAfterSeconds?: number) {
+    super(recoveryMessage(payload.message || `Erro da API: ${payload.code}`, retryAfterSeconds));
     this.name = 'ApiError';
     this.status = status;
     this.code = payload.code;
+    this.retryAfterSeconds = retryAfterSeconds;
   }
 }
 
@@ -61,7 +64,7 @@ export async function apiClient<T>(endpoint: string, options: RequestOptions = {
       code: response.status === 401 ? 'UNAUTHORIZED' : response.status === 404 ? 'NOT_FOUND' : 'INTERNAL_ERROR',
       message: 'Ocorreu um erro na requisição.',
     };
-    throw new ApiError(response.status, errorPayload);
+    throw new ApiError(response.status, errorPayload, readRetryAfter(response));
   }
 
   return data as T;
