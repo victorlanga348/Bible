@@ -69,3 +69,7 @@ Os testes de navegador autorizados foram executados até ao orçamento previsto;
 Pergunta de auditoria: **Existe alguma alteração no projeto que não esteja refletida em /docs ou no README?** Os dois comportamentos corrigidos, contratos do teste, erros confirmados, guia de uso, estados e limitações foram sincronizados; validação documental final acompanha esta entrega.
 
 Auditoria final:16ficheiros alterados/adicionados,10Markdown/155links locais, zero destinos em falta; zero correspondências nos padrões de credenciais/JWT privados pesquisados; git diff--check PASS. Relatórios, capturas, configurações privadas e corpus operacional continuam fora do Git.
+
+## Seguimento de recuperação — 2026-11-30
+
+Os três percursos recusados nesta execução foram posteriormente aceites pelo fornecedor: GEN1:1, NUMcompleto e revisãoJUD PASS, juntamente com nova criaçãoJUD/pergunta36:13, custo0. Correção de classificação/espera e provas adicionais em [PROVIDER_RECOVERY_TEST_REPORT](PROVIDER_RECOVERY_TEST_REPORT.md); não apagar os429históricos nem atribuir a causa sem prova. Mutação global/CI e encerramento continuam separados.

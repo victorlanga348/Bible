@@ -1,0 +1,585 @@
+{
+  "at": "2026-11-30T14:17:12.748Z",
+  "scope": "S10-T005 provider recovery, not project completion",
+  "base": "f8a9bfdaa3da0b3b8f4f29ef6a9ab75758a339a8",
+  "sources": [
+    {
+      "file": "backend/src/infrastructure/free-study-reading.ts",
+      "normalizedSha256": "a08b1643c37e0f999e2b0d1260836cc9317bff7f1436de3c9826b44410ed8cb8"
+    },
+    {
+      "file": "backend/src/infrastructure/study-reading.module.ts",
+      "normalizedSha256": "99972b7f5235d915880f1d64a6be8ff4e1afc3e9e87689ea692dafadf7c4d25e"
+    },
+    {
+      "file": "backend/src/modules/study/application/errors.ts",
+      "normalizedSha256": "dfb07d34c89d91807fb08ce0e67b6c8a7e89496dc52d69e03ed6d467cecab20a"
+    },
+    {
+      "file": "backend/src/modules/study/application/generate-structured-study.ts",
+      "normalizedSha256": "eb83ccaef8fe75732667a2af9c226470ed4ba2c27a5cef3b48b073e6fed5958c"
+    },
+    {
+      "file": "backend/src/modules/study/application/study-library.ts",
+      "normalizedSha256": "2eb50265d6bf66248b4f63ed61a4b2340f34033bfe4a4e55d40c090342cd9042"
+    },
+    {
+      "file": "backend/src/modules/study/presentation/study-error.filter.ts",
+      "normalizedSha256": "09289f05c063bc5859d471d4223bafeab70172965c6b3b89abd514a650bee90d"
+    },
+    {
+      "file": "backend/src/modules/study/presentation/study.controller.ts",
+      "normalizedSha256": "8b68473b141442f76951b99ce8ada229172182058acdd745e36e6c3dac41f0a1"
+    },
+    {
+      "file": "frontend/src/shared/api/client.ts",
+      "normalizedSha256": "7ad5c8e71bd1313673ac24e96975cca91107ccde54c0d80d649d7f2cf5a63f45"
+    },
+    {
+      "file": "frontend/src/shared/api/http-client.ts",
+      "normalizedSha256": "35cd0943ebc950640aecf3c714316d05920a0ce66c95e4d9aafacbb3bb898b95"
+    },
+    {
+      "file": "frontend/src/shared/api/retry-after.ts",
+      "normalizedSha256": "3b181473c77d66cb2b4fe35afb8774af0cdde1baae1060e08e1088e77314c157"
+    }
+  ],
+  "artefacts": [
+    {
+      "file": "reports/provider-recovery-browser-20261130/report.json",
+      "sha256": "051378b778162f9df389a09c548cc677bce95b1bccffcaba3c3d27b09064eada"
+    },
+    {
+      "file": "reports/provider-recovery-browser-20261130/passage-genesis.json",
+      "sha256": "8ed3eabf67a363f5706df294f8311ca7fed48492d0b54640c17c39ed3cb7fc3f"
+    },
+    {
+      "file": "reports/provider-recovery-browser-20261130/book-jude.json",
+      "sha256": "21e758ccf1f6b03901d1a7ed061a3ed15aed1cc098f30a26767309fe2ec67512"
+    },
+    {
+      "file": "reports/provider-recovery-browser-20261130/revision-jude.json",
+      "sha256": "d6f14f99dd7c8d63606858f872bcd26417fd7d5abee8a2536272405c080caf7e"
+    },
+    {
+      "file": "reports/provider-recovery-browser-20261130/book-numbers.json",
+      "sha256": "d86d9e46434f7b63bbfdd34bf507b72cb725b546ffa8f7d30292f3b97a327a7f"
+    },
+    {
+      "file": "reports/provider-recovery-browser-20261130/question-numbers-final.json",
+      "sha256": "5b9c3c4a950b6500f4dc5c209d48d3bbea6cbd1a70efccf348ec2a4887b17651"
+    },
+    {
+      "file": "backend/reports/provider-recovery-global-coverage.log",
+      "sha256": "d5e21b88c97ab2849ea5ac1f217fbe20af3f71555d6d68186047f3fb77a80bf1"
+    },
+    {
+      "file": "backend/reports/provider-recovery-global-recheck.log",
+      "sha256": "270ad10c93b146a4ac81f63ce207313c9bb7579a8aa575c1a41507b7b4108cec"
+    },
+    {
+      "file": "frontend/reports/provider-recovery-coverage-final.log",
+      "sha256": "6b90987f889c41490363fd035877091de4bc0e4dacde10c73fadb29819f54e57"
+    },
+    {
+      "file": "frontend/reports/mutation/provider-recovery/mutation.json",
+      "sha256": "31bfce9aed5fadadbdefe47f9b60f80106249465e65e4f76ba1397fa956b0f7b"
+    }
+  ],
+  "canonicalVerification": [
+    {
+      "name": "book-jude",
+      "code": "JUD",
+      "version": 1,
+      "chapters": 1,
+      "verses": 25,
+      "canonicalText": "EXACT"
+    },
+    {
+      "name": "revision-jude",
+      "code": "JUD",
+      "version": 2,
+      "chapters": 1,
+      "verses": 25,
+      "canonicalText": "EXACT"
+    },
+    {
+      "name": "book-numbers",
+      "code": "NUM",
+      "version": 1,
+      "chapters": 36,
+      "verses": 1288,
+      "canonicalText": "EXACT"
+    },
+    {
+      "name": "passage-genesis",
+      "code": "GEN",
+      "version": 1,
+      "chapters": 1,
+      "verses": 31,
+      "selectedReference": "GEN 1:1",
+      "canonicalText": "EXACT"
+    }
+  ],
+  "coverage": {
+    "backend": {
+      "lines": {
+        "total": 2885,
+        "covered": 2876,
+        "skipped": 0,
+        "pct": 99.68
+      },
+      "statements": {
+        "total": 4036,
+        "covered": 3989,
+        "skipped": 0,
+        "pct": 98.83
+      },
+      "functions": {
+        "total": 773,
+        "covered": 769,
+        "skipped": 0,
+        "pct": 99.48
+      },
+      "branches": {
+        "total": 2227,
+        "covered": 2134,
+        "skipped": 0,
+        "pct": 95.82
+      },
+      "branchesTrue": {
+        "total": 0,
+        "covered": 0,
+        "skipped": 0,
+        "pct": 100
+      }
+    },
+    "frontend": {
+      "lines": {
+        "total": 1121,
+        "covered": 1114,
+        "skipped": 0,
+        "pct": 99.37
+      },
+      "statements": {
+        "total": 1351,
+        "covered": 1327,
+        "skipped": 0,
+        "pct": 98.22
+      },
+      "functions": {
+        "total": 440,
+        "covered": 435,
+        "skipped": 0,
+        "pct": 98.86
+      },
+      "branches": {
+        "total": 1158,
+        "covered": 1107,
+        "skipped": 0,
+        "pct": 95.59
+      },
+      "branchesTrue": {
+        "total": 0,
+        "covered": 0,
+        "skipped": 0,
+        "pct": 100
+      }
+    }
+  },
+  "backendRegression": {
+    "first": {
+      "commandResult": "FAIL",
+      "suites": 137,
+      "tests": 2746,
+      "passed": 2709,
+      "failed": 37,
+      "seconds": 1492.582
+    },
+    "recheck": {
+      "result": "PASS",
+      "suites": 4,
+      "tests": 106,
+      "seconds": 218.692,
+      "sourceChanged": false,
+      "timeoutsChanged": false
+    },
+    "remainingFailedTests": 0
+  },
+  "directedMutation": {
+    "at": "2026-11-30T14:00:55.454Z",
+    "scope": "directed helper, not global",
+    "result": "PASS",
+    "sources": 1,
+    "mutants": 39,
+    "sourceSha256": "3b181473c77d66cb2b4fe35afb8774af0cdde1baae1060e08e1088e77314c157",
+    "reportSha256": "31bfce9aed5fadadbdefe47f9b60f80106249465e65e4f76ba1397fa956b0f7b",
+    "counts": {
+      "CompileError": 7,
+      "Killed": 31,
+      "Timeout": 1
+    },
+    "gate": {
+      "detected": 32,
+      "valid": 32,
+      "score": 100
+    }
+  },
+  "browser": {
+    "version": "158.0.8127.38",
+    "checks": [
+      {
+        "label": "registration-and-desktop",
+        "result": "PASS",
+        "detail": {
+          "width": 1366,
+          "overflow": false,
+          "authenticated": true
+        }
+      },
+      {
+        "label": "browser-provider-wait",
+        "result": "FAIL",
+        "error": "Expected values to be strictly equal:\n\n400 !== 503\n"
+      },
+      {
+        "label": "browser-provider-wait-valid-reference",
+        "result": "PASS",
+        "detail": {
+          "technicalDouble": true,
+          "http": 503,
+          "code": "STUDY_PROVIDER_BUSY",
+          "retryAfter": 5,
+          "explicitSecondClickBlockedLocally": true,
+          "noAutomaticRequestAfterExpiry": true,
+          "privateMetadataAbsent": true
+        }
+      },
+      {
+        "label": "real-passage-genesis",
+        "result": "PASS",
+        "detail": {
+          "http": 201,
+          "id": "4f03d53b-952a-4f32-b942-aa52102ed1e6",
+          "version": 1,
+          "reference": "GEN 1:1",
+          "answers": 6,
+          "authorship": {
+            "bookCode": "GEN",
+            "summary": "Moisés é tradicionalmente reconhecido como autor de Génesis, o primeiro livro do Pentateuco.",
+            "classification": "traditional",
+            "catalogVersion": "biblical-authorship-v1",
+            "sources": [
+              {
+                "title": "Crossway — ESV Global Study Bible",
+                "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-genesis/"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "label": "passage-read-and-mobile",
+        "result": "PASS",
+        "detail": {
+          "http": 200,
+          "version": 1,
+          "mobileAndDesktop": true,
+          "noNewGeneration": true
+        }
+      },
+      {
+        "label": "real-whole-book-jude",
+        "result": "PASS",
+        "detail": {
+          "http": 201,
+          "id": "e2ddbabc-fee7-44f8-a743-613aaa011f68",
+          "version": 1,
+          "reference": "JUD",
+          "answers": 6,
+          "chapters": 1,
+          "verses": 25,
+          "authorship": {
+            "bookCode": "JUD",
+            "summary": "Judas, tradicionalmente identificado como irmão de Tiago e de Jesus.",
+            "classification": "traditional",
+            "catalogVersion": "biblical-authorship-v1",
+            "sources": [
+              {
+                "title": "Crossway — ESV Global Study Bible",
+                "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-jude/"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "label": "revision-busy-preserves-context",
+        "result": "PASS",
+        "detail": {
+          "technicalDouble": true,
+          "http": 503,
+          "version": 1,
+          "contextPreserved": true,
+          "snapshotUnchanged": true,
+          "noAutomaticRetry": true
+        }
+      },
+      {
+        "label": "real-jude-version-two",
+        "result": "PASS",
+        "detail": {
+          "http": 201,
+          "version": 2,
+          "answers": 6,
+          "priorVersionUnchanged": true
+        }
+      },
+      {
+        "label": "question-busy-preserves-draft",
+        "result": "PASS",
+        "detail": {
+          "technicalDouble": true,
+          "http": 503,
+          "version": 2,
+          "draftPreserved": true,
+          "noAutomaticRetry": true
+        }
+      },
+      {
+        "label": "real-whole-book-numbers",
+        "result": "PASS",
+        "detail": {
+          "http": 201,
+          "id": "f60d206a-5ef2-4375-8f1e-2e43d0519a7b",
+          "version": 1,
+          "reference": "NUM",
+          "answers": 6,
+          "chapters": 36,
+          "verses": 1288,
+          "authorship": {
+            "bookCode": "NUM",
+            "summary": "Moisés é tradicionalmente reconhecido como autor de Números, um dos cinco livros do Pentateuco.",
+            "classification": "traditional",
+            "catalogVersion": "biblical-authorship-v1",
+            "sources": [
+              {
+                "title": "Crossway — ESV Global Study Bible",
+                "url": "https://www.esv.org/resources/esv-global-study-bible/introduction-to-numbers/"
+              }
+            ]
+          },
+          "lastReference": "NUM 36:13"
+        }
+      },
+      {
+        "label": "real-question-final-verse-numbers",
+        "result": "PASS",
+        "detail": {
+          "http": 201,
+          "basis": "scripture",
+          "reference": "NUM 36:13",
+          "canonicalTextExact": true,
+          "studyUnchanged": true
+        }
+      },
+      {
+        "label": "numbers-complete-text-and-mobile-cache",
+        "result": "FAIL",
+        "error": "locator.click: Error: strict mode violation: locator('details').filter({ has: getByText('Capítulo 36 · 13 versículos', { exact: true }) }).locator('summary') resolved to 37 elements:\n    1) <summary class=\"cursor-pointer text-[var(--accent)]\">Ler o texto integ"
+      },
+      {
+        "label": "numbers-complete-text-and-mobile-cache-resolved",
+        "result": "PASS",
+        "detail": {
+          "chapter": 36,
+          "lastVerse": 13,
+          "replyRetainedAcrossLayouts": true,
+          "noNewInference": true,
+          "width": 1366,
+          "overflow": false
+        }
+      },
+      {
+        "label": "account-isolation-after-provider-errors",
+        "result": "PASS",
+        "detail": {
+          "logoutClearedQuestion": true,
+          "foreignRead": 404,
+          "foreignRevision": 404,
+          "foreignQuestion": 404,
+          "noInferenceForForeignAccount": true,
+          "ownerLogin": 200,
+          "ownerRead": 200
+        }
+      },
+      {
+        "label": "browser-final-invariants",
+        "result": "PASS",
+        "detail": {
+          "pageErrors": 0,
+          "realInferenceRequests": 5,
+          "allCostZero": true,
+          "technicalLimits": 3,
+          "sourceCases": "GEN1:1,JUD,JUDv2,NUM,NUM36:13"
+        }
+      }
+    ],
+    "upstream": [
+      {
+        "tag": "controlled-wait",
+        "method": "GET",
+        "path": "/api/v1/models",
+        "status": 200,
+        "retryAfter": null
+      },
+      {
+        "tag": "controlled-wait",
+        "method": "POST",
+        "path": "/api/v1/chat/completions",
+        "testDouble": true,
+        "status": 429,
+        "retryAfter": "5"
+      },
+      {
+        "tag": "passage-genesis",
+        "method": "GET",
+        "path": "/api/v1/models",
+        "status": 200,
+        "retryAfter": null
+      },
+      {
+        "tag": "passage-genesis",
+        "method": "POST",
+        "path": "/api/v1/chat/completions",
+        "model": "baidu/ernie-5.5-flash-preview:free",
+        "priceLimitZero": true,
+        "status": 200,
+        "retryAfter": null,
+        "cost": 0,
+        "finish": "stop"
+      },
+      {
+        "tag": "book-jude",
+        "method": "GET",
+        "path": "/api/v1/models",
+        "status": 200,
+        "retryAfter": null
+      },
+      {
+        "tag": "book-jude",
+        "method": "POST",
+        "path": "/api/v1/chat/completions",
+        "model": "baidu/ernie-5.5-flash-preview:free",
+        "priceLimitZero": true,
+        "status": 200,
+        "retryAfter": null,
+        "cost": 0,
+        "finish": "stop"
+      },
+      {
+        "tag": "controlled-revision-wait",
+        "method": "GET",
+        "path": "/api/v1/models",
+        "status": 200,
+        "retryAfter": null
+      },
+      {
+        "tag": "controlled-revision-wait",
+        "method": "POST",
+        "path": "/api/v1/chat/completions",
+        "testDouble": true,
+        "status": 429,
+        "retryAfter": "5"
+      },
+      {
+        "tag": "revision-jude",
+        "method": "GET",
+        "path": "/api/v1/models",
+        "status": 200,
+        "retryAfter": null
+      },
+      {
+        "tag": "revision-jude",
+        "method": "POST",
+        "path": "/api/v1/chat/completions",
+        "model": "baidu/ernie-5.5-flash-preview:free",
+        "priceLimitZero": true,
+        "status": 200,
+        "retryAfter": null,
+        "cost": 0,
+        "finish": "stop"
+      },
+      {
+        "tag": "controlled-question-wait",
+        "method": "GET",
+        "path": "/api/v1/models",
+        "status": 200,
+        "retryAfter": null
+      },
+      {
+        "tag": "controlled-question-wait",
+        "method": "POST",
+        "path": "/api/v1/chat/completions",
+        "testDouble": true,
+        "status": 429,
+        "retryAfter": "5"
+      },
+      {
+        "tag": "book-numbers",
+        "method": "GET",
+        "path": "/api/v1/models",
+        "status": 200,
+        "retryAfter": null
+      },
+      {
+        "tag": "book-numbers",
+        "method": "POST",
+        "path": "/api/v1/chat/completions",
+        "model": "baidu/ernie-5.5-flash-preview:free",
+        "priceLimitZero": true,
+        "status": 200,
+        "retryAfter": null,
+        "cost": 0,
+        "finish": "stop"
+      },
+      {
+        "tag": "question-numbers-final",
+        "method": "GET",
+        "path": "/api/v1/models",
+        "status": 200,
+        "retryAfter": null
+      },
+      {
+        "tag": "question-numbers-final",
+        "method": "POST",
+        "path": "/api/v1/chat/completions",
+        "model": "baidu/ernie-5.5-flash-preview:free",
+        "priceLimitZero": true,
+        "status": 200,
+        "retryAfter": null,
+        "cost": 0,
+        "finish": "stop"
+      }
+    ],
+    "browserErrors": [],
+    "closedOwnResources": true
+  },
+  "inference": {
+    "diagnostic": {
+      "result": "PASS",
+      "reference": "GEN 1:1",
+      "cost": 0
+    },
+    "browserRequests": 5,
+    "totalRequests": 6,
+    "totalCost": 0,
+    "automaticRetries": 0,
+    "paidFallback": false
+  },
+  "pending": [
+    "Current global backend/frontend mutation and CI audits",
+    "Broader local AI T004 evaluation and sprint completion",
+    "Personal Google login remains deferred"
+  ]
+}

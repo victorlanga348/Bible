@@ -1,5 +1,7 @@
 # Sprints — Backend Bíblia App
 
+Seguimento2026-11-30: [S10-T005 recuperação e testes adicionais](S10/PROVIDER_RECOVERY_TEST_REPORT.md), IN_PROGRESS. Limites/espera corrigidos, cinco inferências Chrome gratuitas PASS incluindo NUMcompleto/revisão, regressões/cobertura e mutação dirigida documentadas; gates globais/encerramento permanecem separados.
+
 Retoma2026-11-30: S10-T005 concentra a aceitação no navegador e os gates finais. [Provas, correções e429preservados](S10/BROWSER_ACCEPTANCE_REPORT.md).
 
 Integração autorizada2026-11-30: todas as branches seguem para main, conservando históricos e gates pendentes. [Relatório e testes de encerramento](S10/BRANCH_INTEGRATION_REPORT.md).

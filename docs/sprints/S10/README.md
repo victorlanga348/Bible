@@ -1,5 +1,7 @@
 # S10 — Integração da aplicação
 
+Correção adicional2026-11-30: **S10-T005 IN_PROGRESS**, [recuperação do fornecedor e testes ampliados](PROVIDER_RECOVERY_TEST_REPORT.md). Prazo de espera seguro/sem retry e classificação503vs429 implementados; GEN1:1/JUD/revisãoJUD/NUMcompleto/pergunta36:13 reais PASS/custo0. Regressão/cobertura global e repetição dos timeouts documentadas; mutação dirigida não substitui gates globais/CI pendentes. Fontes e versões antigas preservadas.
+
 Retoma de aceitação2026-11-30: **S10-T005 IN_PROGRESS**, [testes reais no navegador](BROWSER_ACCEPTANCE_REPORT.md). Dois defeitos de UI corrigidos com TDD; três percursos de IA recusados429, cobertura/mutação e encerramento continuam pendentes. Estados anteriores abaixo são históricos.
 
 Integração autorizada2026-11-30: commits/merge/push normal para main, sem fecho técnico presumido. [Inventário e testes de encerramento](BRANCH_INTEGRATION_REPORT.md); gates pendentes preservados.

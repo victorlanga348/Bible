@@ -10,6 +10,8 @@ Para estudar um livro inteiro, em **Estudo Estruturado** escolhe o livro e **Tod
 
 ## Perguntar ao assistente
 
+Se aparecer **O fornecedor gratuito está temporariamente ocupado**, aguarda antes de voltar a enviar. Quando o fornecedor indica um prazo, a mensagem mostra os segundos; a API impede outra chamada durante esse intervalo. Passado o prazo, tenta novamente pelo botão. A aplicação não repete o pedido sozinha, não muda para um modelo pago e conserva o estudo anterior após uma revisão recusada. Um limite sem prazo não permite prometer quando haverá capacidade. [Contrato de recuperação](../sprints/S10/PROVIDER_RECOVERY_SPEC.md).
+
 Se fechares o painel no telemóvel e voltares ao computador, usa **Reabrir assistente e anotações** no topo da área central. Uma revisão recusada conserva o estudo e a versão anteriores no assistente; não precisas de gerar novamente para recuperar esse contexto. [Testes de navegador e limites atuais](../sprints/S10/BROWSER_ACCEPTANCE_REPORT.md).
 
 Entra na conta e abre ou gera o estudo desejado. No painel direito, escolhe **Assistente IA**, escreve no campo **Pergunta sobre o estudo** e seleciona **Perguntar ao estudo**. No telemóvel, abre o painel pelo botão **Abrir Painel Contextual de IA**. O campo também aparece antes de abrir um estudo, com a indicação do contexto necessário.
