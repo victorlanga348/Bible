@@ -323,6 +323,14 @@ export function AppShell({
         <div className="flex flex-1 min-w-0 h-full overflow-hidden">
           {/* Palco Central (Leitor / Estudo / Fontes) */}
           <main id="main-content" tabIndex={-1} className="flex-1 min-w-0 h-full overflow-y-auto outline-none">
+            {!narrow && contextPanel && !isContextOpen && !isFocusMode && onToggleContext && (
+              <div className="flex justify-end px-[1.25rem] pt-[0.75rem]">
+                <Button variant="outline" size="sm" onClick={onToggleContext}>
+                  <Sparkles className="w-[1rem] h-[1rem]" />
+                  Reabrir assistente e anotações
+                </Button>
+              </div>
+            )}
             {children}
           </main>
 

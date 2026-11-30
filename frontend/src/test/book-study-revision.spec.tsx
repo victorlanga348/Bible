@@ -11,7 +11,7 @@ vi.mock('../shared/hooks/use-session', () => ({ useSession: () => ({ isAuthentic
 const clients: QueryClient[] = [];
 afterEach(() => { cleanup(); clients.forEach(client => client.clear()); clients.length = 0; vi.unstubAllGlobals(); });
 
-it('reopens a saved whole book, preserves its scope when revising, and prevents simultaneous creation', async () => {
+it.each([201, 429])('preserves the selected whole-book context after revision status %i and prevents simultaneous creation', async status => {
   const kinds = ['authorship', 'context', 'meaning', 'god', 'humanity', 'application'] as const;
   const study: StudyViewDto = {
     id: '10000000-0000-4000-8000-000000000009', version: 1, createdAt: '2026-11-28T00:00:00.000Z',
@@ -41,8 +41,15 @@ it('reopens a saved whole book, preserves its scope when revising, and prevents 
   await waitFor(() => expect(writes).toHaveLength(1));
   fireEvent.click(screen.getByRole('button', { name: 'Gerar Estudo' }));
   expect(writes).toEqual([{ path: `/api/studies/${study.id}/versions`, body: { expectedVersion: 1, guided: true } }]);
-  finishRevision(Response.json({ ...study, version: 2 }));
-  await screen.findByText('Versão 2');
-  await waitFor(() => expect(changed).toHaveBeenLastCalledWith(expect.objectContaining({ version: 2, reference: expect.objectContaining({ scope: 'book', normalized: 'JON' }) })));
+  if (status === 201) {
+    finishRevision(Response.json({ ...study, version: 2 }));
+    await screen.findByText('Versão 2');
+    await waitFor(() => expect(changed).toHaveBeenLastCalledWith(expect.objectContaining({ version: 2, reference: expect.objectContaining({ scope: 'book', normalized: 'JON' }) })));
+  } else {
+    finishRevision(Response.json({ error: { code: 'STUDY_FREE_QUOTA', message: 'Controlled quota rejection' } }, { status }));
+    await screen.findByText('Controlled quota rejection');
+    expect(screen.getByText('Versão 1')).toBeVisible();
+    expect(changed).toHaveBeenLastCalledWith(expect.objectContaining({ version: 1, reference: expect.objectContaining({ scope: 'book', normalized: 'JON' }) }));
+  }
   expect(writes).toHaveLength(1);
 });

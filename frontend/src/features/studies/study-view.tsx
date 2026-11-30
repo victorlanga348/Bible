@@ -209,6 +209,7 @@ export function StudyView({ initialReference = 'GEN 1:1-3', activeStudyId, activ
       if (requestGeneration !== generation.current) return;
       if (err instanceof ApiError && err.code === 'STUDY_SETUP_REQUIRED') setSetupRequired(true);
       if (err instanceof ApiError && err.status === 409) setVersionConflict(true);
+      onStudyChange?.(study);
       const msg = err instanceof Error ? err.message : 'Falha ao criar nova versão.';
       toast('Erro ao criar versão', { description: msg, type: 'error' });
     }

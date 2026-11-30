@@ -3,6 +3,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { ThemeProvider } from '../shared/hooks/use-theme';
 import { SessionProvider } from '../shared/hooks/use-session';
 import { AccountAccessProvider, AppShell } from '../shared/ui/shell';
+import { useState } from 'react';
 beforeEach(() => {
   localStorage.clear(); vi.stubGlobal('matchMedia', vi.fn(() => ({ matches: false })));
   vi.stubGlobal('fetch', vi.fn(async () => new Response('{}', { status: 503 })));
@@ -16,6 +17,21 @@ it('opens the contextual tools in an accessible dialog on a narrow viewport', ()
   fireEvent.click(screen.getByRole('button', { name: 'Fechar' })); expect(close).toHaveBeenCalled();
 });
 const wrap = (view: React.ReactNode) => <ThemeProvider><SessionProvider><AccountAccessProvider>{view}</AccountAccessProvider></SessionProvider></ThemeProvider>;
+it('reopens contextual tools on desktop after closing the mobile drawer', () => {
+  const media = Object.assign(new EventTarget(), { matches: true });
+  vi.stubGlobal('matchMedia', vi.fn(() => media));
+  function ResponsiveShell() {
+    const [open, setOpen] = useState(true);
+    return <AppShell activeTab="study" onTabChange={() => {}} isContextOpen={open} onToggleContext={() => setOpen(value => !value)} contextPanel={<p>Preserved study tools</p>}>Study content</AppShell>;
+  }
+  render(wrap(<ResponsiveShell />));
+  fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Fechar' }));
+  act(() => { media.matches = false; media.dispatchEvent(Object.assign(new Event('change'), { matches: false })); });
+  expect(screen.queryByText('Preserved study tools')).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Reabrir assistente e anotações' }));
+  expect(screen.getByText('Preserved study tools')).toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'Reabrir assistente e anotações' })).not.toBeInTheDocument();
+});
 it('requires account controls to live outside the private application generation', () => {
   expect(() => render(<ThemeProvider><SessionProvider><AppShell activeTab="reader" onTabChange={() => {}}>Public</AppShell></SessionProvider></ThemeProvider>))
     .toThrow('AppShell requires AccountAccessProvider');
