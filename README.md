@@ -29,3 +29,5 @@ Corpus autêntico Bíblia Livre/porbr2018:66livros1189capítulos31102versículos
 [Documentação](docs/README.md), [sprints](docs/sprints/README.md), [estado breve](docs/megabrain/agent-context/project-state.md), [arquitetura](docs/architecture/README.md), [sete gates](docs/quality/quality-gates.md), [AGENTS](AGENTS.md). Branch de entrega feat/biblia-backend; main preservada.
 
 Integração das branches e testes ainda necessários para encerrar o projeto: [relatório de entrega](docs/sprints/S10/BRANCH_INTEGRATION_REPORT.md).
+
+Aceitação2026-11-30: [testes no navegador, correções e bloqueios do fornecedor gratuito](docs/sprints/S10/BROWSER_ACCEPTANCE_REPORT.md).

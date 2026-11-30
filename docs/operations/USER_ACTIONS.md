@@ -10,6 +10,8 @@ Para estudar um livro inteiro, em **Estudo Estruturado** escolhe o livro e **Tod
 
 ## Perguntar ao assistente
 
+Se fechares o painel no telemóvel e voltares ao computador, usa **Reabrir assistente e anotações** no topo da área central. Uma revisão recusada conserva o estudo e a versão anteriores no assistente; não precisas de gerar novamente para recuperar esse contexto. [Testes de navegador e limites atuais](../sprints/S10/BROWSER_ACCEPTANCE_REPORT.md).
+
 Entra na conta e abre ou gera o estudo desejado. No painel direito, escolhe **Assistente IA**, escreve no campo **Pergunta sobre o estudo** e seleciona **Perguntar ao estudo**. No telemóvel, abre o painel pelo botão **Abrir Painel Contextual de IA**. O campo também aparece antes de abrir um estudo, com a indicação do contexto necessário.
 
 As perguntas funcionam para passagens e livros inteiros; o texto é o da versão aberta, sem regenerar as seis respostas ou mudar o estudo guardado. A resposta aparece com os versículos citados; autoria usa o catálogo revisto. Perguntas/respostas e rascunho mantêm-se durante esta sessão, inclusive ao fechar/reabrir o painel ou mudar de layout; não se anuncia aqui histórico permanente de novas perguntas. Trocar estudo/versão usa contexto separado; terminar a sessão limpa o cache privado.

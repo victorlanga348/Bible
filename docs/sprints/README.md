@@ -1,5 +1,7 @@
 # Sprints — Backend Bíblia App
 
+Retoma2026-11-30: S10-T005 concentra a aceitação no navegador e os gates finais. [Provas, correções e429preservados](S10/BROWSER_ACCEPTANCE_REPORT.md).
+
 Integração autorizada2026-11-30: todas as branches seguem para main, conservando históricos e gates pendentes. [Relatório e testes de encerramento](S10/BRANCH_INTEGRATION_REPORT.md).
 
 Prioridade vigente2026-11-28: [S10-T011](S10/T011_STUDY_QUESTIONS_SPEC.md) IN_PROGRESS, assistente com campo de pergunta e resposta sobre a versão aberta de passagem/livro inteiro. Codex sem agy; investigação de outras páginas cancelada como prioridade. T010 READY, sem fecho dos seus gates. [Provas T011](S10/T011_TEST_REPORT.md). Registos seguintes preservam o histórico.

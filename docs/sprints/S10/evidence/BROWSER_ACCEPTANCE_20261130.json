@@ -1,0 +1,384 @@
+{
+  "date": "2026-11-30",
+  "result": "PARTIAL",
+  "baseRevision": "612bdf78ca1f120989c54b45f1ba5a27a0b52b16",
+  "validatedSourceRevision": "75e4e163941580aa6844a26cc317b4eaf92dbfcd",
+  "browser": "Chrome158.0.8127.38",
+  "viewports": [
+    {
+      "width": 1366,
+      "height": 900
+    },
+    {
+      "width": 375,
+      "height": 812
+    }
+  ],
+  "target": {
+    "database": "biblia_test",
+    "role": "biblia_test",
+    "host": "127.0.0.1",
+    "port": 55433
+  },
+  "canonicalCorpus": {
+    "books": 66,
+    "chapters": 1189,
+    "verses": 31102
+  },
+  "sourceHashesNormalizedLf": {
+    "frontend/src/shared/ui/shell.tsx": "5de252f47c68033c34bacce9a6b49e95a9d1ae1650418406959c0527d27cb70b",
+    "frontend/src/features/studies/study-view.tsx": "137c8aa9c4d29c267e8cc1b16de22ec778b10e8d75bd4c77b55ccf86cda5a47a"
+  },
+  "providerAttempts": [
+    {
+      "tag": "passage",
+      "method": "POST",
+      "path": "/api/v1/chat/completions",
+      "model": "baidu/ernie-5.5-flash-preview:free",
+      "priceLimitZero": true,
+      "status": 429
+    },
+    {
+      "tag": "question-num36-13",
+      "method": "POST",
+      "path": "/api/v1/chat/completions",
+      "model": "baidu/ernie-5.5-flash-preview:free",
+      "priceLimitZero": true,
+      "status": 200,
+      "cost": 0,
+      "finish": "stop"
+    },
+    {
+      "tag": "book-jude",
+      "method": "POST",
+      "path": "/api/v1/chat/completions",
+      "model": "baidu/ernie-5.5-flash-preview:free",
+      "priceLimitZero": true,
+      "status": 200,
+      "cost": 0,
+      "finish": "stop"
+    },
+    {
+      "tag": "book-numbers",
+      "method": "POST",
+      "path": "/api/v1/chat/completions",
+      "model": "baidu/ernie-5.5-flash-preview:free",
+      "priceLimitZero": true,
+      "status": 429
+    },
+    {
+      "tag": "revision-jude",
+      "method": "POST",
+      "path": "/api/v1/chat/completions",
+      "model": "baidu/ernie-5.5-flash-preview:free",
+      "priceLimitZero": true,
+      "status": 429
+    }
+  ],
+  "blockedCases": [
+    "guided passage GEN1:1",
+    "whole-book generation NUM",
+    "new version of real JUD study"
+  ],
+  "passedFeatures": [
+    "reader and66-book selector",
+    "accounts/login200/wrong-password401/logout/reentry",
+    "cross-account study404",
+    "persisted notes/favorites",
+    "concurrent notes409 and recovery200",
+    "admitted source quotes desktop/mobile",
+    "curated NUM/HEB/PSA authorship",
+    "stored full-book NUM/JUD UI using identified technical fixtures",
+    "real question NUM36:13 with literal canonical citation and unchanged document",
+    "real JUD generation with six answers/outline/cost0",
+    "conversation lifecycle201/204/404 without local inference",
+    "question/conversation cancellation using identified held browser transport",
+    "keyboard desktop reopening after mobile close preserving draft",
+    "memory-session reload and persisted study recovery",
+    "rejected revision keeps version1/document and context using identified429 UI replay"
+  ],
+  "semanticReview": {
+    "question": "PASS for this response; sole quotation exactly matches supplied NUM36:13 and the answer directly describes its location",
+    "jude": "PASS for this sample; six answers and chapter outline reviewed against the25 supplied verses; curated traditional authorship and explicitly personal application",
+    "limitation": "Not universal independent confirmation of all future interpretations"
+  },
+  "tdd": {
+    "panelRed": {
+      "failed": 1,
+      "skipped": 8,
+      "seconds": 6.91
+    },
+    "revisionRed": {
+      "failed": 1,
+      "passed": 1,
+      "seconds": 7.93
+    },
+    "finalRegression": {
+      "passed": 30,
+      "files": 5,
+      "seconds": 32.68
+    }
+  },
+  "static": {
+    "frontendBuild": "PASS",
+    "frontendLint": {
+      "exit": 0,
+      "errors": 0,
+      "existingWarnings": 6
+    },
+    "impeccableDetectors": {
+      "shell": [],
+      "studyView": []
+    },
+    "playwrightDiscovery": {
+      "tests": 1,
+      "result": "PASS",
+      "positiveGenerationExecution": "BLOCKED429"
+    }
+  },
+  "notRun": [
+    "current global frontend/backend coverage",
+    "current global mutation",
+    "T004 native evaluation",
+    "actual local inference for conversation turns",
+    "deferred personal Google login"
+  ],
+  "harnessDiagnostics": {
+    "first": [
+      {
+        "label": "reader-and-66-books",
+        "result": "PASS"
+      },
+      {
+        "label": "register-account-A",
+        "result": "PASS"
+      },
+      {
+        "label": "real-passage",
+        "result": "BLOCKED",
+        "error": "STUDY_HTTP_429_STUDY_FREE_QUOTA"
+      },
+      {
+        "label": "real-quota-error-and-no-write",
+        "result": "FAIL",
+        "error": "expect(locator).toBeVisible() failed\n\nLocator: getByText(/limite|quota/i).first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByText(/limite|quota/i).first() with timeout 5000ms\n  - waiting for getByText(/limite|quota/i).first()\n"
+      },
+      {
+        "label": "seed-identified-ui-fixtures",
+        "result": "PASS"
+      },
+      {
+        "label": "open-numbers-authorship-and-full-text",
+        "result": "PASS"
+      },
+      {
+        "label": "quota-display-reviewed-and-no-extra-study",
+        "result": "FAIL",
+        "error": "apiRequestContext.get: Invalid URL"
+      },
+      {
+        "label": "notes-real-persistence",
+        "result": "PASS"
+      },
+      {
+        "label": "favorites-real-persistence",
+        "result": "FAIL",
+        "error": "expect(locator).toBeVisible() failed\n\nLocator: getByText('NUM', { exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByText('NUM', { exact: true }) with timeout 5000ms\n  - waiting for getByText('NUM', { exact: true })\n"
+      },
+      {
+        "label": "authorship-unknown-and-collective",
+        "result": "FAIL",
+        "error": "apiRequestContext.get: Invalid URL"
+      },
+      {
+        "label": "password-login-rejection-and-return",
+        "result": "FAIL",
+        "error": "expect(locator).toBeVisible() failed\n\nLocator: getByRole('alert')\nExpected: visible\nError: strict mode violation: getByRole('alert') resolved to 2 elements:\n    1) <p role=\"alert\" class=\"text-[0.875rem] text-[var(--foreground)]\">Email ou palavra-passe incorretos. Verifica os da…</p> aka getByText('Email ou palavra-passe')\n    2) <p role=\"alert\" class=\"text-[0.85rem] text-[var(--foreground-muted)]\">Não foi possível entrar com Google. Tenta novamen…</p> aka getByText('Não foi possível entrar com')\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('alert') with timeout 5000ms\n  - waiting for getByRole('alert')\n"
+      },
+      {
+        "label": "account-isolation-browser-and-api",
+        "result": "FAIL",
+        "error": "locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Abrir Menu' })\u001b[22m\n"
+      },
+      {
+        "label": "sources-real-catalogue-and-quote",
+        "result": "FAIL",
+        "error": "locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Abrir Menu', exact: true })\u001b[22m\n"
+      },
+      {
+        "label": "favorites-recheck-correct-version-label",
+        "result": "PASS"
+      },
+      {
+        "label": "authorship-recheck-absolute-api-url",
+        "result": "PASS"
+      },
+      {
+        "label": "password-login-recheck-scoped-error",
+        "result": "PASS"
+      },
+      {
+        "label": "account-isolation-recheck",
+        "result": "PASS"
+      },
+      {
+        "label": "sources-recheck-current-controls",
+        "result": "FAIL",
+        "error": "expect(locator).not.toBeVisible() failed\n\nLocator:  getByRole('dialog')\nExpected: not visible\nReceived: visible\nTimeout:  5000ms\n\nCall log:\n  - Expect \"not toBeVisible\" getByRole('dialog') with timeout 5000ms\n  - waiting for getByRole('dialog')\n    13 × locator resolved to <div role=\"dialog\" tabindex=\"-1\" id=\"radix-_r_4c_\" data-state=\"open\" aria-labelledby=\"radix-_r_4d_\" aria-describedby=\"radix-_r_4e_\" class=\"fixed left-[50%] top-[50%] z-50 grid w-[min(92vw,36rem)] max-h-[calc(100dvh-2rem)] overflow-y-auto [overflow-wrap:anywhere] translate-x-[-50%] translate-y-[-50%] gap-[1rem] border border-[var(--border)] bg-[var(--surface)] p-[1.5rem] shadow-xl duration-200 rounded-[var(--radius-lg)] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]…>…</div>\n       - unexpected value \"visible\"\n"
+      },
+      {
+        "label": "short-and-long-book-ui-mobile-and-desktop",
+        "result": "FAIL",
+        "error": "locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Abrir Menu', exact: true })\u001b[22m\n"
+      },
+      {
+        "label": "source-quote-mobile-close-scoped",
+        "result": "PASS"
+      },
+      {
+        "label": "book-ui-desktop-mobile-scoped-six-answers",
+        "result": "PASS"
+      },
+      {
+        "label": "notes-real-concurrent-cas-recovery",
+        "result": "PASS"
+      },
+      {
+        "label": "questions-draft-remount-and-cancel-transport-double",
+        "result": "FAIL",
+        "error": "locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('article').filter({ has: getByText('NUM', { exact: true }) }).getByRole('button', { name: 'Abrir', exact: true })\u001b[22m\n"
+      },
+      {
+        "label": "question-cancel-recheck-open-study-tab",
+        "result": "FAIL",
+        "error": "locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('tab', { name: 'Assistente IA', exact: true })\u001b[22m\n"
+      },
+      {
+        "label": "classic-study-fixture-with-authentic-curated-evidence",
+        "result": "FAIL",
+        "error": "locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('article').filter({ has: getByText('GEN 2:7', { exact: true }) }).getByRole('button', { name: 'Abrir', exact: true })\u001b[22m\n"
+      },
+      {
+        "label": "conversation-create-and-delete-real-http",
+        "result": "IN_PROGRESS"
+      }
+    ],
+    "resumed": [
+      {
+        "label": "resume-register-and-identified-fixtures",
+        "result": "PASS"
+      },
+      {
+        "label": "desktop-reopen-after-mobile-close-real-browser",
+        "result": "FAIL",
+        "error": "expect(locator).toHaveValue(expected) failed\n\nLocator:  getByLabel('Pergunta sobre o estudo', { exact: true })\nExpected: \"Onde foram dados os mandamentos de Números 36:13?\"\nReceived: \"\"\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveValue\" getByLabel('Pergunta sobre o estudo', { exact: true }) with timeout 5000ms\n  - waiting for getByLabel('Pergunta sobre o estudo', { exact: true })\n    14 × locator resolved to <textarea id=\"study-question\" placeholder=\"Ex.: O que este livro ensina sobre Deus?\" aria-describedby=\"study-question-context study-question-limit\" class=\"w-full min-h-[6rem] resize-y rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface)] p-[0.625rem] text-[var(--foreground)] focus:border-[var(--accent)]\"></textarea>\n       - unexpected value \"\"\n"
+      },
+      {
+        "label": "question-cancel-browser-transport-double-final",
+        "result": "FAIL",
+        "error": "locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Perguntar ao estudo', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <button disabled type=\"submit\" class=\"inline-flex items-center justify-center font-medium font-ui transition-colors duration-150 rounded-[var(--radius-md)] disabled:opacity-50 disabled:cursor-not-allowed select-none cursor-pointer bg-[var(--accent)] text-[var(--accent-foreground)] hover:bg-[var(--accent-hover)] shadow-xs active:scale-[0.99] text-[0.8rem] px-[0.75rem] py-[0.35rem] gap-[0.35rem]\">Perguntar ao estudo</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    29 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not enabled\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n"
+      },
+      {
+        "label": "real-question-num36-13-once",
+        "result": "FAIL",
+        "error": "locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Perguntar ao estudo', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <button disabled type=\"submit\" class=\"inline-flex items-center justify-center font-medium font-ui transition-colors duration-150 rounded-[var(--radius-md)] disabled:opacity-50 disabled:cursor-not-allowed select-none cursor-pointer bg-[var(--accent)] text-[var(--accent-foreground)] hover:bg-[var(--accent-hover)] shadow-xs active:scale-[0.99] text-[0.8rem] px-[0.75rem] py-[0.35rem] gap-[0.35rem]\">Perguntar ao estudo</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    29 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not enabled\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n"
+      },
+      {
+        "label": "conversation-create-cancel-delete-native",
+        "result": "PASS"
+      },
+      {
+        "label": "desktop-reopen-final-after-study-context-ready",
+        "result": "PASS"
+      },
+      {
+        "label": "question-cancel-final-ready-context",
+        "result": "PASS"
+      },
+      {
+        "label": "real-question-final-one-upstream-attempt",
+        "result": "PASS"
+      },
+      {
+        "label": "reload-relogin-and-own-study-recovery",
+        "result": "PASS"
+      },
+      {
+        "label": "real-short-book-JUD",
+        "result": "PASS"
+      },
+      {
+        "label": "real-long-book-NUM",
+        "result": "BLOCKED",
+        "error": "STUDY_HTTP_429_STUDY_FREE_QUOTA"
+      },
+      {
+        "label": "real-book-revision-and-version-one-preserved",
+        "result": "BLOCKED",
+        "error": "STUDY_HTTP_429_STUDY_FREE_QUOTA"
+      },
+      {
+        "label": "failed-revision-keeps-version-one",
+        "result": "PASS"
+      },
+      {
+        "label": "revision-error-restores-real-jude-context-replay",
+        "result": "PASS"
+      }
+    ],
+    "corrections": [
+      {
+        "phase": "first",
+        "label": "password-login-recheck-scoped-error",
+        "field": "detail.correctPassword",
+        "storedLiteral": 201,
+        "actualAssertionAndContract": 200,
+        "reason": "Incorrect literal in diagnostic summary; assertion verified HTTP200"
+      }
+    ],
+    "firstTermination": "Unhandled waitForResponse timeout after failed selector; incomplete result preserved and own ports confirmed free before resuming",
+    "terminalNote": "Final driver emitted CLOSED after closing own browser/API/Vite. The remaining stdin loop was interrupted after closure; this is not a failed application test."
+  },
+  "browserErrors": {
+    "first": [],
+    "resumed": []
+  },
+  "cleanup": {
+    "closedOwnResources": true,
+    "ownPorts5174and32123": "confirmed closed",
+    "testContainer": "restored to stopped state",
+    "existingDevelopmentPorts": {
+      "3000": 13620,
+      "5173": 17320
+    }
+  },
+  "artifacts": {
+    "reports/browser-acceptance-20261130/report.json": {
+      "sha256": "f2593f9f9b0076593c357474f19dee282c7c0e13db9a43a6e95e7c99f1cb1e4c"
+    },
+    "reports/browser-acceptance-20261130-resume/report.json": {
+      "sha256": "6be94986a5d9f96aa418e535afd93ea38c8b7f449674052fb1e68114dfec8ed4"
+    },
+    "reports/browser-acceptance-20261130-resume/book-jude.json": {
+      "sha256": "6db5674c20f2b81543a7660fad2c3e5c1a58b36f64c07d4ebae0557ebb115bdb"
+    },
+    "reports/browser-acceptance-20261130-resume/real-question-answer.json": {
+      "sha256": "273ffcfd09d7b0aaf402f4f3bded0aae31debb1f2c871e90e19f6e16e0c8eb51"
+    },
+    "frontend/reports/browser-shell-red.log": {
+      "sha256": "3fad6dea6d845ff6e11b06adc44cc596a73b9d2e7cbda33a20f693b31134bdfa"
+    },
+    "frontend/reports/browser-revision-red.log": {
+      "sha256": "22574126880d023f61abb13ad308d819000d39a47430bbf1369d90a2ec7656c8"
+    },
+    "frontend/reports/browser-final-regression.log": {
+      "sha256": "679724ab3b160fc4dec070b23ec24430460453696f8bac8f390b227fdc8de64b"
+    },
+    "reports/browser-acceptance-20261130-resume/revision-error-context-restored-desktop.png": {
+      "sha256": "9cd6a60214f4b432eb0ea7391a7533cfac2b568bf678646d241acb9f199f7067"
+    },
+    "reports/browser-acceptance-20261130-resume/revision-error-context-restored-mobile.png": {
+      "sha256": "9af48ece472a8c3aed916b3489561f3792c92af3bd81c3c06549851c18727f11"
+    }
+  }
+}

@@ -27,6 +27,10 @@
 Usar [Error Report](../templates/error-report.md) e nomes `ERR-0001-descricao-curta.md`.
 
 Antes de criar, pesquisar sintomas, módulo e causa nos registos existentes. Se for recorrência do mesmo erro, atualizar o registo e a cronologia em vez de duplicar.
+
+[ERR-0032 — Reabertura do painel no desktop](ERR-0032-desktop-context-reopen.md): RED/GREEN e Chrome/teclado PASS após fechar no móvel.
+
+[ERR-0033 — Contexto após revisão recusada](ERR-0033-rejected-revision-context.md):429real reproduziu perda de contexto; RED/GREEN e replay UI identificado PASS, sem inferência adicional.
 Estados: aberto, resolvido ou recorrente. Uma solução só é confirmada com evidência e regressão aplicável.
 Manter um índice de ID, título, estado, módulo e tarefa quando houver registos.
 
