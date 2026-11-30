@@ -7,6 +7,14 @@ const { promisify } = require('node:util');
 const execute = promisify(execFile);
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 
+function findDockerDesktop(env = process.env, exists = fs.existsSync) {
+  const candidates = [
+    env.ProgramFiles && path.join(env.ProgramFiles, 'Docker', 'Docker', 'Docker Desktop.exe'),
+    env.LOCALAPPDATA && path.join(env.LOCALAPPDATA, 'Programs', 'DockerDesktop', 'Docker Desktop.exe'),
+  ];
+  return candidates.find(file => file && exists(file));
+}
+
 function assertDevelopmentConfig(config) {
   const target = new URL(config.databaseUrl);
   assert.equal(config.environment, 'development');
@@ -111,9 +119,10 @@ function createRuntime(root) {
     console.log('A verificar o índice de IA local…');
     const engineReady = async () => { try { await command('docker', ['info', '--format', '{{.ServerVersion}}']); return true; } catch { return false; } };
     if (!await engineReady()) {
-      const desktop = 'C:\\Program Files\\Docker\\Docker\\Docker Desktop.exe';
-      assert.ok(process.platform === 'win32' && fs.existsSync(desktop));
-      await command('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', "Start-Process -FilePath 'C:\\Program Files\\Docker\\Docker\\Docker Desktop.exe' -WindowStyle Hidden"]);
+      const desktop = findDockerDesktop();
+      assert.ok(process.platform === 'win32' && desktop);
+      const desktopLiteral = desktop.replace(/'/g, "''");
+      await command('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', `Start-Process -FilePath '${desktopLiteral}' -WindowStyle Hidden`]);
       await waitUntil(engineReady, 180000);
     }
     const { stdout } = await command('docker', ['inspect', 'biblia-ai-index-development']);
@@ -161,4 +170,4 @@ if (require.main === module) {
     process.exitCode = 1;
   });
 }
-module.exports = { launchDevelopment, assertDevelopmentConfig, assertAiContainer };
+module.exports = { launchDevelopment, assertDevelopmentConfig, assertAiContainer, findDockerDesktop };

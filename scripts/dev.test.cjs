@@ -2,6 +2,19 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { launchDevelopment, assertDevelopmentConfig, assertAiContainer } = require('./dev.cjs');
 
+test('finds existing Docker Desktop in system or per-user installation without guessing an absent path', () => {
+  const { findDockerDesktop } = require('./dev.cjs');
+  const path = require('node:path');
+  const env = { ProgramFiles: 'C:/System', LOCALAPPDATA: 'C:/Local' };
+  const system = path.join(env.ProgramFiles, 'Docker', 'Docker', 'Docker Desktop.exe');
+  const user = path.join(env.LOCALAPPDATA, 'Programs', 'DockerDesktop', 'Docker Desktop.exe');
+  assert.equal(findDockerDesktop(env, file => file === system), system);
+  assert.equal(findDockerDesktop(env, file => file === user), user);
+  assert.equal(findDockerDesktop(env, () => true), system);
+  assert.equal(findDockerDesktop(env, () => false), undefined);
+  assert.equal(findDockerDesktop({}, () => true), undefined);
+});
+
 const config = { environment: 'development', port: 3000, databaseUrl: 'postgresql://local:technical@localhost:5432/bible_db', jwtSecret: 'technical-test-double'.repeat(3), googleClientId: 'configured', aiHome: 'configured', aiDatabaseUrl: 'configured' };
 function container() {
   return { Name: '/biblia-ai-index-development', Config: { Labels: { 'com.biblia.owner': 'ai-assistant', 'com.biblia.target': 'development-index' }, Env: ['POSTGRES_DB=bible_ai', 'POSTGRES_USER=bible_ai_owner'] }, HostConfig: { PortBindings: { '5432/tcp': [{ HostIp: '127.0.0.1', HostPort: '55436' }] } } };
