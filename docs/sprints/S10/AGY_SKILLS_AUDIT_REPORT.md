@@ -1,5 +1,7 @@
 # S10-T005 — auditoria com as skills do agy
 
+Atualização após o pedido «resolva»: os11achados abaixo foram corrigidos e os critérios funcionais repetidos no Chrome. Consultar [correções, regressões e gates atuais](AGY_SKILLS_REMEDIATION_REPORT.md). As medições, pontuações e achados deste relatório permanecem o retrato anterior à correção; não representam o estado posterior.
+
 ## Relatório de auditoria de design
 
 | Campo | Valor |

@@ -1,0 +1,1732 @@
+{
+  "task": "S10-T005",
+  "recordedAt": "2026-11-30T19:24:25.400Z",
+  "author": "Codex; no AGY or subagents",
+  "baseline": "926b893fef8f361ca6b444dae8e1d843cbbdd7e1",
+  "implementationCommit": "b4ab4d21c9cc244a4b7d22e64822f211fe482a69",
+  "productionSourceFiles": 8,
+  "files": [
+    {
+      "path": "frontend/src/features/assistant/context-panel.tsx",
+      "sha256": "829045e1ed7fdfea4c5dd93fcc31b40aa3d94bcc70fab0ab6edd49c0b430cb61",
+      "normalization": "UTF-8 LF"
+    },
+    {
+      "path": "frontend/src/features/assistant/study-questions.tsx",
+      "sha256": "48dd5b33b25df91e28b9aa756f28fe6d12ff3c315ddbfb440019b90a905b183b",
+      "normalization": "UTF-8 LF"
+    },
+    {
+      "path": "frontend/src/features/canon/reference-search.tsx",
+      "sha256": "b37ba9c3ebe09ed057b41e0d10e09f345eb7982fb80a74e0c11396d6e697460e",
+      "normalization": "UTF-8 LF"
+    },
+    {
+      "path": "frontend/src/features/sources/sources-view.tsx",
+      "sha256": "cd3a4d95a165266bb410684d6f9ebac64fc98dddf6c280de7df036395d7eeb93",
+      "normalization": "UTF-8 LF"
+    },
+    {
+      "path": "frontend/src/features/studies/study-view.tsx",
+      "sha256": "9f14228636f8eab7e3493085a6c4d7669c788d37127830448de5fe7c7a1fa119",
+      "normalization": "UTF-8 LF"
+    },
+    {
+      "path": "frontend/src/shared/auth/password-sign-in.tsx",
+      "sha256": "5ab742f1e82d465c386816c96ba7809dd74ab7b85df000f5d302c08cda5a6ac6",
+      "normalization": "UTF-8 LF"
+    },
+    {
+      "path": "frontend/src/shared/ui/shell.tsx",
+      "sha256": "6aa2e958fc2b705717a0ab80c54300ac2a4d30160b5ac72d8ac9fa2526de4f5f",
+      "normalization": "UTF-8 LF"
+    },
+    {
+      "path": "frontend/src/shared/ui/skeleton.tsx",
+      "sha256": "6aa17d8ddfce22f9f3591528e06edae4dffdfa5c83a9ddf54eea4690a4686b47",
+      "normalization": "UTF-8 LF"
+    },
+    {
+      "path": "frontend/src/test/assistant-accessibility.spec.tsx",
+      "sha256": "51324618d9b9e80f9f916d23ca8c4eeb5dbe10704ab9379d6821ed7288cbca4e",
+      "normalization": "UTF-8 LF"
+    },
+    {
+      "path": "frontend/src/test/assistant-cancellation.spec.tsx",
+      "sha256": "aa82a2c593f4432bb0489f1bc81f873194f8671700eae07db16ffd209e20a369",
+      "normalization": "UTF-8 LF"
+    },
+    {
+      "path": "frontend/src/test/assistant-results.spec.tsx",
+      "sha256": "b27d9c0811f4a757cb4e28c512fd299510da94f8fb7bf8ae43f62942f065cc9a",
+      "normalization": "UTF-8 LF"
+    },
+    {
+      "path": "frontend/src/test/book-study-revision.spec.tsx",
+      "sha256": "c5b770472ce89a0555f0aca458807c26da2bfc65f7b721865be53416696c13d5",
+      "normalization": "UTF-8 LF"
+    },
+    {
+      "path": "frontend/src/test/defensive-boundaries.spec.tsx",
+      "sha256": "bf83cc07d5af4a2d7ce072018e63c2da7118e983fddb32c8f4b940116584964c",
+      "normalization": "UTF-8 LF"
+    },
+    {
+      "path": "frontend/src/test/native-styles.spec.tsx",
+      "sha256": "ad3d3cce9db830735c9d155e014f2d71c52c8b6acf8da4ab29b9e127431db7ee",
+      "normalization": "UTF-8 LF"
+    },
+    {
+      "path": "frontend/src/test/password-account.spec.tsx",
+      "sha256": "369ef6124dc933a53165e9cc3888e50609bba708c48cd9142d8b1f4cbfdeb6e0",
+      "normalization": "UTF-8 LF"
+    },
+    {
+      "path": "frontend/src/test/shell-controls.spec.tsx",
+      "sha256": "a729fccc4abdf4cc837fbf85f423c537c7d885af8d5bda5969d5f9489e1061bc",
+      "normalization": "UTF-8 LF"
+    },
+    {
+      "path": "frontend/src/test/sources-quality.spec.tsx",
+      "sha256": "523d0ba5fe7a1b11a7073c2c5ff2df23f90ed91df8b2e6f51ab6e1245c2c37f4",
+      "normalization": "UTF-8 LF"
+    }
+  ],
+  "backendAndDependenciesUnchanged": true,
+  "native": {
+    "startedAt": "2026-11-30T19:00:57.537Z",
+    "source": "926b893 + S10-T005 audit remediation",
+    "target": "biblia_test/biblia_test",
+    "checks": [
+      {
+        "label": "AUD-004-desktop-focus-and-AUD-006-confirmation",
+        "startedAt": "2026-11-30T19:01:47.413Z",
+        "result": "FAIL",
+        "error": "expect(locator).toHaveCount(expected) failed\n\nLocator:  getByRole('alert')\nExpected: 0\nReceived: 1\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveCount\" getByRole('alert') with timeout 5000ms\n  - waiting for getByRole('alert')\n    13 × locator resolved to 1 element\n       - unexpected value \"1\"\n",
+        "completedAt": "2026-11-30T19:02:03.374Z"
+      },
+      {
+        "label": "AUD-001-007-sources-1366-light",
+        "startedAt": "2026-11-30T19:02:03.396Z",
+        "result": "FAIL",
+        "error": "locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Abrir Menu', exact: true })\u001b[22m\n",
+        "completedAt": "2026-11-30T19:02:18.612Z"
+      },
+      {
+        "label": "AUD-001-007-sources-1366-dark",
+        "startedAt": "2026-11-30T19:02:18.616Z",
+        "result": "FAIL",
+        "error": "locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Ativar Modo Escuro', exact: true })\u001b[22m\n",
+        "completedAt": "2026-11-30T19:02:33.862Z"
+      },
+      {
+        "label": "AUD-001-007-sources-375-light",
+        "startedAt": "2026-11-30T19:02:33.881Z",
+        "result": "FAIL",
+        "error": "locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Abrir Menu', exact: true })\u001b[22m\n",
+        "completedAt": "2026-11-30T19:02:49.302Z"
+      },
+      {
+        "label": "AUD-001-007-sources-375-dark",
+        "startedAt": "2026-11-30T19:02:49.305Z",
+        "result": "FAIL",
+        "error": "locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Abrir Menu', exact: true })\u001b[22m\n",
+        "completedAt": "2026-11-30T19:03:04.420Z"
+      },
+      {
+        "label": "AUD-011-empty-search-recovery",
+        "startedAt": "2026-11-30T19:03:04.425Z",
+        "result": "FAIL",
+        "error": "locator.fill: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByPlaceholder('Filtrar trechos...')\u001b[22m\n",
+        "completedAt": "2026-11-30T19:03:19.505Z"
+      },
+      {
+        "label": "AUD-002-003-004-mobile-controls",
+        "startedAt": "2026-11-30T19:03:19.515Z",
+        "result": "FAIL",
+        "error": "locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Abrir Menu', exact: true })\u001b[22m\n",
+        "completedAt": "2026-11-30T19:03:34.623Z"
+      },
+      {
+        "label": "AUD-005-010-panels-and-copy",
+        "startedAt": "2026-11-30T19:03:34.629Z",
+        "result": "FAIL",
+        "error": "Expected values to be strictly equal:\n\n0 !== 3\n",
+        "completedAt": "2026-11-30T19:03:34.863Z"
+      },
+      {
+        "label": "AUD-004-desktop-focus-and-AUD-006-confirmation",
+        "startedAt": "2026-11-30T19:04:06.850Z",
+        "result": "PASS",
+        "detail": {
+          "escape": true,
+          "closeButton": true,
+          "delayMs": 500,
+          "mismatchLinked": true,
+          "corrected": true
+        },
+        "completedAt": "2026-11-30T19:04:09.494Z"
+      },
+      {
+        "label": "AUD-001-007-sources-1366-light",
+        "startedAt": "2026-11-30T19:04:09.501Z",
+        "result": "PASS",
+        "detail": {
+          "contrast": [
+            {
+              "tag": "DIV",
+              "ratio": 6.094909144583169,
+              "color": "rgb(133, 77, 14)",
+              "background": [
+                245.03921568627453,
+                241.03921568627453,
+                236.0196078431373,
+                1
+              ]
+            },
+            {
+              "tag": "P",
+              "ratio": 6.094909144583169,
+              "color": "rgb(133, 77, 14)",
+              "background": [
+                245.03921568627453,
+                241.03921568627453,
+                236.0196078431373,
+                1
+              ]
+            }
+          ],
+          "artifact": "sources-1366-light.json",
+          "theme": "light",
+          "width": 1366,
+          "overflow": false,
+          "contrastCandidates": 0,
+          "unnamedControls": 0,
+          "undersizedCandidates": 3,
+          "admittedTextUnchanged": true
+        },
+        "completedAt": "2026-11-30T19:04:10.333Z"
+      },
+      {
+        "label": "AUD-001-007-sources-1366-dark",
+        "startedAt": "2026-11-30T19:04:10.337Z",
+        "result": "PASS",
+        "detail": {
+          "contrast": [
+            {
+              "tag": "DIV",
+              "ratio": 10.011547048075663,
+              "color": "rgb(252, 211, 77)",
+              "background": [
+                45.7764705882353,
+                41.06666666666666,
+                32.57254901960784,
+                1
+              ]
+            },
+            {
+              "tag": "P",
+              "ratio": 10.011547048075663,
+              "color": "rgb(252, 211, 77)",
+              "background": [
+                45.7764705882353,
+                41.06666666666666,
+                32.57254901960784,
+                1
+              ]
+            }
+          ],
+          "artifact": "sources-1366-dark.json",
+          "theme": "dark",
+          "width": 1366,
+          "overflow": false,
+          "contrastCandidates": 0,
+          "unnamedControls": 0,
+          "undersizedCandidates": 3,
+          "admittedTextUnchanged": true
+        },
+        "completedAt": "2026-11-30T19:04:10.977Z"
+      },
+      {
+        "label": "AUD-001-007-sources-375-light",
+        "startedAt": "2026-11-30T19:04:10.982Z",
+        "result": "PASS",
+        "detail": {
+          "contrast": [
+            {
+              "tag": "DIV",
+              "ratio": 6.094909144583169,
+              "color": "rgb(133, 77, 14)",
+              "background": [
+                245.03921568627453,
+                241.03921568627453,
+                236.0196078431373,
+                1
+              ]
+            },
+            {
+              "tag": "P",
+              "ratio": 6.094909144583169,
+              "color": "rgb(133, 77, 14)",
+              "background": [
+                245.03921568627453,
+                241.03921568627453,
+                236.0196078431373,
+                1
+              ]
+            }
+          ],
+          "artifact": "sources-375-light.json",
+          "theme": "light",
+          "width": 375,
+          "overflow": false,
+          "contrastCandidates": 0,
+          "unnamedControls": 0,
+          "undersizedCandidates": 2,
+          "admittedTextUnchanged": true
+        },
+        "completedAt": "2026-11-30T19:04:12.008Z"
+      },
+      {
+        "label": "AUD-001-007-sources-375-dark",
+        "startedAt": "2026-11-30T19:04:12.016Z",
+        "result": "PASS",
+        "detail": {
+          "contrast": [
+            {
+              "tag": "DIV",
+              "ratio": 10.011547048075663,
+              "color": "rgb(252, 211, 77)",
+              "background": [
+                45.7764705882353,
+                41.06666666666666,
+                32.57254901960784,
+                1
+              ]
+            },
+            {
+              "tag": "P",
+              "ratio": 10.011547048075663,
+              "color": "rgb(252, 211, 77)",
+              "background": [
+                45.7764705882353,
+                41.06666666666666,
+                32.57254901960784,
+                1
+              ]
+            }
+          ],
+          "artifact": "sources-375-dark.json",
+          "theme": "dark",
+          "width": 375,
+          "overflow": false,
+          "contrastCandidates": 0,
+          "unnamedControls": 0,
+          "undersizedCandidates": 2,
+          "admittedTextUnchanged": true
+        },
+        "completedAt": "2026-11-30T19:04:12.737Z"
+      },
+      {
+        "label": "AUD-011-empty-search-recovery",
+        "startedAt": "2026-11-30T19:04:12.745Z",
+        "result": "PASS",
+        "detail": {
+          "queryVisible": true,
+          "reset": true,
+          "focus": true,
+          "excerptsRestored": true
+        },
+        "completedAt": "2026-11-30T19:04:13.231Z"
+      },
+      {
+        "label": "AUD-002-003-004-mobile-controls",
+        "startedAt": "2026-11-30T19:04:13.239Z",
+        "result": "PASS",
+        "detail": {
+          "referenceActionNamed": true,
+          "themeNames": true,
+          "mobileFocus": true
+        },
+        "completedAt": "2026-11-30T19:04:15.211Z"
+      },
+      {
+        "label": "AUD-005-010-panels-and-copy",
+        "startedAt": "2026-11-30T19:04:15.213Z",
+        "result": "PASS",
+        "detail": {
+          "artifact": "panels-and-copy.json",
+          "theme": "dark",
+          "width": 1366,
+          "overflow": false,
+          "contrastCandidates": 0,
+          "unnamedControls": 0,
+          "undersizedCandidates": 10,
+          "allControlsResolve": true,
+          "onlyActiveContentMounted": true,
+          "technicalDetailsOptional": true
+        },
+        "completedAt": "2026-11-30T19:04:16.021Z"
+      },
+      {
+        "label": "AUD-009-reduced-motion-loading",
+        "startedAt": "2026-11-30T19:05:12.063Z",
+        "result": "PASS",
+        "detail": {
+          "placeholders": 18,
+          "normalAnimations": 18,
+          "reducedAnimations": 0,
+          "staticFeedbackVisible": true
+        },
+        "completedAt": "2026-11-30T19:05:12.959Z"
+      },
+      {
+        "label": "AUD-008-create-rejection-and-session-focus",
+        "startedAt": "2026-11-30T19:05:12.966Z",
+        "result": "FAIL",
+        "error": "repo.count is not a function",
+        "completedAt": "2026-11-30T19:05:23.019Z"
+      },
+      {
+        "label": "AUD-008-create-rejection-and-session-focus",
+        "startedAt": "2026-11-30T19:05:48.090Z",
+        "result": "PASS",
+        "detail": {
+          "httpStatus": 503,
+          "previousBookVisible": true,
+          "contextRestored": true,
+          "questionEnabled": true,
+          "draftPreserved": true,
+          "duplicateStudy": false,
+          "focusAfterRegistration": true,
+          "inferenceRequests": 0
+        },
+        "completedAt": "2026-11-30T19:05:54.532Z"
+      },
+      {
+        "label": "responsive-final-book-context",
+        "startedAt": "2026-11-30T19:08:54.711Z",
+        "result": "PASS",
+        "detail": [
+          {
+            "artifact": "book-final-320.json",
+            "theme": "dark",
+            "width": 320,
+            "overflow": false,
+            "contrastCandidates": 0,
+            "unnamedControls": 0,
+            "undersizedCandidates": 2
+          },
+          {
+            "artifact": "book-final-375.json",
+            "theme": "dark",
+            "width": 375,
+            "overflow": false,
+            "contrastCandidates": 0,
+            "unnamedControls": 0,
+            "undersizedCandidates": 2
+          },
+          {
+            "artifact": "book-final-683.json",
+            "theme": "dark",
+            "width": 683,
+            "overflow": false,
+            "contrastCandidates": 0,
+            "unnamedControls": 0,
+            "undersizedCandidates": 2
+          },
+          {
+            "artifact": "book-final-768.json",
+            "theme": "dark",
+            "width": 768,
+            "overflow": false,
+            "contrastCandidates": 0,
+            "unnamedControls": 0,
+            "undersizedCandidates": 2
+          },
+          {
+            "artifact": "book-final-1366.json",
+            "theme": "dark",
+            "width": 1366,
+            "overflow": false,
+            "contrastCandidates": 0,
+            "unnamedControls": 0,
+            "undersizedCandidates": 3
+          }
+        ],
+        "completedAt": "2026-11-30T19:08:56.019Z"
+      }
+    ],
+    "upstream": [
+      {
+        "method": "GET",
+        "path": "/api/v1/models",
+        "testDouble": true,
+        "fixtureReplay": false,
+        "simulatedBusy": true
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/models",
+        "testDouble": true,
+        "fixtureReplay": false,
+        "simulatedBusy": true
+      }
+    ],
+    "browserErrors": [],
+    "httpErrors": [
+      {
+        "path": "/api/auth/google/bootstrap",
+        "status": 503
+      },
+      {
+        "path": "/api/auth/google/bootstrap",
+        "status": 503
+      },
+      {
+        "path": "/api/auth/google/bootstrap",
+        "status": 503
+      },
+      {
+        "path": "/api/auth/google/bootstrap",
+        "status": 503
+      },
+      {
+        "path": "/api/auth/google/bootstrap",
+        "status": 503
+      },
+      {
+        "path": "/api/auth/google/bootstrap",
+        "status": 503
+      },
+      {
+        "path": "/api/auth/google/bootstrap",
+        "status": 503
+      },
+      {
+        "path": "/api/auth/google/bootstrap",
+        "status": 503
+      },
+      {
+        "path": "/api/studies",
+        "status": 503
+      },
+      {
+        "path": "/api/auth/google/bootstrap",
+        "status": 503
+      },
+      {
+        "path": "/api/auth/google/bootstrap",
+        "status": 503
+      },
+      {
+        "path": "/api/studies",
+        "status": 503
+      }
+    ],
+    "generated": {},
+    "inferenceBudget": 0,
+    "resources": [
+      {
+        "url": "http://127.0.0.1:5174/",
+        "status": 200,
+        "type": "Document",
+        "mime": "text/html",
+        "cacheControl": "no-cache",
+        "contentEncoding": "gzip",
+        "encodedDataLength": 422,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/assets/rolldown-runtime-WkwZ5CU-.js",
+        "status": 200,
+        "type": "Script",
+        "mime": "text/javascript",
+        "cacheControl": "no-cache",
+        "encodedDataLength": 481,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/assets/index-BMJhguWF.css",
+        "status": 200,
+        "type": "Stylesheet",
+        "mime": "text/css",
+        "cacheControl": "no-cache",
+        "contentEncoding": "gzip",
+        "encodedDataLength": 507,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/assets/vendor-icons-BjQQL7UP.js",
+        "status": 200,
+        "type": "Script",
+        "mime": "text/javascript",
+        "cacheControl": "no-cache",
+        "contentEncoding": "gzip",
+        "encodedDataLength": 514,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/assets/index-BECtiWaP.js",
+        "status": 200,
+        "type": "Script",
+        "mime": "text/javascript",
+        "cacheControl": "no-cache",
+        "contentEncoding": "gzip",
+        "encodedDataLength": 515,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/assets/vendor-query-CmHY1zBg.js",
+        "status": 200,
+        "type": "Script",
+        "mime": "text/javascript",
+        "cacheControl": "no-cache",
+        "contentEncoding": "gzip",
+        "encodedDataLength": 514,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/assets/vendor-radix-CKVTHd_h.js",
+        "status": 200,
+        "type": "Script",
+        "mime": "text/javascript",
+        "cacheControl": "no-cache",
+        "contentEncoding": "gzip",
+        "encodedDataLength": 514,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/assets/vendor-react-CZLP-BSZ.js",
+        "status": 200,
+        "type": "Script",
+        "mime": "text/javascript",
+        "cacheControl": "no-cache",
+        "contentEncoding": "gzip",
+        "encodedDataLength": 515,
+        "fromDiskCache": false
+      },
+      {
+        "url": "https://fonts.googleapis.com/css2",
+        "status": 200,
+        "type": "Stylesheet",
+        "mime": "text/css",
+        "cacheControl": "private, max-age=86400, stale-while-revalidate=604800",
+        "contentEncoding": "gzip",
+        "encodedDataLength": 1682,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/api/translations/porbr2018/books",
+        "status": 200,
+        "type": "Fetch",
+        "mime": "application/json",
+        "encodedDataLength": 224,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/favicon.svg",
+        "status": 200,
+        "type": "Other",
+        "mime": "image/svg+xml",
+        "cacheControl": "no-cache",
+        "contentEncoding": "gzip",
+        "encodedDataLength": 459,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/api/translations/porbr2018/books/GEN/chapters/1/verses",
+        "status": 200,
+        "type": "Fetch",
+        "mime": "application/json",
+        "encodedDataLength": 225,
+        "fromDiskCache": false
+      },
+      {
+        "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+        "status": 200,
+        "type": "Font",
+        "mime": "font/woff2",
+        "cacheControl": "public, max-age=31536000",
+        "encodedDataLength": 29,
+        "fromDiskCache": false
+      },
+      {
+        "url": "https://fonts.gstatic.com/s/newsreader/v26/cY9AfjOCX1hbuyalUrK4397yjA.woff2",
+        "status": 200,
+        "type": "Font",
+        "mime": "font/woff2",
+        "cacheControl": "public, max-age=31536000",
+        "encodedDataLength": 29,
+        "fromDiskCache": false
+      },
+      {
+        "url": "https://fonts.gstatic.com/s/sourceserif4/v15/vEFI2_tTDB4M7-auWDN0ahZJW1gb8tc.woff2",
+        "status": 200,
+        "type": "Font",
+        "mime": "font/woff2",
+        "cacheControl": "public, max-age=31536000",
+        "encodedDataLength": 29,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/api/auth/google/bootstrap",
+        "status": 503,
+        "type": "Fetch",
+        "mime": "application/json",
+        "cacheControl": "no-store",
+        "encodedDataLength": 264,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/api/auth/google/bootstrap",
+        "status": 503,
+        "type": "Fetch",
+        "mime": "application/json",
+        "cacheControl": "no-store",
+        "encodedDataLength": 264,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/api/auth/google/bootstrap",
+        "status": 503,
+        "type": "Fetch",
+        "mime": "application/json",
+        "cacheControl": "no-store",
+        "encodedDataLength": 264,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/",
+        "status": 200,
+        "type": "Document",
+        "mime": "text/html",
+        "cacheControl": "no-cache",
+        "contentEncoding": "gzip",
+        "encodedDataLength": 422,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/assets/index-BMJhguWF.css",
+        "status": 200,
+        "type": "Stylesheet",
+        "mime": "text/css",
+        "cacheControl": "no-cache",
+        "contentEncoding": "gzip",
+        "encodedDataLength": 507,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/assets/rolldown-runtime-WkwZ5CU-.js",
+        "status": 200,
+        "type": "Script",
+        "mime": "text/javascript",
+        "cacheControl": "no-cache",
+        "encodedDataLength": 481,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/assets/vendor-icons-BjQQL7UP.js",
+        "status": 200,
+        "type": "Script",
+        "mime": "text/javascript",
+        "cacheControl": "no-cache",
+        "contentEncoding": "gzip",
+        "encodedDataLength": 514,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/assets/vendor-query-CmHY1zBg.js",
+        "status": 200,
+        "type": "Script",
+        "mime": "text/javascript",
+        "cacheControl": "no-cache",
+        "contentEncoding": "gzip",
+        "encodedDataLength": 514,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/assets/vendor-radix-CKVTHd_h.js",
+        "status": 200,
+        "type": "Script",
+        "mime": "text/javascript",
+        "cacheControl": "no-cache",
+        "contentEncoding": "gzip",
+        "encodedDataLength": 514,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/assets/index-BECtiWaP.js",
+        "status": 200,
+        "type": "Script",
+        "mime": "text/javascript",
+        "cacheControl": "no-cache",
+        "contentEncoding": "gzip",
+        "encodedDataLength": 515,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/assets/vendor-react-CZLP-BSZ.js",
+        "status": 200,
+        "type": "Script",
+        "mime": "text/javascript",
+        "cacheControl": "no-cache",
+        "contentEncoding": "gzip",
+        "encodedDataLength": 515,
+        "fromDiskCache": false
+      },
+      {
+        "url": "https://fonts.googleapis.com/css2",
+        "status": 200,
+        "type": "Stylesheet",
+        "mime": "text/css",
+        "cacheControl": "private, max-age=86400, stale-while-revalidate=604800",
+        "contentEncoding": "gzip",
+        "encodedDataLength": 1306,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/favicon.svg",
+        "status": 200,
+        "type": "Other",
+        "mime": "image/svg+xml",
+        "cacheControl": "no-cache",
+        "contentEncoding": "gzip",
+        "encodedDataLength": 459,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/api/auth/google/bootstrap",
+        "status": 503,
+        "type": "Fetch",
+        "mime": "application/json",
+        "cacheControl": "no-store",
+        "encodedDataLength": 264,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/api/translations/porbr2018/books",
+        "status": 200,
+        "type": "Fetch",
+        "mime": "application/json",
+        "encodedDataLength": 224,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/api/translations/porbr2018/books/GEN/chapters/1/verses",
+        "status": 200,
+        "type": "Fetch",
+        "mime": "application/json",
+        "encodedDataLength": 225,
+        "fromDiskCache": false
+      },
+      {
+        "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+        "status": 200,
+        "type": "Font",
+        "mime": "font/woff2",
+        "cacheControl": "public, max-age=31536000",
+        "encodedDataLength": 29,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/api/auth/google/bootstrap",
+        "status": 503,
+        "type": "Fetch",
+        "mime": "application/json",
+        "cacheControl": "no-store",
+        "encodedDataLength": 264,
+        "fromDiskCache": false
+      },
+      {
+        "url": "https://fonts.gstatic.com/s/newsreader/v26/cY9AfjOCX1hbuyalUrK4397yjA.woff2",
+        "status": 200,
+        "type": "Font",
+        "mime": "font/woff2",
+        "cacheControl": "public, max-age=31536000",
+        "encodedDataLength": 29,
+        "fromDiskCache": false
+      },
+      {
+        "url": "https://fonts.gstatic.com/s/sourceserif4/v15/vEFI2_tTDB4M7-auWDN0ahZJW1gb8tc.woff2",
+        "status": 200,
+        "type": "Font",
+        "mime": "font/woff2",
+        "cacheControl": "public, max-age=31536000",
+        "encodedDataLength": 29,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/api/auth/google/bootstrap",
+        "status": 503,
+        "type": "Fetch",
+        "mime": "application/json",
+        "cacheControl": "no-store",
+        "encodedDataLength": 264,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/api/sources",
+        "status": 200,
+        "type": "Fetch",
+        "mime": "application/json",
+        "encodedDataLength": 224,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/api/sources/josephus-antiquities-pg2848-en-local-ai-v1/excerpts",
+        "status": 200,
+        "type": "Fetch",
+        "mime": "application/json",
+        "encodedDataLength": 225,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/api/sources/josephus-antiquities-pg2848-en-local-ai-v1/excerpts",
+        "status": 200,
+        "type": "Fetch",
+        "mime": "application/json",
+        "encodedDataLength": 223,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/api/sources/josephus-antiquities-pg2848-en-local-ai-v1/excerpts",
+        "status": 200,
+        "type": "Fetch",
+        "mime": "application/json",
+        "encodedDataLength": 225,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/api/auth/google/bootstrap",
+        "status": 503,
+        "type": "Fetch",
+        "mime": "application/json",
+        "cacheControl": "no-store",
+        "encodedDataLength": 264,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/api/translations/porbr2018/books/GEN/chapters/2/verses",
+        "status": 200,
+        "type": "Fetch",
+        "mime": "application/json",
+        "encodedDataLength": 224,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/api/auth/google/bootstrap",
+        "status": 503,
+        "type": "Fetch",
+        "mime": "application/json",
+        "cacheControl": "no-store",
+        "encodedDataLength": 264,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/api/auth/register",
+        "status": 201,
+        "type": "Fetch",
+        "mime": "application/json",
+        "cacheControl": "no-store",
+        "encodedDataLength": 305,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/api/auth/me",
+        "status": 200,
+        "type": "Fetch",
+        "mime": "application/json",
+        "cacheControl": "no-store",
+        "encodedDataLength": 246,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/api/translations/porbr2018/books",
+        "status": 200,
+        "type": "Fetch",
+        "mime": "application/json",
+        "encodedDataLength": 224,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/api/translations/porbr2018/books/GEN/chapters/1/verses",
+        "status": 200,
+        "type": "Fetch",
+        "mime": "application/json",
+        "encodedDataLength": 225,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/api/workspace/favorites",
+        "status": 200,
+        "type": "Fetch",
+        "mime": "application/json",
+        "encodedDataLength": 221,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/api/workspace/studies",
+        "status": 200,
+        "type": "Fetch",
+        "mime": "application/json",
+        "encodedDataLength": 223,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/api/studies/a3432e94-f3ec-4ba0-a802-587b4593e619",
+        "status": 200,
+        "type": "Fetch",
+        "mime": "application/json",
+        "encodedDataLength": 228,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/api/translations/porbr2018/books/NUM/chapters/1/verses",
+        "status": 200,
+        "type": "Fetch",
+        "mime": "application/json",
+        "encodedDataLength": 225,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/api/studies",
+        "status": 503,
+        "type": "Fetch",
+        "mime": "application/json",
+        "encodedDataLength": 307,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/api/auth/google/bootstrap",
+        "status": 503,
+        "type": "Fetch",
+        "mime": "application/json",
+        "cacheControl": "no-store",
+        "encodedDataLength": 264,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/api/translations/porbr2018/books",
+        "status": 200,
+        "type": "Fetch",
+        "mime": "application/json",
+        "encodedDataLength": 224,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/api/auth/google/bootstrap",
+        "status": 503,
+        "type": "Fetch",
+        "mime": "application/json",
+        "cacheControl": "no-store",
+        "encodedDataLength": 264,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/api/translations/porbr2018/books/GEN/chapters/1/verses",
+        "status": 200,
+        "type": "Fetch",
+        "mime": "application/json",
+        "encodedDataLength": 225,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/api/auth/register",
+        "status": 201,
+        "type": "Fetch",
+        "mime": "application/json",
+        "cacheControl": "no-store",
+        "encodedDataLength": 305,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/api/auth/me",
+        "status": 200,
+        "type": "Fetch",
+        "mime": "application/json",
+        "cacheControl": "no-store",
+        "encodedDataLength": 246,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/api/translations/porbr2018/books",
+        "status": 200,
+        "type": "Fetch",
+        "mime": "application/json",
+        "encodedDataLength": 224,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/api/translations/porbr2018/books/GEN/chapters/1/verses",
+        "status": 200,
+        "type": "Fetch",
+        "mime": "application/json",
+        "encodedDataLength": 225,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/api/workspace/favorites",
+        "status": 200,
+        "type": "Fetch",
+        "mime": "application/json",
+        "encodedDataLength": 221,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/api/workspace/studies",
+        "status": 200,
+        "type": "Fetch",
+        "mime": "application/json",
+        "encodedDataLength": 223,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/api/studies/4fff11f6-0e5a-4887-8690-1d9dc0c52a55",
+        "status": 200,
+        "type": "Fetch",
+        "mime": "application/json",
+        "encodedDataLength": 228,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/api/translations/porbr2018/books/NUM/chapters/1/verses",
+        "status": 200,
+        "type": "Fetch",
+        "mime": "application/json",
+        "encodedDataLength": 225,
+        "fromDiskCache": false
+      },
+      {
+        "url": "http://127.0.0.1:5174/api/studies",
+        "status": 503,
+        "type": "Fetch",
+        "mime": "application/json",
+        "encodedDataLength": 307,
+        "fromDiskCache": false
+      }
+    ],
+    "completedAt": "2026-11-30T19:09:45.599Z",
+    "closedOwnResources": true,
+    "uniqueCriteria": [
+      {
+        "label": "AUD-004-desktop-focus-and-AUD-006-confirmation",
+        "result": "PASS",
+        "detail": {
+          "escape": true,
+          "closeButton": true,
+          "delayMs": 500,
+          "mismatchLinked": true,
+          "corrected": true
+        }
+      },
+      {
+        "label": "AUD-001-007-sources-1366-light",
+        "result": "PASS",
+        "detail": {
+          "contrast": [
+            {
+              "tag": "DIV",
+              "ratio": 6.094909144583169,
+              "color": "rgb(133, 77, 14)",
+              "background": [
+                245.03921568627453,
+                241.03921568627453,
+                236.0196078431373,
+                1
+              ]
+            },
+            {
+              "tag": "P",
+              "ratio": 6.094909144583169,
+              "color": "rgb(133, 77, 14)",
+              "background": [
+                245.03921568627453,
+                241.03921568627453,
+                236.0196078431373,
+                1
+              ]
+            }
+          ],
+          "artifact": "sources-1366-light.json",
+          "theme": "light",
+          "width": 1366,
+          "overflow": false,
+          "contrastCandidates": 0,
+          "unnamedControls": 0,
+          "undersizedCandidates": 3,
+          "admittedTextUnchanged": true
+        }
+      },
+      {
+        "label": "AUD-001-007-sources-1366-dark",
+        "result": "PASS",
+        "detail": {
+          "contrast": [
+            {
+              "tag": "DIV",
+              "ratio": 10.011547048075663,
+              "color": "rgb(252, 211, 77)",
+              "background": [
+                45.7764705882353,
+                41.06666666666666,
+                32.57254901960784,
+                1
+              ]
+            },
+            {
+              "tag": "P",
+              "ratio": 10.011547048075663,
+              "color": "rgb(252, 211, 77)",
+              "background": [
+                45.7764705882353,
+                41.06666666666666,
+                32.57254901960784,
+                1
+              ]
+            }
+          ],
+          "artifact": "sources-1366-dark.json",
+          "theme": "dark",
+          "width": 1366,
+          "overflow": false,
+          "contrastCandidates": 0,
+          "unnamedControls": 0,
+          "undersizedCandidates": 3,
+          "admittedTextUnchanged": true
+        }
+      },
+      {
+        "label": "AUD-001-007-sources-375-light",
+        "result": "PASS",
+        "detail": {
+          "contrast": [
+            {
+              "tag": "DIV",
+              "ratio": 6.094909144583169,
+              "color": "rgb(133, 77, 14)",
+              "background": [
+                245.03921568627453,
+                241.03921568627453,
+                236.0196078431373,
+                1
+              ]
+            },
+            {
+              "tag": "P",
+              "ratio": 6.094909144583169,
+              "color": "rgb(133, 77, 14)",
+              "background": [
+                245.03921568627453,
+                241.03921568627453,
+                236.0196078431373,
+                1
+              ]
+            }
+          ],
+          "artifact": "sources-375-light.json",
+          "theme": "light",
+          "width": 375,
+          "overflow": false,
+          "contrastCandidates": 0,
+          "unnamedControls": 0,
+          "undersizedCandidates": 2,
+          "admittedTextUnchanged": true
+        }
+      },
+      {
+        "label": "AUD-001-007-sources-375-dark",
+        "result": "PASS",
+        "detail": {
+          "contrast": [
+            {
+              "tag": "DIV",
+              "ratio": 10.011547048075663,
+              "color": "rgb(252, 211, 77)",
+              "background": [
+                45.7764705882353,
+                41.06666666666666,
+                32.57254901960784,
+                1
+              ]
+            },
+            {
+              "tag": "P",
+              "ratio": 10.011547048075663,
+              "color": "rgb(252, 211, 77)",
+              "background": [
+                45.7764705882353,
+                41.06666666666666,
+                32.57254901960784,
+                1
+              ]
+            }
+          ],
+          "artifact": "sources-375-dark.json",
+          "theme": "dark",
+          "width": 375,
+          "overflow": false,
+          "contrastCandidates": 0,
+          "unnamedControls": 0,
+          "undersizedCandidates": 2,
+          "admittedTextUnchanged": true
+        }
+      },
+      {
+        "label": "AUD-011-empty-search-recovery",
+        "result": "PASS",
+        "detail": {
+          "queryVisible": true,
+          "reset": true,
+          "focus": true,
+          "excerptsRestored": true
+        }
+      },
+      {
+        "label": "AUD-002-003-004-mobile-controls",
+        "result": "PASS",
+        "detail": {
+          "referenceActionNamed": true,
+          "themeNames": true,
+          "mobileFocus": true
+        }
+      },
+      {
+        "label": "AUD-005-010-panels-and-copy",
+        "result": "PASS",
+        "detail": {
+          "artifact": "panels-and-copy.json",
+          "theme": "dark",
+          "width": 1366,
+          "overflow": false,
+          "contrastCandidates": 0,
+          "unnamedControls": 0,
+          "undersizedCandidates": 10,
+          "allControlsResolve": true,
+          "onlyActiveContentMounted": true,
+          "technicalDetailsOptional": true
+        }
+      },
+      {
+        "label": "AUD-009-reduced-motion-loading",
+        "result": "PASS",
+        "detail": {
+          "placeholders": 18,
+          "normalAnimations": 18,
+          "reducedAnimations": 0,
+          "staticFeedbackVisible": true
+        }
+      },
+      {
+        "label": "AUD-008-create-rejection-and-session-focus",
+        "result": "PASS",
+        "detail": {
+          "httpStatus": 503,
+          "previousBookVisible": true,
+          "contextRestored": true,
+          "questionEnabled": true,
+          "draftPreserved": true,
+          "duplicateStudy": false,
+          "focusAfterRegistration": true,
+          "inferenceRequests": 0
+        }
+      },
+      {
+        "label": "responsive-final-book-context",
+        "result": "PASS",
+        "detail": [
+          {
+            "artifact": "book-final-320.json",
+            "theme": "dark",
+            "width": 320,
+            "overflow": false,
+            "contrastCandidates": 0,
+            "unnamedControls": 0,
+            "undersizedCandidates": 2
+          },
+          {
+            "artifact": "book-final-375.json",
+            "theme": "dark",
+            "width": 375,
+            "overflow": false,
+            "contrastCandidates": 0,
+            "unnamedControls": 0,
+            "undersizedCandidates": 2
+          },
+          {
+            "artifact": "book-final-683.json",
+            "theme": "dark",
+            "width": 683,
+            "overflow": false,
+            "contrastCandidates": 0,
+            "unnamedControls": 0,
+            "undersizedCandidates": 2
+          },
+          {
+            "artifact": "book-final-768.json",
+            "theme": "dark",
+            "width": 768,
+            "overflow": false,
+            "contrastCandidates": 0,
+            "unnamedControls": 0,
+            "undersizedCandidates": 2
+          },
+          {
+            "artifact": "book-final-1366.json",
+            "theme": "dark",
+            "width": 1366,
+            "overflow": false,
+            "contrastCandidates": 0,
+            "unnamedControls": 0,
+            "undersizedCandidates": 3
+          }
+        ]
+      }
+    ],
+    "rawCounts": {
+      "FAIL": 9,
+      "PASS": 11
+    },
+    "realInferenceRequests": 0
+  },
+  "harnesses": [
+    {
+      "path": "reports/agy-remediation-browser.cjs",
+      "sha256": "985dd3e6eda1b88aa59d375314de0d479bddff5d90bf401953019dae41803c83"
+    },
+    {
+      "path": "reports/agy-remediation-checks.cjs",
+      "sha256": "244c40c163113f838f894ba8377972498dace37073faf1e83a1ea8369314bf43"
+    },
+    {
+      "path": "reports/agy-remediation-state-checks.cjs",
+      "sha256": "d260bada2613dc8346a334ec2036c98f6685fcea63a8f1cbbda69b7a66371a7b"
+    },
+    {
+      "path": "reports/agy-browser-probes.cjs",
+      "sha256": "56916b4fa32a79608f420791d54250d7666c45e47b989efa465f7619dc8c5723"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "reports/agy-remediation-browser-20261130/book-final-1366.json",
+      "bytes": 9055,
+      "sha256": "6cf3230b607814fb292e7e629a44c194ebc5936d87cae0e2cc0e54275a2f56d3"
+    },
+    {
+      "path": "reports/agy-remediation-browser-20261130/book-final-1366.png",
+      "bytes": 124941,
+      "sha256": "9c5ba5e4ae7d2f485ba94ac1465b0dca213eedf9fbda0a35c899b909c6ad08d6"
+    },
+    {
+      "path": "reports/agy-remediation-browser-20261130/book-final-320.json",
+      "bytes": 9279,
+      "sha256": "cbc434ef22f73e7c3958e9e678b8a7a9559feb14ff3fbca89c2106886f21b458"
+    },
+    {
+      "path": "reports/agy-remediation-browser-20261130/book-final-320.png",
+      "bytes": 69144,
+      "sha256": "4361a5199509db297af87e16c007b2fe16afb57438f31378bb561e2f6a726820"
+    },
+    {
+      "path": "reports/agy-remediation-browser-20261130/book-final-375.json",
+      "bytes": 7281,
+      "sha256": "8fa10f99dff8408e6af10388240b2a0b894988c98f32794e2194edd463e1234d"
+    },
+    {
+      "path": "reports/agy-remediation-browser-20261130/book-final-375.png",
+      "bytes": 64055,
+      "sha256": "9bf3aa1da76388d6af31a75e0cb25a2bc7842023dc2087783294a46b3838c975"
+    },
+    {
+      "path": "reports/agy-remediation-browser-20261130/book-final-683.json",
+      "bytes": 7300,
+      "sha256": "9fdb8a21da57b086b8b80d750c8a07af2f925976aa88df3b0d1688b4723ce087"
+    },
+    {
+      "path": "reports/agy-remediation-browser-20261130/book-final-683.png",
+      "bytes": 91126,
+      "sha256": "34528006feac161ce93488e8d0be6aa3f133b18a2e8a20e75512e726715eee08"
+    },
+    {
+      "path": "reports/agy-remediation-browser-20261130/book-final-768.json",
+      "bytes": 7304,
+      "sha256": "86a40b82618df9e87986b5d6acbb1625cd07bcb609cb8a30e5801c025cb45405"
+    },
+    {
+      "path": "reports/agy-remediation-browser-20261130/book-final-768.png",
+      "bytes": 101553,
+      "sha256": "27347799d4a98fcacf81e26b3536a3398d6562ea670bbbd01a35988ae7482482"
+    },
+    {
+      "path": "reports/agy-remediation-browser-20261130/confirmation-invalid.json",
+      "bytes": 33814,
+      "sha256": "a42f8e9248d91e6449da9271c4490d3ca254f8c4f5194f24f7ceea2562d8ed18"
+    },
+    {
+      "path": "reports/agy-remediation-browser-20261130/confirmation-invalid.png",
+      "bytes": 219023,
+      "sha256": "e494c9f63d30341dbfea3b08b513d91ed90865327a3ac1035649e34d42317f04"
+    },
+    {
+      "path": "reports/agy-remediation-browser-20261130/create-rejected-context-preserved.json",
+      "bytes": 11159,
+      "sha256": "5c9b1c51cd9302ff494a96f6d152d93379b3e025451f05fc3c39507558a0bd1f"
+    },
+    {
+      "path": "reports/agy-remediation-browser-20261130/create-rejected-context-preserved.png",
+      "bytes": 174933,
+      "sha256": "4b26733c1aba314e36fcc8337431abf00550711c8e657f53a838cc5b8eeacfe2"
+    },
+    {
+      "path": "reports/agy-remediation-browser-20261130/failure-AUD-001-007-sources-1366-dark.png",
+      "bytes": 214460,
+      "sha256": "76adf09c402f2e657067e89fb5d61bbc4d6b49b7def0d478a11caa4998b2112b"
+    },
+    {
+      "path": "reports/agy-remediation-browser-20261130/failure-AUD-001-007-sources-1366-light.png",
+      "bytes": 214460,
+      "sha256": "76adf09c402f2e657067e89fb5d61bbc4d6b49b7def0d478a11caa4998b2112b"
+    },
+    {
+      "path": "reports/agy-remediation-browser-20261130/failure-AUD-001-007-sources-375-dark.png",
+      "bytes": 60313,
+      "sha256": "11aa781e91c16a94094dc4f76009f15a5612ca3919c0484d8f47a0eed05b0bd6"
+    },
+    {
+      "path": "reports/agy-remediation-browser-20261130/failure-AUD-001-007-sources-375-light.png",
+      "bytes": 60313,
+      "sha256": "11aa781e91c16a94094dc4f76009f15a5612ca3919c0484d8f47a0eed05b0bd6"
+    },
+    {
+      "path": "reports/agy-remediation-browser-20261130/failure-AUD-002-003-004-mobile-controls.png",
+      "bytes": 60313,
+      "sha256": "11aa781e91c16a94094dc4f76009f15a5612ca3919c0484d8f47a0eed05b0bd6"
+    },
+    {
+      "path": "reports/agy-remediation-browser-20261130/failure-AUD-004-desktop-focus-and-AUD-006-confirmation.png",
+      "bytes": 214460,
+      "sha256": "76adf09c402f2e657067e89fb5d61bbc4d6b49b7def0d478a11caa4998b2112b"
+    },
+    {
+      "path": "reports/agy-remediation-browser-20261130/failure-AUD-005-010-panels-and-copy.png",
+      "bytes": 137106,
+      "sha256": "c958548bf9bf01ee58353dd7ec350e4dea679068e6809c54eef5298c78364d04"
+    },
+    {
+      "path": "reports/agy-remediation-browser-20261130/failure-AUD-008-create-rejection-and-session-focus.png",
+      "bytes": 174933,
+      "sha256": "4b26733c1aba314e36fcc8337431abf00550711c8e657f53a838cc5b8eeacfe2"
+    },
+    {
+      "path": "reports/agy-remediation-browser-20261130/failure-AUD-011-empty-search-recovery.png",
+      "bytes": 60313,
+      "sha256": "11aa781e91c16a94094dc4f76009f15a5612ca3919c0484d8f47a0eed05b0bd6"
+    },
+    {
+      "path": "reports/agy-remediation-browser-20261130/mobile-menu-dark.json",
+      "bytes": 42224,
+      "sha256": "98d3b84513590350ed57c2a00ba980a94f613e8dfc596b80600a2925846c963f"
+    },
+    {
+      "path": "reports/agy-remediation-browser-20261130/mobile-menu-dark.png",
+      "bytes": 71635,
+      "sha256": "d426cdc0aece66b3b61daa703668a0a186efb51ea73c8b1676ce4520f2e2bb76"
+    },
+    {
+      "path": "reports/agy-remediation-browser-20261130/mobile-menu-light.json",
+      "bytes": 42427,
+      "sha256": "badf47cf0b9b91bd550188724bda3ee1c28a0da440942aff9c8f8165b1197cba"
+    },
+    {
+      "path": "reports/agy-remediation-browser-20261130/mobile-menu-light.png",
+      "bytes": 69829,
+      "sha256": "deece552dc268e123cdda19de500f2f0fe6d595b2c769b2e596c8455df1f7c35"
+    },
+    {
+      "path": "reports/agy-remediation-browser-20261130/panels-and-copy.json",
+      "bytes": 30866,
+      "sha256": "990b7ca7b90717a105d193a41f816e7d6b45b0025d252e305a897652a66a6e0d"
+    },
+    {
+      "path": "reports/agy-remediation-browser-20261130/panels-and-copy.png",
+      "bytes": 197604,
+      "sha256": "a5d78d80c853896e87546e2f1112acef0215027e736d64ae9255329ad95dbd6d"
+    },
+    {
+      "path": "reports/agy-remediation-browser-20261130/reduced-motion-loading.json",
+      "bytes": 14121,
+      "sha256": "b5ccd59c664e868eac1cd0763c78558bfdc07f18508f3b4dad677e7992840828"
+    },
+    {
+      "path": "reports/agy-remediation-browser-20261130/reduced-motion-loading.png",
+      "bytes": 121252,
+      "sha256": "f033de0f452d3849160f8a454ce6a9621d2282cfcdf8a03c4fb1789dc0a51c8d"
+    },
+    {
+      "path": "reports/agy-remediation-browser-20261130/report.json",
+      "bytes": 29320,
+      "sha256": "b92d6cf236a544753ab9a7e8c1d7d9ed5e4876ee2a562925498f620c24d06e32"
+    },
+    {
+      "path": "reports/agy-remediation-browser-20261130/sources-1366-dark.json",
+      "bytes": 10178,
+      "sha256": "65fb72b25453f99e07cf959396eb77fdcb179697f765b76f5e725594eaa31d60"
+    },
+    {
+      "path": "reports/agy-remediation-browser-20261130/sources-1366-dark.png",
+      "bytes": 214499,
+      "sha256": "168793647d994e4be6c6c923eb43ea35a1e50ab75168d4908823c3c668b034fe"
+    },
+    {
+      "path": "reports/agy-remediation-browser-20261130/sources-1366-light.json",
+      "bytes": 10181,
+      "sha256": "ad78f9f935c289c0ecd423fee72514e510929633c07b6699f3cef6ea8b863ab6"
+    },
+    {
+      "path": "reports/agy-remediation-browser-20261130/sources-1366-light.png",
+      "bytes": 214476,
+      "sha256": "3a80e2f718d5390ae3d496e9358ab4f0dd595b03b198d4cbcf51e930da1784fa"
+    },
+    {
+      "path": "reports/agy-remediation-browser-20261130/sources-375-dark.json",
+      "bytes": 6120,
+      "sha256": "88270581786188355a3cc69d875c6687fe9f88cef9c853013155d4924d6a0c56"
+    },
+    {
+      "path": "reports/agy-remediation-browser-20261130/sources-375-dark.png",
+      "bytes": 62389,
+      "sha256": "d4ee45643711d3d8eb1d42c061500d8bc67bd6a9514650848284128f488856b6"
+    },
+    {
+      "path": "reports/agy-remediation-browser-20261130/sources-375-light.json",
+      "bytes": 6122,
+      "sha256": "179672fe9843a05c77ae94be2085ebcf7abf50cfe99361c7d9745e1806bf81ed"
+    },
+    {
+      "path": "reports/agy-remediation-browser-20261130/sources-375-light.png",
+      "bytes": 61311,
+      "sha256": "27a3cb6f363a87181de62ee1fd0fcb9a1dfa652256d464e53b6954cf3a7482d8"
+    },
+    {
+      "path": "reports/agy-remediation-browser-20261130/sources-empty-query.json",
+      "bytes": 4897,
+      "sha256": "9fe6e26743c4e2fb601a97c903d35e55a987a181002357f4d9b8180832eef09e"
+    },
+    {
+      "path": "reports/agy-remediation-browser-20261130/sources-empty-query.png",
+      "bytes": 68261,
+      "sha256": "6173dfbbea91542db62a9463d0df2fe82a0d0cb3251bb77a5dddb06c781856a6"
+    }
+  ],
+  "validation": {
+    "affected": {
+      "status": "PASS",
+      "tests": 73,
+      "files": 8,
+      "command": "npm.cmd test -- --maxWorkers=2 --no-file-parallelism src/test/book-study-revision.spec.tsx src/test/password-account.spec.tsx src/test/shell-controls.spec.tsx src/test/assistant-accessibility.spec.tsx src/test/sources-quality.spec.tsx src/test/defensive-boundaries.spec.tsx src/test/assistant-results.spec.tsx src/test/assistant-cancellation.spec.tsx"
+    },
+    "nativeStyles": {
+      "status": "PASS",
+      "tests": 25,
+      "command": "npm.cmd test -- --maxWorkers=1 src/test/native-styles.spec.tsx"
+    },
+    "globalCoverage": {
+      "status": "PASS",
+      "tests": 451,
+      "files": 57,
+      "command": "npm.cmd run test:coverage -- --maxWorkers=1",
+      "coverage": {
+        "lines": {
+          "total": 1131,
+          "covered": 1124,
+          "skipped": 0,
+          "pct": 99.38
+        },
+        "statements": {
+          "total": 1361,
+          "covered": 1338,
+          "skipped": 0,
+          "pct": 98.31
+        },
+        "functions": {
+          "total": 442,
+          "covered": 437,
+          "skipped": 0,
+          "pct": 98.86
+        },
+        "branches": {
+          "total": 1170,
+          "covered": 1123,
+          "skipped": 0,
+          "pct": 95.98
+        },
+        "branchesTrue": {
+          "total": 0,
+          "covered": 0,
+          "skipped": 0,
+          "pct": 100
+        }
+      }
+    },
+    "build": {
+      "status": "PASS",
+      "command": "npm.cmd run build"
+    },
+    "lint": {
+      "status": "PASS",
+      "errors": 0,
+      "preexistingWarnings": 6,
+      "command": "npm.cmd run lint"
+    },
+    "tooling": {
+      "status": "PASS",
+      "tests": 14,
+      "command": "npm.cmd run test:tooling"
+    }
+  },
+  "css": [
+    {
+      "path": "frontend/dist/assets/index-BMJhguWF.css",
+      "sha256": "6b7ae3ab150e17c2e2ec14f93e042763c0e46b17cfae675f5c1ac855dd342f52"
+    }
+  ],
+  "validationLogs": [
+    {
+      "path": "reports/audit-remediation-red.log",
+      "sha256": "d9802da6d530c61c42393f7e5fdc07224cb617367ac242e702338e1b93d9e809"
+    },
+    {
+      "path": "reports/audit-remediation-reference-red.log",
+      "sha256": "6cd2d126a1ffa9084eab64f6c6d78879213ed53d78742813e10d4f226cbbc1eb"
+    },
+    {
+      "path": "reports/audit-remediation-green-serial.log",
+      "sha256": "48edf4d430dba3df42d4ca076d21f863b9300aeb14bef9037b45fe27e9e17e91"
+    },
+    {
+      "path": "reports/audit-remediation-coverage-final.log",
+      "sha256": "044d4be660b9b8b726f94a898c222881abddf96894c75c4ef3f2ace6091a3be3"
+    },
+    {
+      "path": "reports/audit-remediation-native-styles.log",
+      "sha256": "f8c2b1312b0cd9eb59beedd284651520179fc8763ffcea397cb6eb48209730b3"
+    },
+    {
+      "path": "reports/audit-remediation-coverage-verified.log",
+      "sha256": "cbb6cb121190fddb9de1cf88e06186b2e9b799ad52e86bb58013b0acc7c11291"
+    },
+    {
+      "path": "reports/audit-remediation-build-final.log",
+      "sha256": "608b7ede863675d625630a494c15fd91ff4898636fadf0c4dfa351548bd62f1b"
+    },
+    {
+      "path": "reports/audit-remediation-lint-final.log",
+      "sha256": "26f93527f9866e5594e0608609b775b1206e66fcd658e21d9166312b6e0ce17f"
+    },
+    {
+      "path": "reports/audit-remediation-tooling.log",
+      "sha256": "53f417acba377e187c28f2c4495bd2df3d161e66fc5e72d5ec83506591abc3cc"
+    }
+  ]
+}
