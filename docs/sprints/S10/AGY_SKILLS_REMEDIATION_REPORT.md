@@ -2,6 +2,8 @@
 
 Pedido: «resolva». Execução de 2026-11-30 pelo Codex, sem agy ou subagentes. [Plano e critérios](AGY_SKILLS_REMEDIATION_PLAN.md). A [auditoria inicial](AGY_SKILLS_AUDIT_REPORT.md) conserva as medições anteriores; este relatório regista a correção, sem transformar a nota heurística numa certificação de conformidade.
 
+Skills locais aplicadas nesta correção: `fixing-accessibility` e `impeccable`, incluindo as referências harden/craft-floor, preservando a identidade editorial existente.
+
 ## Resultado funcional
 
 Os 11 achados foram corrigidos e os critérios abaixo passaram no Chrome 158.0.8127.38 com CSS de produção. API NestJS e PostgreSQL de teste reais, alvo conferido `biblia_test/biblia_test`; cânone autêntico com 66 livros, 1189 capítulos e 31102 versículos. A recusa do fornecedor foi um double HTTP identificado; nenhuma inferência externa foi realizada.
@@ -34,7 +36,7 @@ Regressão/cobertura final: `npm.cmd run test:coverage -- --maxWorkers=1`: **451
 
 Build `npm.cmd run build` e lint `npm.cmd run lint`: PASS, sem erros; seis avisos já existentes. `npm.cmd run test:tooling`:14 PASS. Backend, contratos, corpus, modelos e dependências não foram alterados; suas suites completas não foram repetidas. A integração nativa acima usa infraestrutura real, sem apresentar fixtures de IA como inferências novas.
 
-Mutação de contas em execução: comando já usado pela CI, `node node_modules/@stryker-mutator/core/bin/stryker.js run stryker.accounts.config.cjs --force`. Perfil existente completo das duas fontes de conta/shell,442mutantes,127testes iniciais PASS. Não há score final enquanto o processamento não terminar; este perfil não substitui mutação global. Nenhum limiar, inventário ou exclusão foi alterado.
+Mutação local de contas: **NOT_RUN quanto à execução integral/score**. Comando já usado pela CI, `node node_modules/@stryker-mutator/core/bin/stryker.js run stryker.accounts.config.cjs --force`, perfil completo existente das duas fontes de conta/shell,442mutantes e127testes iniciais PASS. A tentativa local foi interrompida após indicação50/442 (dois sobreviventes, zero timeouts reportados), com previsão restante de cerca de duas horas, depois de confirmar o mesmo perfil integral em execução na CI desta revisão. Processo e filhos próprios encerrados para evitar duplicação; nenhum score final ou PASS de mutação é inferido dos resultados parciais. Nenhum limiar, inventário ou exclusão foi alterado.
 
 ## Navegador, provas e limites
 
@@ -48,8 +50,10 @@ Chrome, API e preview próprios foram encerrados; PostgreSQL de teste voltou ao 
 
 Escopo/plano/autorização, RED/GREEN dirigido, build/lint/cobertura global, integração nativa e revisão documental são evidenciados neste incremento. Mutação global/CI e gates anteriores T004/T007–T011 permanecem separados até resultado verificável; S10-T005 continua IN_PROGRESS. Não há DONE por correção de interface ou integração Git.
 
-Auditoria documental do diff desde926b893:25ficheiros,7Markdown,77ligações locais, zero destinos ausentes e zero padrões de credencial encontrados. `git diff --check` PASS. Os artefactos sensíveis de configuração permanecem fora do diff e do manifesto.
+Auditoria documental final do diff desde926b893:26ficheiros,7Markdown,78ligações locais, zero destinos ausentes e zero padrões de credencial encontrados. `git diff --check` PASS. Os artefactos sensíveis de configuração permanecem fora do diff e do manifesto.
 
 Verificação da CI anterior: [frontend46466294638](https://github.com/victorlanga348/Bible/actions/runs/46466294638), fonte3ef6eb44, falhou na etapa de mutação após cobertura/build/lint/tooling PASS. Não é resultado destas correções e não há score inferido apenas do nome da etapa. A [CI de contas46466294713](https://github.com/victorlanga348/Bible/actions/runs/46466294713) anterior passou. A validação global desta revisão deve ser acompanhada separadamente.
+
+Entrega `9676a46` enviada normalmente para main e fix/audit-findings, preservando o histórico e a árvore limpa. [CI frontend46495073955](https://github.com/victorlanga348/Bible/actions/runs/46495073955) e [CI contas46495073829](https://github.com/victorlanga348/Bible/actions/runs/46495073829) desta revisão em curso, com build/lint/cobertura já PASS e mutação por concluir na consulta registada no [snapshot datado da CI](evidence/AGY_SKILLS_REMEDIATION_CI_20261130.json). O commit documental posterior conserva a mesma implementação validada; não cria nova aprovação dos gates pendentes.
 
 **Existe alguma alteração no projeto que não esteja refletida em /docs ou no README?** Nesta revisão, todas as oito fontes frontend alteradas e suas regressões estão descritas neste relatório/plano; não foi identificada alteração deste incremento sem correspondência documental.

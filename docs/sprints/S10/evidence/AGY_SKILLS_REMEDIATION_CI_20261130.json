@@ -1,0 +1,297 @@
+{
+  "task": "S10-T005",
+  "observedAt": "2026-11-30T19:28:46.916Z",
+  "source": "GitHub public Actions API",
+  "runs": [
+    {
+      "id": 46495073955,
+      "name": "Frontend global quality",
+      "sha": "9676a46d0575cbf84efcb452e904b9442b68201e",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/victorlanga348/Bible/actions/runs/46495073955",
+      "jobs": [
+        {
+          "name": "global-quality",
+          "status": "in_progress",
+          "conclusion": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm ci --ignore-scripts --no-audit --no-fund --strict-peer-deps",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm run build",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm run lint",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm run test:tooling",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run node --test ../scripts/dev.test.cjs",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run node --test ../scripts/configure-study.test.cjs",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm run test:coverage -- --maxWorkers=1",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify the complete global seed and unchanged toolchain",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run npm run test:mutation:ci",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "status": "pending",
+              "conclusion": null
+            },
+            {
+              "name": "Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "status": "pending",
+              "conclusion": null
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "pending",
+              "conclusion": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 46495073829,
+      "name": "Application account quality",
+      "sha": "9676a46d0575cbf84efcb452e904b9442b68201e",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/victorlanga348/Bible/actions/runs/46495073829",
+      "jobs": [
+        {
+          "name": "account-interface",
+          "status": "in_progress",
+          "conclusion": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm ci --ignore-scripts --no-audit --no-fund --strict-peer-deps",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm run build",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm run lint",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm run test:tooling",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm run test:coverage -- --maxWorkers=1",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run node node_modules/@stryker-mutator/core/bin/stryker.js run stryker.accounts.config.cjs --force",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "name": "Run node scripts/check-mutation.cjs accounts",
+              "status": "pending",
+              "conclusion": null
+            },
+            {
+              "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "status": "pending",
+              "conclusion": null
+            },
+            {
+              "name": "Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "status": "pending",
+              "conclusion": null
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "pending",
+              "conclusion": null
+            }
+          ]
+        },
+        {
+          "name": "accounts",
+          "status": "in_progress",
+          "conclusion": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Initialize containers",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Configure the isolated account test database",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm ci --ignore-scripts --no-audit --no-fund --strict-peer-deps",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm run prisma:generate",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm run db:migrate:test",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm run typecheck",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm run lint",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm run test:architecture",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm run test -- --config jest.accounts.config.cjs --coverage",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run node node_modules/@stryker-mutator/core/bin/stryker.js run stryker.accounts.config.cjs --force",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "name": "Check the strict raw mutation score and complete outcomes",
+              "status": "pending",
+              "conclusion": null
+            },
+            {
+              "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "status": "pending",
+              "conclusion": null
+            },
+            {
+              "name": "Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "status": "pending",
+              "conclusion": null
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "pending",
+              "conclusion": null
+            },
+            {
+              "name": "Stop containers",
+              "status": "pending",
+              "conclusion": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "localAccountsMutation": {
+    "status": "NOT_RUN",
+    "reason": "Full mutation execution incomplete; own local duplicate stopped after the same complete profile started in CI. No score or PASS inferred.",
+    "instrumentedMutants": 442,
+    "initialTestsPassed": 127,
+    "progressReported": 50,
+    "reportedSurvivors": 2,
+    "reportedTimeouts": 0,
+    "score": null,
+    "log": "reports/audit-remediation-accounts-mutation.log",
+    "logSha256": "b6c367802ca0c0bfeffcc356040da033c2d5baeaa82a828b87704e1fabbbe605"
+  },
+  "localResourcesClosed": true,
+  "globalProjectStatus": "IN_PROGRESS"
+}
