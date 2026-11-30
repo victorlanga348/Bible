@@ -11,7 +11,10 @@ vi.mock('../shared/hooks/use-session', () => ({ useSession: () => ({ isAuthentic
 const clients: QueryClient[] = [];
 afterEach(() => { cleanup(); clients.forEach(client => client.clear()); clients.length = 0; vi.unstubAllGlobals(); });
 
-it.each([201, 429])('preserves the selected whole-book context after revision status %i and prevents simultaneous creation', async status => {
+it.each([
+  { operation: 'revision', status: 201 }, { operation: 'revision', status: 429 },
+  { operation: 'creation', status: 429 }, { operation: 'creation', status: 503 },
+])('preserves the selected whole-book context after $operation status $status and prevents simultaneous writes', async ({ operation, status }) => {
   const kinds = ['authorship', 'context', 'meaning', 'god', 'humanity', 'application'] as const;
   const study: StudyViewDto = {
     id: '10000000-0000-4000-8000-000000000009', version: 1, createdAt: '2026-11-28T00:00:00.000Z',
@@ -37,10 +40,15 @@ it.each([201, 429])('preserves the selected whole-book context after revision st
   render(<QueryClientProvider client={client}><ToastProvider><StudyView initialReference="JON" activeStudyId={study.id} activeStudyVersion={1} onStudyChange={changed} /></ToastProvider></QueryClientProvider>);
   await screen.findByText('Jonas — livro completo');
   expect(screen.getByLabelText('Referência do estudo')).toHaveValue('JON');
-  fireEvent.click(screen.getByRole('button', { name: 'Criar nova versão' }));
+  fireEvent.click(screen.getByRole('button', { name: operation === 'revision' ? 'Criar nova versão' : 'Gerar Estudo' }));
   await waitFor(() => expect(writes).toHaveLength(1));
   fireEvent.click(screen.getByRole('button', { name: 'Gerar Estudo' }));
-  expect(writes).toEqual([{ path: `/api/studies/${study.id}/versions`, body: { expectedVersion: 1, guided: true } }]);
+  if (operation === 'revision') {
+    expect(writes).toEqual([{ path: `/api/studies/${study.id}/versions`, body: { expectedVersion: 1, guided: true } }]);
+  } else {
+    expect(writes[0]?.path).toBe('/api/studies');
+    expect(changed).toHaveBeenLastCalledWith(null);
+  }
   if (status === 201) {
     finishRevision(Response.json({ ...study, version: 2 }));
     await screen.findByText('Versão 2');

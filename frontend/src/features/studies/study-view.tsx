@@ -183,6 +183,7 @@ export function StudyView({ initialReference = 'GEN 1:1-3', activeStudyId, activ
       toast(`Estudo criado para ${result.reference.normalized}`, { type: 'success' });
     } catch (err: unknown) {
       if (requestGeneration !== generation.current) return;
+      onStudyChange?.(study ?? null);
       if (err instanceof ApiError && err.code === 'STUDY_SETUP_REQUIRED') setSetupRequired(true);
       const msg = err instanceof Error ? err.message : 'Falha ao processar o estudo.';
       toast('Erro ao gerar estudo', { description: msg, type: 'error' });
