@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { StudyLibrary } from '../../src/modules/study/application/study-library';
 import { Study } from '../../src/modules/study/domain/study';
-import { StudyInputError, StudyNotFoundError, StudyGenerationUnavailableError } from '../../src/modules/study/application/errors';
+import { StudyInputError, StudyNotFoundError, StudyGenerationUnavailableError, StudyGenerationBusyError } from '../../src/modules/study/application/errors';
 import { CuratedBookAuthorship } from '../../src/modules/study/infrastructure/curated-book-authorship';
 import { bookOutlineRanges } from '../../src/infrastructure/book-study-prompt';
 import { studyProps } from '../helpers/study';
@@ -43,6 +43,13 @@ it('answers a whole-book question using every stored chapter and verse, without 
   expect(result.references).toEqual([{ chapter: 1, verse: 1, text: chapters[0]!.verses[0]!.text }]);
   expect(result.question).toBe('Qual é o contexto deste livro?');
   expect(builder.execute).not.toHaveBeenCalled(); expect(store.create).not.toHaveBeenCalled(); expect(store.append).not.toHaveBeenCalled();
+});
+
+it('preserves the provider busy classification and wait instead of wrapping it as a generic question failure', async () => {
+  const { library, stored, questions } = setup(true);
+  const error = Object.assign(new StudyGenerationBusyError(), { retryAfterSeconds: 30 });
+  questions.answer.mockRejectedValue(error);
+  await expect(library.ask(stored.ownerId, stored.id, 1, 'Pergunta?')).rejects.toBe(error);
 });
 
 it.each(['', '   ', 'á'.repeat(251), '\ud800', 'a\u0000b'])('rejects an invalid question before reading data or calling a provider (%j)', async question => {

@@ -2,7 +2,7 @@ import type { StudyBuilderPort, StudyCanonPort, StudySourcesPort, StudyReadingPo
 import type { StudyContent } from '../domain/study';
 import { copyStudyReading } from '../domain/study';
 import { copyBookReading } from '../domain/book-reading';
-import { StudyGenerationInputError, StudyGenerationUnavailableError, StudyGenerationSetupError, StudyGenerationQuotaError } from './errors';
+import { StudyGenerationInputError, StudyGenerationUnavailableError, StudyGenerationSetupError, StudyGenerationQuotaError, StudyGenerationBusyError } from './errors';
 
 export class GenerateStructuredStudy implements StudyBuilderPort {
   constructor(private readonly canon: StudyCanonPort, private readonly sources: StudySourcesPort, private readonly reading?: StudyReadingPort) {}
@@ -17,7 +17,7 @@ export class GenerateStructuredStudy implements StudyBuilderPort {
         if (!generated.context.verses.every(verse => canon.chapter.verses.some(original => original.number === verse.number && original.text === verse.text))) throw new StudyGenerationUnavailableError();
         reading = copyStudyReading(generated, canon.passage);
       } catch (cause) {
-        if (cause instanceof StudyGenerationInputError || cause instanceof StudyGenerationSetupError || cause instanceof StudyGenerationQuotaError) throw cause;
+        if (cause instanceof StudyGenerationInputError || cause instanceof StudyGenerationSetupError || cause instanceof StudyGenerationQuotaError || cause instanceof StudyGenerationBusyError) throw cause;
         throw new StudyGenerationUnavailableError('Study generation failed', { cause });
       }
     }
@@ -55,7 +55,7 @@ export class GenerateStructuredStudy implements StudyBuilderPort {
             && chapter.verses.every((verse, verseIndex) => verse.number === original.verses[verseIndex]!.number && verse.text === original.verses[verseIndex]!.text);
         })) throw new StudyGenerationUnavailableError();
     } catch (cause) {
-      if (cause instanceof StudyGenerationInputError || cause instanceof StudyGenerationSetupError || cause instanceof StudyGenerationQuotaError) throw cause;
+      if (cause instanceof StudyGenerationInputError || cause instanceof StudyGenerationSetupError || cause instanceof StudyGenerationQuotaError || cause instanceof StudyGenerationBusyError) throw cause;
       throw new StudyGenerationUnavailableError('Whole-book study generation failed', { cause });
     }
     const first = canon.chapters[0]!;

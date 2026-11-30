@@ -7,6 +7,8 @@ import { StudyLibrary } from '../application/study-library';
 import { StudyErrorFilter } from './study-error.filter';
 import { createStudyBody, emptyQuery, errorView, reviseStudyBody, studyParams, studyQuery, studyView, studyQuestionBody, studyQuestionView } from './schemas';
 
+const retryAfterHeaders = { 'Retry-After': { description: 'Espera opcional em segundos antes de nova ação explícita; não há retry automático.', schema: { type: 'integer', minimum: 1, maximum: 86400 } } };
+
 @ApiTags('study')
 @ApiBearerAuth()
 @ApiResponse({ status: 400, standardSchema: z.union([
@@ -17,12 +19,13 @@ import { createStudyBody, emptyQuery, errorView, reviseStudyBody, studyParams, s
 @ApiResponse({ status: 401, standardSchema: errorView('UNAUTHORIZED', 'Autenticação necessária.') })
 @ApiResponse({ status: 404, standardSchema: errorView('NOT_FOUND', 'Recurso não encontrado.') })
 @ApiResponse({ status: 500, standardSchema: errorView('INTERNAL_ERROR', 'Erro interno.') })
-@ApiResponse({ status: 503, standardSchema: z.union([
+@ApiResponse({ status: 503, headers: retryAfterHeaders, standardSchema: z.union([
   errorView('STUDY_GENERATION_UNAVAILABLE', 'Não foi possível gerar as seis respostas. O serviço de estudo está indisponível; tenta novamente.'),
   errorView('STUDY_SETUP_REQUIRED', 'Configura a chave gratuita do OpenRouter neste computador para gerar o estudo.'),
   errorView('STUDY_QUESTION_UNAVAILABLE', 'Não foi possível responder à pergunta. O serviço gratuito está indisponível; tenta novamente mais tarde.'),
+  errorView('STUDY_PROVIDER_BUSY', 'O fornecedor gratuito está temporariamente ocupado. Aguarda e tenta novamente; não será usado um modelo pago.'),
 ]) })
-@ApiResponse({ status: 429, standardSchema: errorView('STUDY_FREE_QUOTA', 'O serviço gratuito atingiu o limite temporário. Tenta mais tarde; não será usado um modelo pago.') })
+@ApiResponse({ status: 429, headers: retryAfterHeaders, standardSchema: errorView('STUDY_FREE_QUOTA', 'O serviço gratuito atingiu o limite temporário. Tenta mais tarde; não será usado um modelo pago.') })
 @UseFilters(StudyErrorFilter)
 @UseGuards(LocalAccessGuard)
 @Controller('studies')

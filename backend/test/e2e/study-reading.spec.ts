@@ -17,6 +17,7 @@ import {
   StudyGenerationInputError,
   StudyGenerationSetupError,
   StudyGenerationQuotaError,
+  StudyGenerationBusyError,
 } from '../../src/modules/study/application/errors';
 import type { StudyReading, ReadingAnswer } from '../../src/modules/study/domain/study';
 import { cleanCanon, seedCanon } from '../helpers/canon';
@@ -302,6 +303,23 @@ describe('Study reading HTTP e2e via real Nest, Supertest and PostgreSQL test (S
       .auth(owner, { type: 'bearer' })
       .send({})
       .expect(400);
+  });
+
+  it.each([
+    { kind: 'provider', status: 503, code: 'STUDY_PROVIDER_BUSY' },
+    { kind: 'quota', status: 429, code: 'STUDY_FREE_QUOTA' },
+  ])('preserves a safe Retry-After for $kind failures through the real HTTP pipeline', async ({ kind, status, code }) => {
+    mockReadingPort = { generate: async () => {
+      const failure = kind === 'provider' ? new StudyGenerationBusyError('PRIVATE_PROVIDER_MESSAGE') : new StudyGenerationQuotaError('PRIVATE_PROVIDER_MESSAGE');
+      failure.retryAfterSeconds = 30; throw failure;
+    } };
+    const response = await request(app.getHttpServer()).post('/studies').auth(owner, { type: 'bearer' })
+      .send({ translationId: 'porbr2018', reference: 'GEN 1:1', guided: true }).expect(status);
+    expect(response.headers['retry-after']).toBe('30');
+    expect(response.body.error.code).toBe(code);
+    expect(JSON.stringify(response.body)).not.toContain('PRIVATE_PROVIDER_MESSAGE');
+    expect(await database.client.studyRecord.count()).toBe(0);
+    await request(app.getHttpServer()).post('/studies').auth(owner, { type: 'bearer' }).send({}).expect(400);
   });
 
   it('returns 400 when input passage is too long for study generation', async () => {

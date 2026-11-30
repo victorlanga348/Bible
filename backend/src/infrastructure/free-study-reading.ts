@@ -1,6 +1,6 @@
 import type { CanonicalStudyContent, CanonicalBookContent, StudyReadingPort } from '../modules/study/application/ports';
 import type { StudyReading } from '../modules/study/domain/study';
-import { StudyGenerationUnavailableError, StudyGenerationSetupError, StudyGenerationQuotaError, StudyGenerationInputError, StudyBookCapacityError } from '../modules/study/application/errors';
+import { StudyGenerationUnavailableError, StudyGenerationSetupError, StudyGenerationQuotaError, StudyGenerationBusyError, StudyGenerationInputError, StudyBookCapacityError } from '../modules/study/application/errors';
 import { studyReadingContext, studyReadingMessages, studyReadingResponseFormat, decodeStudyReading } from './study-reading-prompt';
 import { z } from 'zod';
 import { bookStudyMessages, bookStudyResponseFormat, decodeBookStudy } from './book-study-prompt';
@@ -16,6 +16,14 @@ const completion = z.object({
   choices: z.array(z.object({ index: z.literal(0), finish_reason: z.literal('stop'), message: z.object({ role: z.literal('assistant'), content: z.string().min(1) }) })).length(1),
   usage: z.object({ cost: z.literal(0).optional() }).optional(),
 });
+const providerError = z.object({ code: z.number(), metadata: z.object({ provider_code: z.string().trim().min(1).max(128).optional(), provider_name: z.string().trim().min(1).max(128).optional() }).optional() });
+
+function retryDelay(value: string | null): number | undefined {
+  if (!value || value.length > 64) return undefined;
+  const seconds = /^\d+$/.test(value) ? Number(value)
+    : value.endsWith(' GMT') ? Math.ceil((Date.parse(value) - Date.now()) / 1000) : NaN;
+  return Number.isSafeInteger(seconds) && seconds > 0 && seconds <= 86400 ? seconds : undefined;
+}
 
 async function readJson(response: Response, maximum: number): Promise<unknown> {
   if (Number(response.headers.get('content-length')) > maximum) { await response.body?.cancel(); throw new StudyGenerationUnavailableError(); }
@@ -35,7 +43,25 @@ async function readJson(response: Response, maximum: number): Promise<unknown> {
 }
 
 export class FreeStudyReading implements StudyReadingPort {
+  private cooldown: { until: number; providerBusy: boolean } | undefined;
   constructor(private readonly apiKey: string, private readonly send: typeof fetch = fetch) {}
+
+  private limited(providerBusy: boolean, seconds?: number): StudyGenerationQuotaError | StudyGenerationBusyError {
+    const error = providerBusy ? new StudyGenerationBusyError() : new StudyGenerationQuotaError();
+    if (seconds !== undefined) error.retryAfterSeconds = seconds;
+    return error;
+  }
+
+  private failure(response: Response, status: number, detail?: unknown): Error {
+    if (status === 401 || status === 403) return new StudyGenerationSetupError();
+    if (status !== 402 && status !== 429 && status !== 503) return new StudyGenerationUnavailableError();
+    const parsed = providerError.safeParse(detail);
+    const metadata = parsed.success ? parsed.data.metadata : undefined;
+    const providerBusy = status === 503 || (status === 429 && response.headers.get('x-ratelimit-remaining') === null && Boolean(metadata?.provider_code || metadata?.provider_name));
+    const seconds = status === 402 ? undefined : retryDelay(response.headers.get('retry-after'));
+    if (seconds !== undefined) this.cooldown = { until: Date.now() + seconds * 1000, providerBusy };
+    return this.limited(providerBusy, seconds);
+  }
   async generate(canon: CanonicalStudyContent): Promise<StudyReading> {
     if (!/^[A-Za-z0-9_-]{32,512}$/.test(this.apiKey)) throw new StudyGenerationSetupError();
     const context = studyReadingContext(canon, true);
@@ -56,12 +82,24 @@ export class FreeStudyReading implements StudyReadingPort {
   }
   private async complete(messages: { role: 'system' | 'user'; content: string }[], schema: unknown, wholeBook = false, outputTokens = wholeBook ? 16384 : 4096): Promise<string> {
     if (!/^[A-Za-z0-9_-]{32,512}$/.test(this.apiKey)) throw new StudyGenerationSetupError();
+    if (this.cooldown) {
+      const seconds = Math.ceil((this.cooldown.until - Date.now()) / 1000);
+      if (seconds > 0) throw this.limited(this.cooldown.providerBusy, seconds);
+      this.cooldown = undefined;
+    }
     if (wholeBook && Buffer.byteLength(JSON.stringify(messages), 'utf8') > 1000000) throw new StudyBookCapacityError();
     try {
       const modelsResponse = await this.send('https://openrouter.ai/api/v1/models', {
         method: 'GET', redirect: 'error', signal: AbortSignal.timeout(90000), headers: { Accept: 'application/json' },
       });
-      if (!modelsResponse.ok) { await modelsResponse.body?.cancel(); throw new StudyGenerationUnavailableError(); }
+      if (!modelsResponse.ok) {
+        if (modelsResponse.status === 429 || modelsResponse.status === 503) {
+          const body = await readJson(modelsResponse, 16384).catch(() => undefined);
+          const detail = z.object({ error: z.unknown() }).safeParse(body);
+          throw this.failure(modelsResponse, modelsResponse.status, detail.success ? detail.data.error : undefined);
+        }
+        await modelsResponse.body?.cancel(); throw new StudyGenerationUnavailableError();
+      }
       const catalog = z.object({ data: z.array(z.object({ id: z.string() }).passthrough()) }).parse(await readJson(modelsResponse, 8388608));
       const model = freeModel.parse(catalog.data.find(model => model.id === FREE_STUDY_MODEL));
       const request = JSON.stringify({ model: FREE_STUDY_MODEL, messages,
@@ -76,15 +114,21 @@ export class FreeStudyReading implements StudyReadingPort {
         body: request,
       });
       if (!response.ok) {
-        await response.body?.cancel();
-        if (response.status === 401 || response.status === 403) throw new StudyGenerationSetupError();
-        if (response.status === 402 || response.status === 429) throw new StudyGenerationQuotaError();
-        throw new StudyGenerationUnavailableError();
+        const body = await readJson(response, 16384).catch(() => undefined);
+        const detail = z.object({ error: z.unknown() }).safeParse(body);
+        throw this.failure(response, response.status, detail.success ? detail.data.error : undefined);
       }
-      const result = completion.parse(await readJson(response, 131072));
+      const body: unknown = await readJson(response, 131072);
+      const failure = z.object({ error: z.unknown().optional(), choices: z.array(z.object({ error: z.unknown().optional() })).optional() }).safeParse(body);
+      const detail = failure.success ? failure.data.error ?? failure.data.choices?.[0]?.error : undefined;
+      if (detail !== undefined && detail !== null) {
+        const parsed = providerError.safeParse(detail);
+        throw this.failure(response, parsed.success ? parsed.data.code : 502, detail);
+      }
+      const result = completion.parse(body);
       return result.choices[0]!.message.content;
     } catch (cause) {
-      if (cause instanceof StudyGenerationSetupError || cause instanceof StudyGenerationQuotaError || cause instanceof StudyGenerationInputError) throw cause;
+      if (cause instanceof StudyGenerationSetupError || cause instanceof StudyGenerationQuotaError || cause instanceof StudyGenerationBusyError || cause instanceof StudyGenerationInputError) throw cause;
       // Upstream messages/headers may contain credentials; only our generic error crosses the boundary.
       throw new StudyGenerationUnavailableError('Free study generation unavailable', { cause });
     }

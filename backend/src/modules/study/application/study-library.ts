@@ -4,7 +4,7 @@ import type { StudySummary } from './ports';
 import type { StudyBuilderPort, StudySourcesPort, StudyStorePort, StudyAuthorshipPort, StudyQuestionsPort } from './ports';
 import { authorshipReadings } from './apply-authorship';
 import type { Study, StudyView } from '../domain/study';
-import { StudyConflictError, StudyNotFoundError, StudyInputError, StudyGenerationSetupError, StudyGenerationUnavailableError, StudyQuestionUnavailableError } from './errors';
+import { StudyConflictError, StudyNotFoundError, StudyInputError, StudyGenerationSetupError, StudyGenerationUnavailableError, StudyQuestionUnavailableError, StudyGenerationBusyError } from './errors';
 import type { StudyQuestionContext, StudyQuestionAnswer } from '../domain/study-question';
 import { reviewQuestionAnswer } from './review-question-answer';
 
@@ -21,6 +21,7 @@ export class StudyLibrary {
     });
     try { return reviewQuestionAnswer(context, trimmed, await this.questions.answer(context, trimmed)); }
     catch (cause) {
+      if (cause instanceof StudyGenerationBusyError) throw cause;
       if (cause instanceof StudyGenerationUnavailableError) throw new StudyQuestionUnavailableError('Study question unavailable', { cause });
       throw cause;
     }

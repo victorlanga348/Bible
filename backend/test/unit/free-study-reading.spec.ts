@@ -528,8 +528,113 @@ describe('FreeStudyReading unit tests (S10-T008)', () => {
   });
 });
 
+describe('Free provider recovery without automatic retries', () => {
+  const key = 'technical-provider-recovery-key-01234567890123456789';
+  afterEach(() => { jest.restoreAllMocks(); });
+  const sendFailure = (status: number, retryAfter?: string, metadata: object = {}) => jest.fn(async (input: RequestInfo | URL) =>
+    String(input).endsWith('/models') ? Response.json(fakeModelsResponse())
+      : Response.json({ error: { code: status, message: 'Private upstream text', metadata } }, { status, headers: retryAfter === undefined ? {} : { 'Retry-After': retryAfter } }));
+
+  it('distinguishes a provider limit from the platform quota without leaking its metadata', async () => {
+    const send = sendFailure(429, '30', { provider_code: 'rate_limited', provider_name: key, raw: key });
+    const error: unknown = await new FreeStudyReading(key, send).generate(validCanonicalContent()).catch(error => error as unknown);
+    expect(error).toBeInstanceOf(StudyGenerationUnavailableError);
+    expect(error).not.toBeInstanceOf(StudyGenerationQuotaError);
+    expect(error).toMatchObject({ retryAfterSeconds: 30 });
+    expect(JSON.stringify(error)).not.toContain(key);
+    expect(send).toHaveBeenCalledTimes(2);
+  });
+
+  it('rejects actions locally during the stated wait and only resumes on an explicit action after it expires', async () => {
+    let now = Date.parse('2026-11-30T00:00:00Z'); jest.spyOn(Date, 'now').mockImplementation(() => now);
+    let posts = 0;
+    const send = jest.fn(async (input: RequestInfo | URL) => {
+      if (String(input).endsWith('/models')) return Response.json(fakeModelsResponse());
+      posts++;
+      return posts === 1 ? Response.json({ error: { code: 429 } }, { status: 429, headers: { 'Retry-After': '30' } }) : Response.json(fakeChatResponse(validSixJsonAnswers()));
+    });
+    const reader = new FreeStudyReading(key, send);
+    await expect(reader.generate(validCanonicalContent())).rejects.toMatchObject({ retryAfterSeconds: 30 });
+    now += 1000;
+    await expect(reader.generate(validCanonicalContent())).rejects.toMatchObject({ retryAfterSeconds: 29 });
+    expect(send).toHaveBeenCalledTimes(2);
+    now += 30000;
+    expect(posts).toBe(1);
+    await expect(reader.generate(validCanonicalContent())).resolves.toMatchObject({ answers: expect.any(Array) as unknown });
+    expect(posts).toBe(2); expect(send).toHaveBeenCalledTimes(4);
+  });
+
+  it('retains a safe delay for the original platform quota classification', async () => {
+    jest.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-11-30T00:00:00Z'));
+    const reader = new FreeStudyReading(key, sendFailure(429, '45'));
+    await expect(reader.generate(validCanonicalContent())).rejects.toBeInstanceOf(StudyGenerationQuotaError);
+    await expect(reader.generate(validCanonicalContent())).rejects.toMatchObject({ retryAfterSeconds: 45 });
+  });
+
+  it('accepts a future HTTP date without passing the raw header to application errors', async () => {
+    jest.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-11-30T00:00:00Z'));
+    const reader = new FreeStudyReading(key, sendFailure(503, 'Mon, 30 Nov 2026 00:00:30 GMT'));
+    await expect(reader.generate(validCanonicalContent())).rejects.toMatchObject({ retryAfterSeconds: 30 });
+  });
+
+  it.each(['0', '-1', '3.5', 'NaN', 'Infinity', '9999999999', 'not-a-date'])('does not copy an unsafe Retry-After value %s or block future explicit actions', async header => {
+    const send = sendFailure(429, header); const reader = new FreeStudyReading(key, send);
+    const error: unknown = await reader.generate(validCanonicalContent()).catch(error => error as unknown);
+    expect(error).toBeInstanceOf(StudyGenerationQuotaError);
+    expect(error).not.toHaveProperty('retryAfterSeconds', expect.anything());
+    await expect(reader.generate(validCanonicalContent())).rejects.toBeInstanceOf(StudyGenerationQuotaError);
+    expect(send).toHaveBeenCalledTimes(4);
+  });
+
+  it.each(['top', 'choice'])('recognizes a mid-generation error in a200 response (%s) instead of accepting partial content', async position => {
+    const error = { code: 429, metadata: { provider_code: 'rate_limited' } };
+    const send = jest.fn(async (input: RequestInfo | URL) => String(input).endsWith('/models') ? Response.json(fakeModelsResponse())
+      : Response.json(position === 'top' ? { error } : { choices: [{ error }] }, { headers: { 'Retry-After': '12' } }));
+    await expect(new FreeStudyReading(key, send).generate(validCanonicalContent())).rejects.toMatchObject({ retryAfterSeconds: 12 });
+  });
+
+  it('keeps successful completions with an explicit null choice error readable', async () => {
+    const value = fakeChatResponse(validSixJsonAnswers()); Object.assign(value.choices[0]!, { error: null });
+    const send = jest.fn(async (input: RequestInfo | URL) => Response.json(String(input).endsWith('/models') ? fakeModelsResponse() : value));
+    await expect(new FreeStudyReading(key, send).generate(validCanonicalContent())).resolves.toHaveProperty('answers');
+  });
+
+  it('honors a temporary catalogue limit without attempting a completion', async () => {
+    const send = jest.fn(async () => Response.json({ error: { code: 503 } }, { status: 503, headers: { 'Retry-After': '15' } }));
+    const reader = new FreeStudyReading(key, send);
+    await expect(reader.generate(validCanonicalContent())).rejects.toMatchObject({ retryAfterSeconds: 15 });
+    await expect(reader.generate(validCanonicalContent())).rejects.toMatchObject({ retryAfterSeconds: 15 });
+    expect(send).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([1, 86400])('accepts the valid retry boundary %i', async seconds => {
+    await expect(new FreeStudyReading(key, sendFailure(429, String(seconds))).generate(validCanonicalContent())).rejects.toMatchObject({ retryAfterSeconds: seconds });
+  });
+});
+
 describe('configuredStudyReading lazy key loader (S10-T008)', () => {
   const tmpRoot = resolve(tmpdir());
+
+  it('preserves the wait across configured calls but reloads a deliberately changed key', async () => {
+    const tempDir = resolve(tmpRoot, `test-recovery-study-${Date.now()}-${Math.random().toString(36).slice(2)}`);
+    expect(resolve(tempDir, '..')).toBe(tmpRoot); mkdirSync(tempDir);
+    const first = 'technical-first-reader-key-01234567890123456789', second = 'technical-second-reader-key-01234567890123456789';
+    const authorizations: string[] = [];
+    const send = jest.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      if (String(input).endsWith('/models')) return Response.json(fakeModelsResponse());
+      authorizations.push(new Headers(init?.headers).get('Authorization')!);
+      return Response.json({ error: { code: 429 } }, { status: 429, headers: { 'Retry-After': '30' } });
+    });
+    try {
+      writeFileSync(join(tempDir, 'openrouter.key'), first); const reader = configuredStudyReading(tempDir, send);
+      await expect(reader.generate(validCanonicalContent())).rejects.toBeInstanceOf(StudyGenerationQuotaError);
+      await expect(reader.generate(validCanonicalContent())).rejects.toBeInstanceOf(StudyGenerationQuotaError);
+      expect(authorizations).toEqual(['Bearer ' + first]);
+      writeFileSync(join(tempDir, 'openrouter.key'), second);
+      await expect(reader.generate(validCanonicalContent())).rejects.toBeInstanceOf(StudyGenerationQuotaError);
+      expect(authorizations).toEqual(['Bearer ' + first, 'Bearer ' + second]);
+    } finally { expect(resolve(tempDir, '..')).toBe(tmpRoot); rmSync(tempDir, { recursive: true, force: true }); }
+  });
 
   it('happy path with isolated temp key file', async () => {
     const tempDir = resolve(join(tmpRoot, `test-happy-study-${Date.now()}-${Math.random().toString(36).slice(2)}`));

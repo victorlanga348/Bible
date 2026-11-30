@@ -6,4 +6,5 @@ export class StudyQuestionUnavailableError extends StudyGenerationUnavailableErr
 export class StudyGenerationInputError extends Error {}
 export class StudyBookCapacityError extends StudyGenerationInputError {}
 export class StudyGenerationSetupError extends Error {}
-export class StudyGenerationQuotaError extends Error {}
+export class StudyGenerationQuotaError extends Error { retryAfterSeconds?: number }
+export class StudyGenerationBusyError extends StudyGenerationUnavailableError { retryAfterSeconds?: number }

@@ -8,6 +8,7 @@ import { isAbsolute, join } from 'node:path';
 import { FreeStudyReading } from './free-study-reading';
 
 export function configuredStudyReading(home?: string, send: typeof fetch = fetch): StudyReadingPort & StudyQuestionsPort {
+  let configured: { key: string; reader: FreeStudyReading } | undefined;
   async function reader(): Promise<FreeStudyReading> {
     if (!home || !isAbsolute(home)) throw new StudyGenerationSetupError();
     let key: string;
@@ -17,7 +18,8 @@ export function configuredStudyReading(home?: string, send: typeof fetch = fetch
       if (!metadata.isFile() || metadata.size < 1 || metadata.size > 1024) throw new StudyGenerationSetupError();
       key = (await readFile(file, 'utf8')).trim();
     } catch { throw new StudyGenerationSetupError(); }
-    return new FreeStudyReading(key, send);
+    if (!configured || configured.key !== key) configured = { key, reader: new FreeStudyReading(key, send) };
+    return configured.reader;
   }
   return { generate: async canon => (await reader()).generate(canon), generateBook: async canon => (await reader()).generateBook(canon), answer: async (context, question) => (await reader()).answer(context, question) };
 }
