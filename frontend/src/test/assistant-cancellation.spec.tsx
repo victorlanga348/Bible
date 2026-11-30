@@ -84,7 +84,7 @@ describe('S10-T003: Assistente de IA — Cancelamento e Sinal de Abort', () => {
 
     // Deve voltar ao estado pronto sem exibir erro de servidor
     await waitFor(() => {
-      expect(screen.queryByText(/Executando busca vetorial/i)).not.toBeInTheDocument();
+      expect(screen.queryByText('A procurar uma resposta nos textos de Josefo…')).not.toBeInTheDocument();
       expect(screen.queryByText(/Erro no assistente de IA/i)).not.toBeInTheDocument();
     });
   });

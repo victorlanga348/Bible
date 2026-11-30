@@ -63,7 +63,7 @@ export function StudyQuestions({ studyId, studyVersion, reference, onOpenHistory
       <textarea id="study-question" value={question} onChange={event => { setQuestion(event.target.value); setError(''); }} disabled={busy}
         aria-describedby="study-question-context study-question-limit" placeholder="Ex.: O que este livro ensina sobre Deus?"
         className="w-full min-h-[6rem] resize-y rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface)] p-[0.625rem] text-[var(--foreground)] focus:border-[var(--accent)]" />
-      <p id="study-question-limit" className="text-[0.75rem] text-[var(--foreground-muted)]">{bytes}/500 bytes · Serviço gratuito · Perguntas desta sessão</p>
+      <p id="study-question-limit" className="text-[0.75rem] text-[var(--foreground-muted)]">{bytes} de 500 bytes. Letras acentuadas podem ocupar mais de um byte. Serviço gratuito · Perguntas desta sessão</p>
       {bytes > 500 && <p role="alert">Encurta a pergunta para até500bytes.</p>}
       <div className="flex flex-wrap gap-[0.5rem]">
         <Button type="submit" size="sm" disabled={!studyId || !isAuthenticated || !bytes || bytes > 500 || busy}>Perguntar ao estudo</Button>

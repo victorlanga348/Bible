@@ -47,6 +47,13 @@ describe('ContextPanel — Acessibilidade WCAG 2.2 AA (Passo 2)', () => {
     expect(notesTab).toHaveAttribute('aria-selected', 'false');
     expect(linksTab).toHaveAttribute('aria-selected', 'false');
 
+    for (const tab of [assistantTab, notesTab, linksTab]) {
+      const panel = document.getElementById(tab.getAttribute('aria-controls')!);
+      expect(panel).not.toBeNull();
+      expect(panel).toHaveAttribute('role', 'tabpanel');
+      expect(panel?.hidden).toBe(tab !== assistantTab);
+    }
+
     // Ao alternar para Anotações, o aria-selected deve refletir a mudança
     fireEvent.click(notesTab);
     expect(assistantTab).toHaveAttribute('aria-selected', 'false');
@@ -54,6 +61,8 @@ describe('ContextPanel — Acessibilidade WCAG 2.2 AA (Passo 2)', () => {
 
     // 3. Tabpanel correspondente associado
     expect(screen.getByRole('tabpanel')).toHaveAttribute('id', 'panel-notes');
+    expect(document.getElementById('panel-assistant')).toHaveAttribute('hidden');
+    expect(screen.queryByLabelText('Pergunta investigativa')).not.toBeInTheDocument();
 
     // 4. Live region (role="status" com aria-live="polite")
     const liveRegion = screen.getByRole('status', { name: 'Estado do assistente' });

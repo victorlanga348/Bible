@@ -131,7 +131,7 @@ function ContextPanelContent({
       {/* Live Region para Leitores de Tela */}
       <div role="status" aria-label="Estado do assistente" aria-live="polite" className="sr-only">
         {isGenerating
-          ? 'Executando busca vetorial e inferência CPU local.'
+          ? 'A procurar uma resposta nos textos de Josefo…'
           : analyses.length > 0
           ? `Última análise: ${analyses[0].status === 'supported' ? 'Evidência documentada' : analyses[0].status === 'restricted' ? 'Fonte restrita' : 'Evidência insuficiente'}.`
           : ''}
@@ -201,13 +201,14 @@ function ContextPanelContent({
 
       {/* Conteúdo Contextual */}
       <div className="flex-1 min-w-0 overflow-y-auto space-y-[1rem]">
-        {tab === 'assistant' && (
           <div
             role="tabpanel"
             id="panel-assistant"
+            hidden={tab !== 'assistant'}
             aria-labelledby="tab-assistant"
             className="space-y-[1.25rem]"
           >
+            {tab === 'assistant' && <>
             <StudyQuestions studyId={activeStudyId} studyVersion={activeStudyVersion} reference={activeReference} onOpenHistory={onOpenHistory} />
             {activeStudyScope !== 'book' && <section aria-label="Pesquisa histórica em Josefo" className="space-y-[1rem] border-t border-[var(--border)] pt-[1rem]">
             <h3 className="font-editorial-heading text-[1.1rem] font-semibold">Pesquisa histórica em Josefo</h3>
@@ -215,11 +216,15 @@ function ContextPanelContent({
             <div className="p-[0.75rem] rounded-[var(--radius-md)] bg-[var(--surface-muted)] border border-[var(--border)] text-[0.75rem] font-ui text-[var(--foreground-muted)] space-y-[0.35rem]">
               <div className="flex items-center gap-[0.35rem] font-semibold text-[var(--foreground)]">
                 <ShieldAlert className="w-[0.9rem] h-[0.9rem] text-[var(--accent)]" />
-                RAG Extrativo Determinístico (Qwen3-1.7B)
+                Respostas a partir dos textos de Josefo
               </div>
               <p className="leading-relaxed">
-                Inferência local na CPU. O modelo extrai no máximo uma frase inglesa de Flávio Josefo (*Antiguidades dos Judeus*) ou reporta insuficiência de evidência documental.
+                A pesquisa devolve no máximo uma frase em inglês de Flávio Josefo (Antiguidades dos Judeus). Se os trechos disponíveis não sustentarem uma resposta, avisa que não há evidência suficiente.
               </p>
+              <details>
+                <summary className="cursor-pointer">Detalhes técnicos</summary>
+                <p className="mt-[0.35rem] leading-relaxed">RAG extrativo determinístico com Qwen3-1.7B. A inferência é executada localmente na CPU.</p>
+              </details>
             </div>
 
             {/* Input de Pergunta com Validação de Bytes */}
@@ -227,12 +232,13 @@ function ContextPanelContent({
               <div className="flex justify-between items-center text-[0.8rem] font-medium text-[var(--foreground)] font-ui">
                 <label htmlFor="assistant-question">Pergunta investigativa</label>
                 <span className="text-[0.7rem] text-[var(--foreground-muted)] font-mono">
-                  {new TextEncoder().encode(question).byteLength}/500B
+                  {new TextEncoder().encode(question).byteLength} de 500 bytes
                 </span>
               </div>
               <div className="flex gap-[0.5rem]">
                 <Input
                   id="assistant-question"
+                  aria-describedby="assistant-question-limit"
                   value={question}
                   onChange={(e) => setQuestion(e.target.value)}
                   placeholder="Ex: O que Josefo relata sobre este período?"
@@ -262,6 +268,7 @@ function ContextPanelContent({
                   </Button>
                 )}
               </div>
+              <p id="assistant-question-limit" className="text-[0.75rem] text-[var(--foreground-muted)]">Limite de 500 bytes. Letras acentuadas podem ocupar mais de um byte.</p>
             </form>
 
             {/* Loading Indicator com Feedback */}
@@ -269,7 +276,7 @@ function ContextPanelContent({
               <div className="p-[1rem] rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] text-center space-y-[0.5rem]">
                 <Loader2 className="w-[1.25rem] h-[1.25rem] animate-spin text-[var(--accent)] mx-auto" />
                 <p className="text-[0.8rem] text-[var(--foreground-muted)] font-ui">
-                  Executando busca vetorial e inferência CPU local...
+                  A procurar uma resposta nos textos de Josefo…
                 </p>
               </div>
             )}
@@ -348,29 +355,31 @@ function ContextPanelContent({
             )}
             {isAuthenticated && activeStudyId && activeStudyScope !== 'book' && <ConversationPanel studyId={activeStudyId} studyVersion={activeStudyVersion} />}
             </section>}
+            </>}
           </div>
-        )}
 
-        {tab === 'notes' && (
           <div
             role="tabpanel"
             id="panel-notes"
+            hidden={tab !== 'notes'}
             aria-labelledby="tab-notes"
             className="space-y-[0.75rem]"
           >
+            {tab === 'notes' && <>
             {isAuthenticated && activeStudyId
               ? <StudyNotes studyId={activeStudyId} studyVersion={activeStudyVersion} />
               : <p className="text-[0.8rem] text-[var(--foreground-muted)]">Entre na conta e abra um estudo para consultar as anotações.</p>}
+            </>}
           </div>
-        )}
 
-        {tab === 'links' && (
           <div
             role="tabpanel"
             id="panel-links"
+            hidden={tab !== 'links'}
             aria-labelledby="tab-links"
             className="space-y-[0.75rem]"
           >
+            {tab === 'links' && <>
             <p className="text-[0.8rem] text-[var(--foreground-muted)] font-ui">
               Passagens paralelas e referências cruzadas vinculadas:
             </p>
@@ -378,8 +387,8 @@ function ContextPanelContent({
               reference={activeReference}
               onNavigateToPassage={onNavigateToPassage}
             />}
+            </>}
           </div>
-        )}
       </div>
 
       {/* Rodapé do Painel */}

@@ -25,6 +25,8 @@ import { AccountAccessProvider, AppShell, type NavTab } from '../shared/ui/shell
 import { studyFixture } from './workflow-fixtures';
 import { analysisFixture } from './evidence-fixtures';
 import excerpts from './fixtures/josephus-pg2848/excerpts.json';
+import { source } from './fixtures/josephus-pg2848/manifest.json';
+import { Skeleton } from '../shared/ui/skeleton';
 
 // React under test is instrumented by Stryker. Chrome receives that rendered HTML
 // plus the actual production CSS, not a separate unmutated application build.
@@ -59,8 +61,10 @@ beforeAll(async () => {
     fs.writeFileSync(path.join(directory, 'frontend/reports/native-style-environment.json'), JSON.stringify(report, null, 2) + '\n');
   }
   page = await browser.newPage();
-  page.setDefaultTimeout(3000);
   await page.route('**/*', route => route.abort()); // Static local HTML/CSS only; no external fonts or providers.
+  // Parse production CSS during browser setup, before the per-test time budget.
+  await publish('');
+  page.setDefaultTimeout(3000);
 }, 30000);
 beforeEach(() => { vi.mocked(request).mockImplementation(baseRequest); vi.stubGlobal('matchMedia', vi.fn(() => ({ matches: false, addEventListener() {}, removeEventListener() {} }))); });
 afterEach(() => { cleanup(); clients.forEach(client => client.clear()); clients.length = 0; vi.unstubAllGlobals(); vi.restoreAllMocks(); });
@@ -94,6 +98,32 @@ async function measure(selector: string) {
       clientWidth: element.clientWidth, scrollWidth: element.scrollWidth };
   });
 }
+
+it.each(['light', 'dark'])('keeps source limitations readable in the %s theme', async theme => {
+  vi.spyOn(api, 'sources').mockResolvedValue({ sources: [source] });
+  const original = vi.mocked(request).getMockImplementation()!;
+  vi.mocked(request).mockImplementation(async (url, options) => url.includes('/excerpts') ? { excerpts } : original(url, options));
+  const { container } = mount(<SourcesView />);
+  (await screen.findByText(source.limitations)).setAttribute('data-css-probe', 'limitations');
+  screen.getByText('Limitações Acadêmicas e de Escopo').setAttribute('data-css-probe', 'limitations-heading');
+  await publish(container.innerHTML, theme, 375, 900);
+  expect((await measure('[data-css-probe=limitations]')).contrast).toBeGreaterThanOrEqual(4.5);
+  expect((await measure('[data-css-probe=limitations-heading]')).contrast).toBeGreaterThanOrEqual(4.5);
+});
+
+it('preserves a visible loading placeholder without animation when reduced motion is requested', async () => {
+  const { container } = render(<Skeleton data-testid="loading-placeholder" className="h-[1rem] w-[10rem]" />);
+  await publish(container.innerHTML);
+  const placeholder = page.getByTestId('loading-placeholder');
+  try {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    expect(await placeholder.evaluate(element => getComputedStyle(element).animationName)).not.toBe('none');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    expect(await placeholder.evaluate(element => getComputedStyle(element).animationName)).toBe('none');
+    expect(await placeholder.isVisible()).toBe(true);
+    expect((await placeholder.boundingBox())!.height).toBeGreaterThan(0);
+  } finally { await page.emulateMedia({ reducedMotion: 'no-preference' }); }
+});
 
 it.each(['light', 'dark'])('keeps action variants legible with usable and ordered sizes in %s theme', async theme => {
   const { container } = render(<div>{(['primary', 'secondary', 'outline', 'ghost', 'destructive'] as const).map(variant => <Button key={variant} data-testid={variant} variant={variant}>{variant}</Button>)}

@@ -32,7 +32,7 @@ it('shows the authentic quotation, rights, limits and provenance for a supported
   expect(screen.getByText('Apenas corpus admitido de teste.')).toBeInTheDocument();
   expect(screen.getByText('5 tokens')).toBeInTheDocument();
   expect(screen.getByRole('status', { name: 'Estado do assistente' })).toHaveTextContent('Última análise: Evidência documentada.');
-  expect(screen.queryByText(/Executando busca vetorial e inferência CPU local\.\.\./)).not.toBeInTheDocument();
+  expect(screen.queryByText('A procurar uma resposta nos textos de Josefo…')).not.toBeInTheDocument();
   expect(screen.queryByText(/Nenhuma pergunta realizada/)).not.toBeInTheDocument();
   expect(screen.getByText(new Date(response.createdAt).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }))).toBeInTheDocument();
 });
@@ -99,8 +99,8 @@ it('accepts exactly 500 trimmed UTF8 bytes and exposes pending state without dup
   send(` ${'á'.repeat(250)} `);
   await waitFor(() => expect(vi.mocked(fetch).mock.calls.some(([url]) => String(url).endsWith('/ai-analyses'))).toBe(true));
   expect(input).toBeDisabled();
-  expect(screen.getByRole('status', { name: 'Estado do assistente' })).toHaveTextContent('Executando busca vetorial e inferência CPU local.');
-  expect(screen.getByText('Executando busca vetorial e inferência CPU local...')).toBeInTheDocument();
+  expect(screen.getByRole('status', { name: 'Estado do assistente' })).toHaveTextContent('A procurar uma resposta nos textos de Josefo…');
+  expect(screen.getAllByText('A procurar uma resposta nos textos de Josefo…')).toHaveLength(2);
   fireEvent.submit(input.closest('form')!);
   expect(vi.mocked(fetch).mock.calls.filter(([url]) => String(url).endsWith('/ai-analyses'))).toHaveLength(1);
   const request = vi.mocked(fetch).mock.calls.find(([url]) => String(url).endsWith('/ai-analyses'));
