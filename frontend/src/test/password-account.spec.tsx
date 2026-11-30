@@ -77,6 +77,9 @@ it('checks password confirmation locally and clears secrets when returning to si
   expect(screen.getByLabelText('Palavra-passe')).toHaveValue('');
   expect(screen.getByLabelText('Email')).toHaveValue('reader@example.test');
   expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Criar conta' }));
+  expect(screen.getByLabelText('Confirmar palavra-passe')).toHaveValue('');
+  expect(screen.getByLabelText('Palavra-passe')).toHaveValue('');
 });
 it.each([
   [409, 'Já existe uma conta'], [401, 'Email ou palavra-passe incorretos'],
@@ -117,7 +120,7 @@ it('prevents double submission and mode changes while a login is pending', async
   const response = deferred(); vi.mocked(fetch).mockReturnValueOnce(response.promise);
   direct(); fill();
   const form = screen.getByRole('form', { name: 'Entrar com email' });
-  fireEvent.submit(form); fireEvent.submit(form);
+  expect(fireEvent.submit(form)).toBe(false); fireEvent.submit(form);
   expect(fetch).toHaveBeenCalledTimes(1);
   expect(screen.getByRole('button', { name: 'Criar conta' })).toBeDisabled();
   expect(screen.getByRole('button', { name: 'Entrar com email' })).toBeDisabled();
@@ -153,4 +156,72 @@ it('ignores an exchange started before a newer session generation', async () => 
   await act(async () => { response.resolve(Response.json({ accessToken: 'old-token', tokenType: 'Bearer', expiresIn: 3600 })); });
   expect(onAccess).not.toHaveBeenCalled();
   expect(fetch).toHaveBeenCalledTimes(1);
+});
+
+it('starts with empty credentials and connects password guidance to the registration field', () => {
+  direct();
+  expect(screen.getByLabelText('Email')).toHaveValue('');
+  expect(screen.getByLabelText('Email')).toHaveAttribute('type', 'email');
+  expect(screen.getByLabelText('Palavra-passe')).toHaveValue('');
+  expect(screen.getByLabelText('Palavra-passe')).toHaveAttribute('type', 'password');
+  expect(screen.getByLabelText('Palavra-passe')).not.toHaveAttribute('aria-describedby');
+  expect(screen.getByText('Ainda não tens conta?')).toBeVisible();
+  expect(screen.queryByText(/Usa entre 15 e 128 caracteres/)).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Criar conta' }));
+  expect(screen.getByRole('form', { name: 'Criar conta' })).toBeInTheDocument();
+  expect(screen.getByText('Já tens conta?')).toBeVisible();
+  const guidance = screen.getByText('Usa entre 15 e 128 caracteres. Podes usar uma frase com espaços.');
+  expect(guidance).toBeVisible();
+  expect(screen.getByLabelText('Palavra-passe')).toHaveAccessibleDescription(guidance.textContent!);
+  expect(screen.getByLabelText('Confirmar palavra-passe')).toHaveValue('');
+  for (const label of ['Palavra-passe', 'Confirmar palavra-passe']) {
+    expect(screen.getByLabelText(label)).toBeRequired();
+    expect(screen.getByLabelText(label)).toHaveAttribute('minlength', '15');
+    expect(screen.getByLabelText(label)).toHaveAttribute('maxlength', '128');
+  }
+  fireEvent.click(screen.getByRole('button', { name: 'Entrar' }));
+  expect(screen.getByText('Ainda não tens conta?')).toBeVisible();
+  expect(screen.queryByText(/Usa entre 15 e 128 caracteres/)).not.toBeInTheDocument();
+});
+
+it('shows registration progress and clears both secrets after confirmed access', async () => {
+  const exchange = deferred(); vi.mocked(fetch).mockReturnValueOnce(exchange.promise);
+  const { onAccess } = direct();
+  fireEvent.click(screen.getByRole('button', { name: 'Criar conta' })); fill();
+  fireEvent.change(screen.getByLabelText('Confirmar palavra-passe'), { target: { value: password } });
+  fireEvent.click(screen.getByRole('button', { name: 'Criar conta e entrar' }));
+  expect(screen.getByRole('status')).toHaveTextContent('A criar a tua conta…');
+  expect(screen.getByLabelText('Email')).toBeDisabled();
+  expect(screen.getByRole('button', { name: 'Entrar' })).toBeDisabled();
+  await act(async () => { exchange.resolve(Response.json({ accessToken: 'token', tokenType: 'Bearer', expiresIn: 3600 })); });
+  expect(onAccess).toHaveBeenCalledOnce();
+  expect(screen.getByLabelText('Palavra-passe')).toHaveValue('');
+  expect(screen.getByLabelText('Confirmar palavra-passe')).toHaveValue('');
+  expect(screen.queryByRole('status')).not.toBeInTheDocument();
+});
+
+it('removes the previous error while a new login attempt is pending', async () => {
+  const exchange = deferred();
+  vi.mocked(fetch).mockResolvedValueOnce(new Response('{}', { status: 401 })).mockReturnValueOnce(exchange.promise);
+  const { onAccess } = direct(); fill();
+  fireEvent.click(screen.getByRole('button', { name: 'Entrar com email' }));
+  await screen.findByRole('alert');
+  fireEvent.click(screen.getByRole('button', { name: 'Entrar com email' }));
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  expect(screen.getByRole('status')).toHaveTextContent('A entrar na tua conta…');
+  await act(async () => { exchange.resolve(Response.json({ accessToken: 'token', tokenType: 'Bearer', expiresIn: 3600 })); });
+  expect(onAccess).toHaveBeenCalledOnce();
+});
+
+it('does not announce access after identity confirmation has been superseded', async () => {
+  const identity = deferred(), original = vi.mocked(fetch).getMockImplementation()!;
+  vi.mocked(fetch).mockImplementation(async (url, options) => String(url).endsWith('/auth/me') ? identity.promise : original(url, options));
+  const { onAccess } = direct(); fill();
+  fireEvent.click(screen.getByRole('button', { name: 'Entrar com email' }));
+  await waitFor(() => expect(screen.getByTestId('session-status')).toHaveTextContent('validating'));
+  fireEvent.click(screen.getByRole('button', { name: 'Cancel session' }));
+  await act(async () => { identity.resolve(Response.json({ ownerId: 'stale-owner' })); });
+  expect(onAccess).not.toHaveBeenCalled();
+  expect(screen.getByTestId('session-status')).toHaveTextContent('anonymous');
+  expect(screen.getByRole('button', { name: 'Entrar com email' })).toBeEnabled();
 });
