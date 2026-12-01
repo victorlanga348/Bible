@@ -8,6 +8,8 @@ Plano corretivo: admitir explicitamente45436 além da55436 histórica para o ín
 
 Compilar uma única vez usando TypeScript watch, aguardar a primeira compilação bem-sucedida antes de iniciar a API e reiniciar só após compilações posteriores completas e sem erros. Limitar a espera de arranque Docker separadamente das consultas rápidas e apresentar causas operacionais sanitizadas. Testes de regressão antes da implementação; verificar testes afetados, build/tipagem/lint/arquitetura, arranque real, estabilidade inicial, recompilação e encerramento. Sem inferência, novas dependências ou alteração de dados. Resultados e gates desta correção serão registados separadamente das provas históricas abaixo.
 
+Correção validada em dois arranques reais, incluindo índice parado:14testes launcher/107backend afetados PASS, configuração100%linhas/ramos, mutação dirigida96,92307692307692%, estática/arquitetura/readiness/leitura/recompilação/encerramento PASS. Fonte `1aac54a`, integrada e enviada na `main`; [relatório, preservação e limites](../sprints/S10/DEV_FIRST_START_REPORT.md).
+
 Plano aprovado pelo pedido de 2026-11-06: «quando eu faça a run dev tudo rode normalmente». Tarefa S10-T006, mesma branch. Implementar `npm run dev` na raiz, sem dependências novas, usando Node e as instalações existentes. O comando `frontend/npm run dev` continua disponível para trabalhar apenas na interface.
 
 Contrato antes de implementação:

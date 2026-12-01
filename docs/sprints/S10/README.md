@@ -1,6 +1,6 @@
 # S10 — Integração da aplicação
 
-Correção operacional2026-12-01/S10-T006: porta do índice reservada pelo Windows corrigida para45436 com volume preservado; compilação inicial única e reinício somente após0erros. Dois arranques reais PASS, incluindo contentor parado;14testes launcher/107backend afetados e estática/arquitetura PASS. Mutação dirigida e fecho documental em curso, sem substituir os gates globais pendentes. [Diagnóstico, plano e provas](DEV_FIRST_START_REPORT.md).
+Correção operacional2026-12-01/S10-T006: porta do índice reservada pelo Windows corrigida para45436 com volume preservado; compilação inicial única e reinício somente após0erros. Dois arranques reais PASS, incluindo contentor parado;14testes launcher/107backend afetados e estática/arquitetura PASS. Mutação dirigida96,92307692307692% e fecho documental PASS, sem substituir os gates globais pendentes. Fonte `1aac54a` integrada/enviada na `main`. [Diagnóstico, plano e provas](DEV_FIRST_START_REPORT.md).
 
 Correções solicitadas2026-11-30: os11achados da [auditoria de skills](AGY_SKILLS_AUDIT_REPORT.md) foram corrigidos e repetidos no Chrome, incluindo contraste, controlos móveis, foco, idioma, abas, formulário e contexto após recusa. [Plano](AGY_SKILLS_REMEDIATION_PLAN.md) e [provas/gates atuais](AGY_SKILLS_REMEDIATION_REPORT.md). S10-T005 permanece IN_PROGRESS para os gates globais; integração Git não equivale a encerramento do projeto. A auditoria original conserva a matriz44skills e o diagnóstico anterior.
 
