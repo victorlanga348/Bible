@@ -5,7 +5,7 @@ Inventário verificado2026-10-29, fonte normativa [SPEC S08](../sprints/S08/SPEC
 | Recurso | Identidade verificada | Conteúdo/configuração |
 |---|---|---|
 | Principal nativo | localhost:5432/bible_db/rolepostgres/PG16.14 |schemaapp/nove migrações;TimeZoneAfrica/Johannesburg |
-| Índice próprio |127.0.0.1:55436/bible_ai/rolebible_ai_owner/PG17.11/vector0.8.7 |schemaai/uma migração;TimeZoneEtc/UTC;1profile11chunks1024dimensões |
+| Índice próprio |127.0.0.1:45436/bible_ai/rolebible_ai_owner/PG17.11/vector0.8.7 |schemaai/uma migração;TimeZoneEtc/UTC;1profile11chunks1024dimensões; porta55436 histórica reservada pelo Windows em2026-12-01; mesmo volume preservado |
 | Teste próprio |127.0.0.1:55433/biblia_test/rolebiblia_test |containerbiblia-backend-postgres-test-1/PG17.11/vector0.8.7/tmpfs;fixtures exclusivas |
 | Cópia de recuperação S08 |127.0.0.1:55437/biblia_release_main_s08+biblia_release_ai_s08 |container/labels/nonce próprios/tmpfs, removido após prova;fusos dos respetivos originais |
 | API |127.0.0.1:3000 |loopback,JWT local,health/live+ready/docs/openapi.json |

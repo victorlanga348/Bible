@@ -1,5 +1,7 @@
 # S10 — Tarefas
 
+Correção operacional do arranque S10-T006 solicitada2026-12-01: [plano e provas](DEV_FIRST_START_REPORT.md), implementação/testes/arranque real PASS; mutação dirigida e fecho documental em curso na `fix/dev-first-start`. O estado DONE da linha T006 abaixo conserva o fecho histórico de2026-11-06; não certifica esta correção nem os gates globais posteriores.
+
 | ID | Tarefa | Estado | Dependência |
 |---|---|---|---|
 | S10-T001 | Comunicação same-origin e leitura real | DONE | RED/GREEN; browser/API/PG leitura;97testes/build/lint;coverage runtime100%/99,04%;mutação93,33%/auditoria/revisão |

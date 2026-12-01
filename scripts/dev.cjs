@@ -7,6 +7,41 @@ const { promisify } = require('node:util');
 const execute = promisify(execFile);
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 
+function startupFailureMessage(stage, error) {
+  let cause = '';
+  if (stage === 'ensureAiContainer' && /ports are not available|forbidden by its access permissions/.test(error.stderr ?? '')) {
+    cause = ' A porta local do índice está indisponível ou reservada pelo Windows.';
+  } else if (error.code === 'EADDRINUSE') {
+    cause = ' Uma porta da aplicação está ocupada por outro processo.';
+  } else if (error.killed) {
+    cause = ' Um comando de serviço excedeu o tempo limite.';
+  }
+  return `Arranque interrompido na etapa ${stage}.${cause} Consulta docs/operations/DEV_STARTUP.md; não alteres passwords nem bases por tentativa.`;
+}
+
+function observeCompilation(child, onRecompile, output = chunk => process.stdout.write(chunk)) {
+  return new Promise((resolve, reject) => {
+    let initial = true, pending = '';
+    child.stdout.on('data', chunk => {
+      output(chunk);
+      pending += chunk.toString();
+      const lines = pending.split('\n');
+      pending = lines.pop();
+      for (const line of lines) {
+        const result = /\bFound (\d+) errors?\. Watching for file changes\./.exec(line);
+        if (!result) continue;
+        if (initial) {
+          initial = false;
+          if (Number(result[1]) === 0) resolve();
+          else reject(new Error('Build failed'));
+        } else if (Number(result[1]) === 0) onRecompile();
+      }
+    });
+    child.once('error', reject);
+    child.once('exit', () => reject(new Error('Compiler stopped before readiness')));
+  });
+}
+
 function findDockerDesktop(env = process.env, exists = fs.existsSync) {
   const candidates = [
     env.ProgramFiles && path.join(env.ProgramFiles, 'Docker', 'Docker', 'Docker Desktop.exe'),
@@ -24,17 +59,18 @@ function assertDevelopmentConfig(config) {
   assert.ok(config.jwtSecret && config.googleClientId && config.aiHome && config.aiDatabaseUrl);
   assert.notEqual(config.port, 5173);
 }
-function assertAiContainer(container) {
+function assertAiContainer(container, port = '55436') {
+  assert.ok(['45436', '55436'].includes(port));
   assert.equal(container.Name, '/biblia-ai-index-development');
   assert.equal(container.Config.Labels['com.biblia.owner'], 'ai-assistant');
   assert.equal(container.Config.Labels['com.biblia.target'], 'development-index');
   assert.ok(container.Config.Env.includes('POSTGRES_DB=bible_ai'));
   assert.ok(container.Config.Env.includes('POSTGRES_USER=bible_ai_owner'));
-  assert.deepEqual(container.HostConfig.PortBindings, { '5432/tcp': [{ HostIp: '127.0.0.1', HostPort: '55436' }] });
+  assert.deepEqual(container.HostConfig.PortBindings, { '5432/tcp': [{ HostIp: '127.0.0.1', HostPort: port }] });
 }
 async function launchDevelopment(io) {
   try {
-    for (const stage of ['buildBackend', 'loadConfig', 'ensurePorts', 'ensurePostgres', 'ensureAiContainer', 'verifyAi', 'startBackend', 'waitForApi', 'startTypeScriptWatch', 'startFrontend', 'waitForProxy']) {
+    for (const stage of ['buildBackend', 'loadConfig', 'ensurePorts', 'ensurePostgres', 'ensureAiContainer', 'verifyAi', 'startBackend', 'waitForApi', 'startFrontend', 'waitForProxy']) {
       io.stage = stage;
       await io[stage]();
       if (stage === 'loadConfig') assertDevelopmentConfig(io.config);
@@ -46,9 +82,9 @@ async function launchDevelopment(io) {
 function createRuntime(root) {
   const backend = path.join(root, 'backend'), frontend = path.join(root, 'frontend');
   const children = new Set(), intentional = new WeakSet();
-  let stopping = false, watcher, restartTimer, api, restart = Promise.resolve();
+  let stopping = false, api, restart = Promise.resolve();
   const io = { stage: 'buildBackend' };
-  const command = (file, args) => execute(file, args, { windowsHide: true, timeout: 10000, maxBuffer: 1024 * 1024 });
+  const command = (file, args, timeout = 10000) => execute(file, args, { windowsHide: true, timeout, maxBuffer: 1024 * 1024 });
   async function stopChild(child) {
     if (child.exitCode !== null || child.signalCode !== null) return;
     intentional.add(child);
@@ -59,16 +95,16 @@ function createRuntime(root) {
     });
   }
   io.stopChildren = async () => {
-    stopping = true; clearTimeout(restartTimer); watcher?.close();
+    stopping = true;
     await Promise.all([...children].map(stopChild));
   };
-  function start(args, cwd, env = process.env, persistent = true) {
-    const child = spawn(process.execPath, args, { cwd, env, windowsHide: true, stdio: 'inherit' });
+  function start(args, cwd, env = process.env, stdio = 'inherit') {
+    const child = spawn(process.execPath, args, { cwd, env, windowsHide: true, stdio });
     children.add(child);
     child.on('error', () => { console.error('Falha ao iniciar um processo da aplicação.'); void io.stopChildren(); process.exitCode = 1; });
     child.on('exit', code => {
       children.delete(child);
-      if (persistent && !stopping && !intentional.has(child)) {
+      if (!stopping && !intentional.has(child)) {
         console.error(`Um processo da aplicação terminou (${code ?? 'sinal'}).`);
         void io.stopChildren(); process.exitCode = 1;
       }
@@ -85,8 +121,16 @@ function createRuntime(root) {
   }
   io.buildBackend = async () => {
     console.log('A compilar o backend…');
-    const child = start(['node_modules/typescript/bin/tsc', '-p', 'tsconfig.build.json'], backend, process.env, false);
-    await new Promise((resolve, reject) => { child.once('error', reject); child.once('exit', code => code === 0 ? resolve() : reject(new Error('Build failed'))); });
+    const child = start(['node_modules/typescript/bin/tsc', '-p', 'tsconfig.build.json', '--watch', '--preserveWatchOutput', '--pretty', 'false', '--locale', 'en', '--noEmitOnError'], backend, process.env, ['ignore', 'pipe', 'inherit']);
+    await observeCompilation(child, () => {
+      if (!api || stopping) return;
+      restart = restart.then(async () => {
+        if (stopping) return;
+        await stopChild(api);
+        if (!stopping) io.startBackend();
+      });
+      restart.catch(() => { console.error('Falha ao reiniciar a API após compilação.'); void io.stopChildren(); process.exitCode = 1; });
+    });
   };
   io.loadConfig = () => {
     process.chdir(backend);
@@ -127,8 +171,8 @@ function createRuntime(root) {
     }
     const { stdout } = await command('docker', ['inspect', 'biblia-ai-index-development']);
     const [container] = JSON.parse(stdout);
-    assertAiContainer(container);
-    if (!container.State.Running) await command('docker', ['start', 'biblia-ai-index-development']);
+    assertAiContainer(container, new URL(io.config.aiDatabaseUrl).port);
+    if (!container.State.Running) await command('docker', ['start', 'biblia-ai-index-development'], 120000);
   };
   io.verifyAi = async () => {
     console.log('A verificar os artefactos e o índice admitidos de IA (sem inferência)…');
@@ -146,16 +190,6 @@ function createRuntime(root) {
   };
   io.startBackend = () => { api = start(['--env-file-if-exists=.env', 'scripts/start.cjs'], backend); };
   io.waitForApi = () => waitUntil(() => healthy(`http://127.0.0.1:${io.config.port}/health/ready`), 60000);
-  io.startTypeScriptWatch = () => {
-    start(['node_modules/typescript/bin/tsc', '-p', 'tsconfig.build.json', '--watch', '--preserveWatchOutput'], backend);
-    watcher = fs.watch(path.join(backend, 'dist'), { recursive: true }, () => {
-      clearTimeout(restartTimer);
-      restartTimer = setTimeout(() => {
-        restart = restart.then(async () => { if (stopping) return; await stopChild(api); if (!stopping) io.startBackend(); });
-        restart.catch(() => { console.error('Falha ao reiniciar a API após compilação.'); void io.stopChildren(); process.exitCode = 1; });
-      }, 500);
-    });
-  };
   io.startFrontend = () => { start(['node_modules/vite/bin/vite.js'], frontend, { ...process.env, BIBLE_API_PROXY_TARGET: `http://127.0.0.1:${io.config.port}` }); };
   io.waitForProxy = () => waitUntil(() => healthy('http://127.0.0.1:5173/api/health/ready'), 60000);
   io.ready = () => console.log('\nBíblia App pronta: http://127.0.0.1:5173\nAPI, PostgreSQL, Google e IA local configurados. Login Google pessoal requer o teu consentimento.\nFrontend com HMR; backend recompila/reinicia automaticamente. Ctrl+C encerra só esta aplicação.\n');
@@ -165,9 +199,9 @@ function createRuntime(root) {
 if (require.main === module) {
   const io = createRuntime(path.resolve(__dirname, '..'));
   for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => { void io.stopChildren().then(() => { process.exitCode = 0; }); });
-  launchDevelopment(io).catch(() => {
-    console.error(`Arranque interrompido na etapa ${io.stage}. Consulta docs/operations/DEV_STARTUP.md; não alteres passwords nem bases por tentativa.`);
+  launchDevelopment(io).catch(error => {
+    console.error(startupFailureMessage(io.stage, error));
     process.exitCode = 1;
   });
 }
-module.exports = { launchDevelopment, assertDevelopmentConfig, assertAiContainer, findDockerDesktop };
+module.exports = { launchDevelopment, assertDevelopmentConfig, assertAiContainer, findDockerDesktop, observeCompilation, startupFailureMessage };

@@ -14,7 +14,7 @@ export function assertAiDevelopmentTarget(input: NodeJS.ProcessEnv): string {
     if (input.NODE_ENV !== 'development' || !input.BIBLE_AI_DATABASE_URL) throw new Error();
     const target = new URL(input.BIBLE_AI_DATABASE_URL);
     if (!['postgres:', 'postgresql:'].includes(target.protocol) || !['127.0.0.1', 'localhost', '[::1]'].includes(target.hostname)
-      || target.username !== 'bible_ai_owner' || target.pathname !== '/bible_ai' || target.port !== '55436'
+      || target.username !== 'bible_ai_owner' || target.pathname !== '/bible_ai' || !['45436', '55436'].includes(target.port)
       || target.searchParams.size !== 1 || target.searchParams.get('schema') !== 'ai' || target.hash) throw new Error();
     return input.BIBLE_AI_DATABASE_URL;
   } catch { throw new Error('Unsafe AI development database'); }

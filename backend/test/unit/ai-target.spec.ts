@@ -5,6 +5,14 @@ import { parseRuntimeConfig } from '../../src/config/runtime-config';
 describe('guarded independent AI database targets; technical URLs only', () => {
   const development = 'postgresql://bible_ai_owner:technical@127.0.0.1:55436/bible_ai?schema=ai';
   const test = 'postgresql://biblia_test:technical@127.0.0.1:55433/biblia_test?schema=app';
+  it.each(['127.0.0.1', 'localhost', '[::1]'])('accepts the Windows reservation safe port with the same development identity on %s', host => {
+    const value = development.replace('55436', '45436').replace('127.0.0.1', host);
+    expect(assertAiDevelopmentTarget({ NODE_ENV: 'development', BIBLE_AI_DATABASE_URL: value })).toBe(value);
+    expect(parseAiRuntimeSettings({ NODE_ENV: 'development', BIBLE_AI_DATABASE_URL: value })).toEqual({ aiDatabaseUrl: value });
+  });
+  it.each(['45435', '45437', '55435', '55437', '5432', ''])('still refuses an undeclared development index port %s', port => {
+    expect(() => assertAiDevelopmentTarget({ NODE_ENV: 'development', BIBLE_AI_DATABASE_URL: development.replace(':55436', port ? `:${port}` : '') })).toThrow('Unsafe AI development database');
+  });
   it.each(['127.0.0.1', 'localhost', '[::1]'])('accepts only the declared independent development identity on loopback %s', host => {
     const value = development.replace('127.0.0.1', host);
     expect(assertAiDevelopmentTarget({ NODE_ENV: 'development', BIBLE_AI_DATABASE_URL: value })).toBe(value);

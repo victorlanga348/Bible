@@ -29,7 +29,7 @@ Em instalação nova, copiar `.env.example` para `.env` e `.env.test.example` pa
 | jwtSecret | Chave local >=32bytes para JWT; sem chave as rotas privadas recusam autenticação |
 | GOOGLE_CLIENT_ID | Opcional, web client Google Identity Services; exige jwtSecret e origem localhost autorizada |
 | BIBLE_AI_HOME | Diretório absoluto privado do runtime/modelos admitidos, fora Git/OneDrive |
-| BIBLE_AI_DATABASE_URL | Índice real em127.0.0.1:55436/bible_ai?schema=ai/rolebible_ai_owner |
+| BIBLE_AI_DATABASE_URL | Índice real em127.0.0.1:45436/bible_ai?schema=ai/rolebible_ai_owner;55436 histórica também admitida, sujeita às reservas do Windows |
 
 Passwords de URL exigem codificação. DATABASE_URL é a fonte da ligação, não interpolação dos campos auxiliares POSTGRES_*. GOOGLE_CLIENT_ID agora habilita a verificação Google de S08-T008; não é chave de IA nem acesso a outras APIs Google. BIBLE_DEV_DB_PASSWORD/BIBLE_TEST_DB_PASSWORD pertencem ao Compose, não mudam passwords de volumes já criados. [Configuração e fusos dos bancos](../docs/operations/environments.md).
 

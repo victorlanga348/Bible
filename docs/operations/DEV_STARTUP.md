@@ -1,5 +1,13 @@
 # Arranque completo de desenvolvimento
 
+## Correção do primeiro arranque — 2026-12-01 / S10-T006
+
+Pedido atual: corrigir a necessidade de repetir `run dev`. Codex trabalha sozinho, na branch `fix/dev-first-start`. Diagnóstico real: `ensureAiContainer` falhou; Docker recusou publicar `127.0.0.1:55436` com erro de acesso. `netsh interface ipv4/ipv6 show excludedportrange protocol=tcp` mostrou a faixa reservada55340–55439; um socket Node confirmou `EACCES`. O contrato anterior também registava uma interrupção da API durante a recompilação inicial do watch.
+
+Plano corretivo: admitir explicitamente45436 além da55436 histórica para o índice de desenvolvimento, mantendo host local, banco/role/schema e labels. Mover a publicação local para45436, abaixo da faixa dinâmica do Windows, preservando imagem/configuração/volume; manter o contentor original parado com nome de arquivo e alterar apenas a porta da URL privada, sem imprimir credenciais. O launcher continua sem criar/remover contentores nem alterar serviços do sistema. Validar identidade e readiness reais após a mudança. Alternativa de alterar reservas/reiniciar serviços de rede do Windows foi rejeitada pelo impacto em serviços alheios.
+
+Compilar uma única vez usando TypeScript watch, aguardar a primeira compilação bem-sucedida antes de iniciar a API e reiniciar só após compilações posteriores completas e sem erros. Limitar a espera de arranque Docker separadamente das consultas rápidas e apresentar causas operacionais sanitizadas. Testes de regressão antes da implementação; verificar testes afetados, build/tipagem/lint/arquitetura, arranque real, estabilidade inicial, recompilação e encerramento. Sem inferência, novas dependências ou alteração de dados. Resultados e gates desta correção serão registados separadamente das provas históricas abaixo.
+
 Plano aprovado pelo pedido de 2026-11-06: «quando eu faça a run dev tudo rode normalmente». Tarefa S10-T006, mesma branch. Implementar `npm run dev` na raiz, sem dependências novas, usando Node e as instalações existentes. O comando `frontend/npm run dev` continua disponível para trabalhar apenas na interface.
 
 Contrato antes de implementação:
@@ -8,7 +16,7 @@ Contrato antes de implementação:
 2. Recusar portas ocupadas antes de iniciar processos. Verificar PostgreSQL real; se estiver parado, iniciar apenas o serviço Windows `postgresql-x64-16` existente. Nunca criar/resetar/migrar/importar bases automaticamente.
 3. Verificar Docker; se necessário, abrir a instalação existente do Docker Desktop oculta. Conferir nome, labels, identidade de banco e binding local do container `biblia-ai-index-development` antes de o iniciar. Nunca criar container ou parar serviços alheios.
 4. Conferir hashes dos artefactos locais e readiness do índice pelo adapter existente, sem inferência/download. Falha interrompe o arranque e indica a etapa sem expor segredos.
-5. Iniciar API, compilador TypeScript em watch e Vite dev com proxy para a porta real da API. Só anunciar pronto após readiness HTTP da API e do proxy. Backend reinicia após recompilação; frontend mantém HMR.
+5. Compilar em TypeScript watch, aguardar a primeira compilação sem erros e iniciar API e Vite dev com proxy para a porta real da API. Só anunciar pronto após readiness HTTP da API e do proxy. Backend reinicia após compilações posteriores completas e sem erros; frontend mantém HMR.
 6. `Ctrl+C` ou falha fecha somente os processos/observadores criados pelo launcher. PostgreSQL, Docker, volumes e dados permanecem disponíveis.
 
 Alternativa de dois terminais permanece válida, mas não satisfaz o novo pedido de comando único. Usar scripts nativos evita instalar um supervisor. Riscos: Docker lento, permissões do serviço Windows, porta ocupada e artefacto ausente; tratar como falha explícita, sem simular integrações. Validar sequenciamento/falhas/limpeza por testes, depois executar o launcher com os serviços reais, conferir API/proxy/leitura no browser, recompilação e encerramento dos próprios processos.
@@ -28,7 +36,7 @@ npm.cmd run dev
 
 Esperar `Bíblia App pronta`, manter o terminal aberto e abrir **http://127.0.0.1:5173**. O primeiro arranque compila/verifica artefactos; pode demorar cerca de um minuto neste PC. Não executar `npm install` na raiz: o launcher não tem dependências novas e usa as instalações existentes em backend/frontend. `Ctrl+C` encerra a aplicação; repetir o comando para reabrir.
 
-Se ocorrer `Arranque interrompido na etapa …`, comunicar apenas etapa, hora e mensagem sanitizada ao Codex. `ensurePorts`: existe outro processo na porta3000/5173; fechar somente uma instância tua conhecida ou usar a já aberta. `loadConfig`: conferir configuração privada com Codex, sem enviar `.env`. `ensurePostgres`/`ensureAiContainer`: serviço parado, permissões ou Docker indisponível; não reinstalar nem criar substitutos. `verifyAi`: artefactos/índice não correspondem ao perfil admitido; não baixar outro modelo nem reconstruir o índice por tentativa. `waitForApi`/`waitForProxy`: o serviço não confirmou readiness; não declarar a aplicação pronta.
+Se ocorrer `Arranque interrompido na etapa …`, comunicar apenas etapa, hora e mensagem sanitizada ao Codex. `ensurePorts`: existe outro processo na porta3000/5173; fechar somente uma instância tua conhecida ou usar a já aberta. `loadConfig`: conferir configuração privada com Codex, sem enviar `.env`. `ensurePostgres`/`ensureAiContainer`: serviço parado, permissões ou Docker indisponível; não reinstalar nem criar substitutos. O launcher distingue porta reservada pelo Windows e comando expirado sem imprimir diagnósticos privados. A publicação atual do índice é `127.0.0.1:45436`; `55436` mantém compatibilidade histórica, mas está reservada pelo Windows neste arranque. O comando que inicia o contentor tem até120s; as consultas Docker rápidas mantêm10s. `verifyAi`: artefactos/índice não correspondem ao perfil admitido; não baixar outro modelo nem reconstruir o índice por tentativa. `waitForApi`/`waitForProxy`: o serviço não confirmou readiness; não declarar a aplicação pronta.
 
 ## Validação real — 2026-11-06
 

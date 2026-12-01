@@ -117,7 +117,7 @@ docker start biblia-ai-index-development
 docker ps --filter "name=^/biblia-ai-index-development$" --format "{{.Names}} {{.Status}} {{.Ports}}"
 ```
 
-Resultado esperado: `biblia-ai-index-development` com estado `Up` e porta local `127.0.0.1:55436`. O Codex conferiu o nome, as labels do Bíblia App e o binding antes de o iniciar nesta entrega. O comando não cria bases de dados nem importa conteúdo. Se o container não existir ou não arrancar, comunica esse erro; não executar `docker compose down`, remover volumes ou criar um substituto. Leitura bíblica e gestão de estudos não exigem nova inferência. Não precisas de abrir Ollama, trocar modelos ou instalar serviços de IA.
+Resultado esperado: `biblia-ai-index-development` com estado `Up` e porta local `127.0.0.1:45436` (atualizada2026-12-01 porque o Windows reservou a antiga55436). O Codex conferiu nome, labels, imagem e volume preservado antes de o iniciar. O comando não cria bases de dados nem importa conteúdo. Se o container não existir ou não arrancar, comunica esse erro; não executar `docker compose down`, remover volumes ou criar um substituto. Leitura bíblica e gestão de estudos não exigem nova inferência. Não precisas de abrir Ollama, trocar modelos ou instalar serviços de IA. [Diagnóstico e correção do primeiro arranque](DEV_STARTUP.md#correção-do-primeiro-arranque--2026-12-01--s10-t006).
 
 ### Alternativa manual — Backend (Terminal 1)
 Abrir uma janela do PowerShell e executar:
