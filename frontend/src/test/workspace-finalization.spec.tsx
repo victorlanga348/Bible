@@ -201,7 +201,7 @@ it('elimina estudo somente após diálogo de confirmação e chamada DELETE ao b
   mount(<HistoryView />);
   expect(await screen.findByText('GEN 1:1')).toBeInTheDocument();
 
-  const deleteTrigger = await screen.findByRole('button', { name: 'Excluir estudo' });
+  const deleteTrigger = await screen.findByRole('button', { name: 'Eliminar estudo' });
   fireEvent.click(deleteTrigger);
 
   expect(
@@ -210,7 +210,7 @@ it('elimina estudo somente após diálogo de confirmação e chamada DELETE ao b
     )
   ).toHaveLength(0);
 
-  const confirmButton = await screen.findByRole('button', { name: 'Excluir definitivamente' });
+  const confirmButton = await screen.findByRole('button', { name: 'Eliminar definitivamente' });
   fireEvent.click(confirmButton);
   await screen.findByText('Estudo e dados associados eliminados.');
 
@@ -226,17 +226,17 @@ it('elimina estudo somente após diálogo de confirmação e chamada DELETE ao b
 it('preserva rascunho de nota em conflito 409 e oferece carregar revisão atual antes de novo CAS', async () => {
   mount(<HistoryView />);
 
-  fireEvent.click(screen.getByRole('button', { name: 'Anotações Pessoais' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Anotações' }));
   await screen.findByRole('option', { name: 'GEN 1:1 (v3)' });
   fireEvent.change(screen.getByRole('combobox'), { target: { value: studyId } });
 
-  const editTrigger = await screen.findByRole('button', { name: 'Editar Nota (CAS)' });
+  const editTrigger = await screen.findByRole('button', { name: 'Editar anotação' });
   fireEvent.click(editTrigger);
 
   const input = await screen.findByDisplayValue('Nota técnica página 1; fixture controlada.');
   fireEvent.change(input, { target: { value: 'Rascunho técnico com alterações locais.' } });
 
-  fireEvent.click(screen.getByRole('button', { name: 'Salvar Revisão' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Guardar alterações' }));
 
   await waitFor(() => {
     expect(screen.getByDisplayValue('Rascunho técnico com alterações locais.')).toBeInTheDocument();
@@ -249,7 +249,7 @@ it('preserva rascunho de nota em conflito 409 e oferece carregar revisão atual 
 it('pagina anotações por nextCursor com avançar e voltar', async () => {
   mount(<HistoryView />);
 
-  fireEvent.click(screen.getByRole('button', { name: 'Anotações Pessoais' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Anotações' }));
   await screen.findByRole('option', { name: 'GEN 1:1 (v3)' });
   fireEvent.change(screen.getByRole('combobox'), { target: { value: studyId } });
 
@@ -317,16 +317,16 @@ it('edits a note using its actual revision and deletes only after confirmation',
     }
     return original(url, options);
   });
-  mount(); fireEvent.click(screen.getByRole('button', { name: 'Anotações Pessoais' }));
+  mount(); fireEvent.click(screen.getByRole('button', { name: 'Anotações' }));
   await screen.findByRole('option', { name: 'GEN 1:1 (v3)' }); fireEvent.change(screen.getByRole('combobox'), { target: { value: studyId } });
-  fireEvent.click(await screen.findByTitle('Editar Nota (CAS)'));
+  fireEvent.click(await screen.findByTitle('Editar anotação'));
   fireEvent.change(screen.getByLabelText('Rascunho da anotação'), { target: { value: '  Nota técnica revista.  ' } });
-  fireEvent.click(screen.getByRole('button', { name: 'Salvar Revisão' })); await screen.findByText('Nota técnica revista.');
-  await screen.findByText('Revisão da anotação salva com garantia CAS.');
+  fireEvent.click(screen.getByRole('button', { name: 'Guardar alterações' })); await screen.findByText('Nota técnica revista.');
+  await screen.findByText('Anotação atualizada.');
   const patch = calls().find(call => call.options?.method === 'PATCH');
   expect(JSON.parse(String(patch?.options?.body))).toEqual({ expectedRevision: 1, content: 'Nota técnica revista.' });
   fireEvent.click(screen.getByTitle('Eliminar Nota')); expect(deleted).toBe(false);
-  fireEvent.click(await screen.findByRole('button', { name: 'Excluir Definitivamente' }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Eliminar anotação' }));
   await screen.findByText('Nenhuma anotação associada a este estudo ainda.'); expect(deleted).toBe(true);
   await screen.findByText('Anotação eliminada com sucesso.');
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
@@ -351,11 +351,11 @@ it('keeps a draft and deletion confirmation after transport failures', async () 
   const original = vi.mocked(fetch).getMockImplementation()!;
   vi.mocked(fetch).mockImplementation(async (url, options) => options?.method === 'POST' || options?.method === 'DELETE'
     ? Response.json({ error: { code: 'UNAVAILABLE', message: 'Falha técnica controlada.' } }, { status: 503 }) : original(url, options));
-  mount(); fireEvent.click(screen.getByRole('button', { name: 'Anotações Pessoais' }));
+  mount(); fireEvent.click(screen.getByRole('button', { name: 'Anotações' }));
   await screen.findByRole('option', { name: 'GEN 1:1 (v3)' }); fireEvent.change(screen.getByRole('combobox'), { target: { value: studyId } });
-  const draft = await screen.findByPlaceholderText(/Escreva uma nova anotação/); fireEvent.change(draft, { target: { value: 'Rascunho técnico persistente.' } });
+  const draft = await screen.findByPlaceholderText(/Escreve uma nova anotação/); fireEvent.change(draft, { target: { value: 'Rascunho técnico persistente.' } });
   fireEvent.click(screen.getByRole('button', { name: 'Adicionar Nota' })); await screen.findByText('Erro ao criar anotação'); expect(draft).toHaveValue('Rascunho técnico persistente.');
-  fireEvent.click(screen.getByTitle('Eliminar Nota')); fireEvent.click(await screen.findByRole('button', { name: 'Excluir Definitivamente' }));
+  fireEvent.click(screen.getByTitle('Eliminar Nota')); fireEvent.click(await screen.findByRole('button', { name: 'Eliminar anotação' }));
   await screen.findByText('Erro ao eliminar anotação'); expect(screen.getByRole('dialog')).toBeInTheDocument();
 });
 
@@ -364,15 +364,15 @@ it('allows an explicit retry when study deletion fails and avoids reporting a su
   vi.mocked(fetch).mockImplementation(async (url, options) => options?.method === 'DELETE'
     ? Response.json({ error: { code: 'UNAVAILABLE', message: 'Falha técnica controlada.' } }, { status: 503 }) : original(url, options));
   const removed = vi.fn(); mount(<HistoryView onStudyDeleted={removed} />); await screen.findByText('GEN 1:1');
-  fireEvent.click(screen.getByRole('button', { name: 'Excluir estudo' }));
-  fireEvent.click(await screen.findByRole('button', { name: 'Excluir definitivamente' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Eliminar estudo' }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Eliminar definitivamente' }));
   await screen.findByText('Não foi possível eliminar o estudo. Pode voltar a tentar.'); expect(removed).not.toHaveBeenCalled();
   expect(screen.getByRole('dialog')).toBeInTheDocument();
 });
 
 it('shows the access requirement without fetching private data for an anonymous session', async () => {
   authenticated = false; mount();
-  expect(screen.getByText('Workspace Protegido')).toBeInTheDocument();
+  expect(screen.getByText('Os teus estudos ficam guardados na conta')).toBeInTheDocument();
   expect(fetch).not.toHaveBeenCalled();
 });
 
@@ -387,17 +387,17 @@ it('reloads the actual concurrent note revision before an explicit CAS retry, ke
     }
     return original(url, options);
   });
-  mount(); fireEvent.click(screen.getByRole('button', { name: 'Anotações Pessoais' }));
+  mount(); fireEvent.click(screen.getByRole('button', { name: 'Anotações' }));
   await screen.findByRole('option', { name: 'GEN 1:1 (v3)' }); fireEvent.change(screen.getByRole('combobox'), { target: { value: studyId } });
-  fireEvent.click(await screen.findByTitle('Editar Nota (CAS)')); fireEvent.change(screen.getByLabelText('Rascunho da anotação'), { target: { value: 'Rascunho técnico a conservar.' } });
-  fireEvent.click(screen.getByRole('button', { name: 'Salvar Revisão' }));
+  fireEvent.click(await screen.findByTitle('Editar anotação')); fireEvent.change(screen.getByLabelText('Rascunho da anotação'), { target: { value: 'Rascunho técnico a conservar.' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Guardar alterações' }));
   await screen.findByRole('button', { name: 'Carregar revisão atual' });
-  expect(screen.getByRole('button', { name: 'Salvar Revisão' })).toBeDisabled();
+  expect(screen.getByRole('button', { name: 'Guardar alterações' })).toBeDisabled();
   expect(screen.queryByText(/Revisão atual r/)).not.toBeInTheDocument();
   fireEvent.click(await screen.findByRole('button', { name: 'Carregar revisão atual' }));
   await screen.findByText('Revisão atual r2: Revisão técnica concorrente.');
   expect(screen.getByLabelText('Rascunho da anotação')).toHaveValue('Rascunho técnico a conservar.');
-  fireEvent.click(screen.getByRole('button', { name: 'Salvar Revisão' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Guardar alterações' }));
   await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
   expect(calls().filter(call => call.options?.method === 'PATCH').map(call => JSON.parse(String(call.options?.body)).expectedRevision)).toEqual([1, 2]);
 });
@@ -405,22 +405,22 @@ it('does not enable a CAS retry if the conflicted note disappeared from the curr
   const original = vi.mocked(fetch).getMockImplementation()!; let disappeared = false;
   vi.mocked(fetch).mockImplementation(async (url, options) => disappeared && String(url).includes(`/${studyId}/notes`)
     ? Response.json({ items: [], nextCursor: null }) : original(url, options));
-  mount(); fireEvent.click(screen.getByRole('button', { name: 'Anotações Pessoais' }));
+  mount(); fireEvent.click(screen.getByRole('button', { name: 'Anotações' }));
   await screen.findByRole('option', { name: 'GEN 1:1 (v3)' }); fireEvent.change(screen.getByRole('combobox'), { target: { value: studyId } });
-  fireEvent.click(await screen.findByTitle('Editar Nota (CAS)')); fireEvent.click(screen.getByRole('button', { name: 'Salvar Revisão' }));
+  fireEvent.click(await screen.findByTitle('Editar anotação')); fireEvent.click(screen.getByRole('button', { name: 'Guardar alterações' }));
   const reload = await screen.findByRole('button', { name: 'Carregar revisão atual' }); disappeared = true; fireEvent.click(reload);
   await screen.findByText('A anotação não está nesta página ou foi eliminada. Consulte as anotações antes de voltar a editar.');
-  expect(screen.getByRole('button', { name: 'Salvar Revisão' })).toBeDisabled();
+  expect(screen.getByRole('button', { name: 'Guardar alterações' })).toBeDisabled();
 });
 
 it('cancels and dismisses destructive dialogs without sending writes', async () => {
   mount(); await screen.findByText('GEN 1:1');
-  fireEvent.click(screen.getByRole('button', { name: 'Excluir estudo' })); fireEvent.click(await screen.findByRole('button', { name: 'Cancelar' }));
-  fireEvent.click(screen.getByRole('button', { name: 'Excluir estudo' })); fireEvent.click(await screen.findByRole('button', { name: 'Fechar' }));
-  fireEvent.click(screen.getByRole('button', { name: 'Anotações Pessoais' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Eliminar estudo' })); fireEvent.click(await screen.findByRole('button', { name: 'Cancelar' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Eliminar estudo' })); fireEvent.click(await screen.findByRole('button', { name: 'Fechar' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Anotações' }));
   await screen.findByRole('option', { name: 'GEN 1:1 (v3)' }); fireEvent.change(screen.getByRole('combobox'), { target: { value: studyId } });
-  fireEvent.click(await screen.findByTitle('Editar Nota (CAS)')); fireEvent.click(await screen.findByRole('button', { name: 'Cancelar' }));
-  fireEvent.click(screen.getByTitle('Editar Nota (CAS)')); fireEvent.click(await screen.findByRole('button', { name: 'Fechar' }));
+  fireEvent.click(await screen.findByTitle('Editar anotação')); fireEvent.click(await screen.findByRole('button', { name: 'Cancelar' }));
+  fireEvent.click(screen.getByTitle('Editar anotação')); fireEvent.click(await screen.findByRole('button', { name: 'Fechar' }));
   fireEvent.click(screen.getByTitle('Eliminar Nota')); fireEvent.click(await screen.findByRole('button', { name: 'Cancelar' }));
   fireEvent.click(screen.getByTitle('Eliminar Nota')); fireEvent.click(await screen.findByRole('button', { name: 'Fechar' }));
   expect(calls().some(call => ['DELETE', 'PATCH', 'POST'].includes(call.options?.method ?? 'GET'))).toBe(false);
@@ -430,7 +430,7 @@ it('offers explicit retries for failed note and favorite lists', async () => {
   const original = vi.mocked(fetch).getMockImplementation()!; let failedNotes = true, failedFavorites = false;
   vi.mocked(fetch).mockImplementation(async (url, options) => (String(url).includes('/notes') && failedNotes) || (String(url).includes('/workspace/favorites') && failedFavorites)
     ? Response.json({ error: { code: 'UNAVAILABLE', message: 'Falha de consulta técnica.' } }, { status: 503 }) : original(url, options));
-  mount(); fireEvent.click(screen.getByRole('button', { name: 'Anotações Pessoais' }));
+  mount(); fireEvent.click(screen.getByRole('button', { name: 'Anotações' }));
   await screen.findByRole('option', { name: 'GEN 1:1 (v3)' }); fireEvent.change(screen.getByRole('combobox'), { target: { value: studyId } });
   const reloadNotes = await screen.findByRole('button', { name: 'Tentar novamente' }); failedNotes = false; fireEvent.click(reloadNotes);
   await screen.findByText('Nota técnica página 1; fixture controlada.');
@@ -452,7 +452,7 @@ it('removes the selected version from the favorites view and returns to the stud
   fireEvent.click(await screen.findByRole('button', { name: 'Remover' }));
   await screen.findByText('Removido dos favoritos.');
   await waitFor(() => expect(screen.queryByRole('button', { name: 'Remover' })).not.toBeInTheDocument()); expect(removed).toBe(true);
-  fireEvent.click(screen.getByRole('button', { name: /Estudos Recentes/i })); await screen.findByRole('button', { name: 'Excluir estudo' });
+  fireEvent.click(screen.getByRole('button', { name: /Estudos/i })); await screen.findByRole('button', { name: 'Eliminar estudo' });
 });
 it('keeps ordinary note write failures separate from CAS conflicts and permits an explicit retry', async () => {
   const original = vi.mocked(fetch).getMockImplementation()!;
@@ -461,12 +461,12 @@ it('keeps ordinary note write failures separate from CAS conflicts and permits a
     if (new URL(String(url)).pathname.endsWith('/notes')) return Response.json({ items: [noteFixture()], nextCursor: null });
     return original(url, options);
   });
-  mount(); fireEvent.click(screen.getByRole('button', { name: 'Anotações Pessoais' }));
+  mount(); fireEvent.click(screen.getByRole('button', { name: 'Anotações' }));
   await screen.findByRole('option', { name: 'GEN 1:1 (v3)' });
   fireEvent.change(screen.getByRole('combobox'), { target: { value: studyId } });
-  fireEvent.click(await screen.findByTitle('Editar Nota (CAS)'));
-  fireEvent.click(screen.getByRole('button', { name: 'Salvar Revisão' }));
+  fireEvent.click(await screen.findByTitle('Editar anotação'));
+  fireEvent.click(screen.getByRole('button', { name: 'Guardar alterações' }));
   await screen.findByText('Servidor de anotações indisponível.');
   expect(screen.queryByRole('button', { name: 'Carregar revisão atual' })).not.toBeInTheDocument();
-  expect(screen.getByRole('button', { name: 'Salvar Revisão' })).toBeEnabled();
+  expect(screen.getByRole('button', { name: 'Guardar alterações' })).toBeEnabled();
 });

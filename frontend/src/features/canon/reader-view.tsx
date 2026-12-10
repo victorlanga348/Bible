@@ -3,7 +3,7 @@ import { useBooks, usePassage, useResolvedReference } from '../../shared/api/hoo
 import type { ResolvedReferenceDto } from '../../shared/api/contracts';
 import { VerseSkeleton } from '../../shared/ui/skeleton';
 import { Button } from '../../shared/ui/button';
-import { ChevronLeft, ChevronRight, BookOpen, Sparkles, Copy, Check, Info } from 'lucide-react';
+import { ChevronLeft, ChevronRight, BookOpen, Copy, Check, Info } from 'lucide-react';
 import { useToast } from '../../shared/ui/toast';
 import { ReferenceSearch } from './reference-search';
 import { ReadingPreferences, type FontSizeOption, type ReaderWidthOption } from './reading-preferences';
@@ -37,13 +37,14 @@ function ReaderContent({
   const { toast } = useToast();
 
   // Carrega catálogo canônico real
-  const { data: books = [], isLoading: loadingBooks, error: booksError } = useBooks('porbr2018');
+  const { data: books = [], isLoading: loadingBooks, error: booksError, refetch: reloadBooks } = useBooks('porbr2018');
 
   // Carrega versículos do capítulo selecionado
   const {
     data: passage,
     isLoading: loadingPassage,
     error: passageError,
+    refetch: reloadPassage,
   } = usePassage('porbr2018', selectedBook, selectedChapter);
 
   // Divisão canônica: Antigo Testamento (1-39) e Novo Testamento (40-66)
@@ -71,7 +72,7 @@ function ReaderContent({
     const citation = `${currentBookObj?.name} ${selectedChapter}:${selectedVerses.join(',')}\n${selectedTexts}\n(Bíblia Livre — porbr2018)`;
     navigator.clipboard.writeText(citation).then(() => {
       setCopied(true);
-      toast('Versículos copiados com atribuição canônica.');
+      toast('Versículos copiados com a referência.');
       setTimeout(() => setCopied(false), 2000);
     });
   };
@@ -120,20 +121,20 @@ function ReaderContent({
             className="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] px-[0.75rem] py-[0.4rem] text-[0.875rem] font-ui font-medium text-[var(--foreground)] cursor-pointer"
           >
             {loadingBooks ? (
-              <option>Carregando livros...</option>
+              <option>A carregar livros…</option>
             ) : (
               <>
                 <optgroup label="Antigo Testamento">
                   {oldTestament.map((b) => (
                     <option key={b.code} value={b.code}>
-                      {b.name} ({b.code})
+                      {b.name}
                     </option>
                   ))}
                 </optgroup>
                 <optgroup label="Novo Testamento">
                   {newTestament.map((b) => (
                     <option key={b.code} value={b.code}>
-                      {b.name} ({b.code})
+                      {b.name}
                     </option>
                   ))}
                 </optgroup>
@@ -204,7 +205,7 @@ function ReaderContent({
       {/* 2. Barra de Preferências de Leitura */}
       <div className="flex flex-wrap items-center justify-between gap-[0.5rem] py-[0.75rem] border-b border-[var(--border)]">
         <span className="text-[0.75rem] text-[var(--foreground-muted)] font-ui">
-          Bíblia Livre (BLIVRE) · porbr2018 · Cânone de 66 Livros
+          Bíblia Livre · 2018
         </span>
 
         {onToggleFocusMode && (
@@ -221,7 +222,7 @@ function ReaderContent({
 
       {/* 3. Barra de Ações ao Selecionar Versículos */}
       {selectedVerses.length > 0 && (
-        <div className="my-[1rem] p-[0.75rem] rounded-[var(--radius-md)] bg-[var(--surface-muted)] border border-[var(--border)] flex items-center justify-between gap-[0.5rem] animate-in fade-in-50">
+        <div className="my-[1rem] p-[0.75rem] rounded-[var(--radius-md)] bg-[var(--surface-muted)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-[0.5rem]">
           <span className="text-[0.8rem] font-medium text-[var(--foreground)] font-ui">
             {selectedVerses.length} {selectedVerses.length === 1 ? 'versículo selecionado' : 'versículos selecionados'}
           </span>
@@ -241,8 +242,8 @@ function ReaderContent({
                   onSelectPassageForStudy(refStr);
                 }}
               >
-                <Sparkles className="w-[0.9rem] h-[0.9rem]" />
-                Estudar Passagem
+                <BookOpen className="w-[0.9rem] h-[0.9rem]" />
+                Estudar passagem
               </Button>
             )}
           </div>
@@ -258,14 +259,15 @@ function ReaderContent({
             ))}
           </div>
         ) : passageError || booksError ? (
-          <div className="p-[1.5rem] rounded-[var(--radius-md)] border border-rose-900/30 bg-rose-950/10 text-rose-300 space-y-[0.5rem]">
+          <div role="alert" className="p-[1.5rem] rounded-[var(--radius-md)] border border-[var(--danger-border)] bg-[var(--danger-bg)] text-[var(--danger-foreground)] space-y-[0.75rem]">
             <div className="font-semibold text-[0.95rem] flex items-center gap-[0.5rem]">
               <Info className="w-[1.125rem] h-[1.125rem]" />
-              Erro ao Carregar o Texto Bíblico
+              Não foi possível carregar a passagem
             </div>
             <p className="text-[0.85rem] leading-relaxed">
-              {passageError instanceof Error ? passageError.message : 'Verifique se o backend NestJS está em execução na porta 3000.'}
+              Verifica a ligação e tenta novamente.
             </p>
+            <Button variant="outline" size="sm" onClick={() => { void reloadBooks(); void reloadPassage(); }}>Tentar carregar passagem</Button>
           </div>
         ) : passage ? (
           <article className="space-y-[1.5rem]">
@@ -284,15 +286,15 @@ function ReaderContent({
               {passage.verses.map((v) => {
                 const isSelected = selectedVerses.includes(v.number);
                 return (
-                  <p
+                  <button
+                    type="button"
                     key={v.number}
-                    role="button"
                     tabIndex={0}
                     aria-label={`Versículo ${v.number}. ${v.text}`}
                     aria-pressed={isSelected}
                     onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggleVerseSelection(v.number); } }}
                     onClick={() => toggleVerseSelection(v.number)}
-                    className={`group relative rounded-[var(--radius-sm)] p-[0.35rem] transition-colors cursor-pointer select-text ${
+                    className={`group block w-full text-left relative rounded-[var(--radius-sm)] p-[0.35rem] transition-colors cursor-pointer select-text ${
                       isSelected
                         ? 'bg-[var(--highlight)] text-[var(--foreground)] font-medium shadow-xs'
                         : 'hover:bg-[var(--surface-muted)]/50'
@@ -302,7 +304,7 @@ function ReaderContent({
                       {v.number}
                     </sup>
                     <span>{v.text}</span>
-                  </p>
+                  </button>
                 );
               })}
             </div>

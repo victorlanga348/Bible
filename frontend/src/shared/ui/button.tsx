@@ -21,10 +21,10 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     };
 
     const sizes = {
-      sm: 'text-[0.8rem] px-[0.75rem] py-[0.35rem] gap-[0.35rem]',
-      md: 'text-[0.875rem] px-[1rem] py-[0.5rem] gap-[0.5rem]',
-      lg: 'text-[1rem] px-[1.25rem] py-[0.65rem] gap-[0.65rem]',
-      icon: 'w-[2.25rem] h-[2.25rem] p-0 flex items-center justify-center',
+      sm: 'min-h-[2.75rem] text-[0.875rem] px-[0.75rem] py-[0.35rem] gap-[0.35rem]',
+      md: 'min-h-[3rem] text-[0.875rem] px-[1rem] py-[0.5rem] gap-[0.5rem]',
+      lg: 'min-h-[3.25rem] text-[1rem] px-[1.25rem] py-[0.65rem] gap-[0.65rem]',
+      icon: 'min-w-[2.75rem] min-h-[2.75rem] w-[2.75rem] h-[2.75rem] p-0 flex items-center justify-center',
     };
 
     return (

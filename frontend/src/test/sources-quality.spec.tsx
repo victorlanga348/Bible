@@ -20,14 +20,30 @@ beforeEach(() => {
   }));
 });
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+it('keeps provenance available without competing with excerpt reading', async () => {
+  render(<SourcesView />);
+  const filter = await screen.findByRole('textbox', { name: 'Pesquisar nos trechos' });
+  expect(filter).toBeInTheDocument();
+  const rights = await screen.findByText(source.rightsStatement);
+  expect(rights).not.toBeVisible();
+  fireEvent.click(screen.getByText('Direitos e origem'));
+  expect(rights).toBeVisible();
+  const excerpt = await screen.findByRole('button', { name: `Ler trecho ${excerpts[0].locator}` });
+  expect(excerpt).not.toHaveTextContent('SHA');
+  fireEvent.click(excerpt);
+  const hash = within(screen.getByRole('dialog')).getByText(excerpts[0].textSha256);
+  expect(hash).not.toBeVisible();
+  fireEvent.click(screen.getByText('Verificação do texto'));
+  expect(hash).toBeVisible();
+});
 it('shows authentic provenance and opens the excerpt for keyboard readers', async () => {
   render(<SourcesView />);
   await screen.findByText(source.rightsStatement);
   expect(screen.getByText('Obra Histórica')).toBeInTheDocument();
   expect(screen.getByText(source.author).closest('p')).toHaveTextContent(`Autor: ${source.author}`);
   expect(screen.getByText(`SHA-256: ${source.snapshotSha256.substring(0, 16)}...`)).toBeInTheDocument();
-  expect(await screen.findByText(`SHA: ${excerpts[0].textSha256.substring(0, 10)}...`)).toBeInTheDocument();
-  expect(screen.getByRole('link', { name: 'Fonte Original' })).toHaveAttribute('href', source.originUrl);
+  fireEvent.click(screen.getByText('Direitos e origem'));
+  expect(screen.getByRole('link', { name: 'Fonte original' })).toHaveAttribute('href', source.originUrl);
   const button = await screen.findByRole('button', { name: `Ler trecho ${excerpts[0].locator}` });
   fireEvent.click(button); const dialog = await screen.findByRole('dialog');
   expect(within(dialog).getByText(excerpts[0].textSha256)).toBeInTheDocument();
@@ -50,7 +66,7 @@ it('does not claim an empty catalogue or request an absent source while the cata
   const original = vi.mocked(fetch).getMockImplementation()!;
   vi.mocked(fetch).mockImplementation((url, options) => new URL(String(url)).pathname === '/api/sources' ? new Promise<Response>(resolve => { finish = resolve; }) : original(url, options));
   render(<SourcesView />); await waitFor(() => expect(finish).toBeDefined());
-  expect(screen.queryByText('Nenhuma fonte histórica cadastrada no banco.')).not.toBeInTheDocument();
+  expect(screen.queryByText('Ainda não há fontes históricas disponíveis.')).not.toBeInTheDocument();
   expect(vi.mocked(fetch).mock.calls).toHaveLength(1);
   await act(async () => finish(Response.json({ sources: [source] })));
   await screen.findByRole('combobox', { name: 'Fonte histórica' });
@@ -111,7 +127,7 @@ it('distinguishes a transport failure from an empty search and lets the reader r
 it('shows catalogue errors and genuinely empty catalogues honestly', async () => {
   failCatalogue = true; const view = render(<SourcesView />); await screen.findByText('Catálogo indisponível.');
   view.unmount(); failCatalogue = false; empty = true; render(<SourcesView />);
-  await screen.findByText('Nenhuma fonte histórica cadastrada no banco.');
+  await screen.findByText('Ainda não há fontes históricas disponíveis.');
 });
 it('uses the catalogue error fallback when the dependency provides no message', async () => {
   vi.spyOn(api, 'sources').mockRejectedValue(new Error(''));

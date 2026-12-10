@@ -13,7 +13,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
     const inputId = id ?? generatedId;
     const errorId = `${inputId}-error`;
     return (
-      <div className="relative w-full">
+      <div className="relative min-w-0 w-full">
         {icon && (
           <div className="absolute left-[0.75rem] top-[50%] -translate-y-1/2 text-[var(--foreground-muted)] pointer-events-none">
             <Search className="w-[1rem] h-[1rem]" />

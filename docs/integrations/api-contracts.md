@@ -49,3 +49,11 @@ Escolher formato de publicação do contrato e estratégia de versionamento na t
 Aplicação NestJS inicializada para testes HTTP; repositórios e Prisma reais quando a operação persiste.
 Testes de contrato devem verificar consumidor e implementação. Alteração exige análise de impacto bidirecional sobre specs, frontend, modelo e testes.
 Não produzir exemplos JSON com campos presumidos para preencher esta lacuna.
+
+## S10-T012 — Conversa bíblica geral
+
+Contrato implementado: `POST /assistant/questions`, privado por Bearer, independente de estudo. Body estrito `{question, history?, study?}`; pergunta de1–2000bytesUTF-8 após trim, até4pares anteriores `{question,text}` com limites2000/12000bytes e anexo opcional `{id,version}`. A identidade vem apenas da sessão. O servidor lê a versão exata do estudo do seu proprietário antes de contactar o fornecedor; outro proprietário/versão inexistente devolve404. O anexo não limita a conversa ao livro ou trecho anexado e não altera o documento guardado.
+
+Resposta201: `{question,text,references,warnings,modelId,promptVersion,study?}`. Cada referência contém `{bookCode,chapter,verse,text}`, recuperada na Bíblia Livre/porbr2018 pelo cânone local; o texto canónico preserva os bytes de conteúdo, incluindo espaços finais. Uma referência não encontrada é omitida com aviso, não apresentada como citação confirmada. Erros reais de infraestrutura não são convertidos em ausência de evidência. A interface conserva toda a conversa desta sessão, mas envia apenas os últimos4pares; não há nova persistência nem migração.
+
+Erros:400entrada/capacidade,401sessão,404anexo indisponível,429limite gratuito e503configuração/fornecedor indisponível. Ocupação do fornecedor usa a classificação existente `STUDY_PROVIDER_BUSY`; espera válida até86400s pode produzir `Retry-After`. Mensagens são fixas e sanitizadas. Fechar a ligação cancela a chamada externa; o cliente conserva o rascunho e não repete automaticamente. Mesmo modelo gratuito, preços máximos0 e sem fallback pago. A rota de estudo T011 e a investigação histórica de Josefo mantêm os contratos anteriores. [Spec/plano completo](../sprints/S10/T012_BIBLICAL_CHAT_SPEC.md), [página e histórico visual](../sprints/S10/T012_ASSISTANT_PAGE.md).

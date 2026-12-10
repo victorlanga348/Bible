@@ -38,7 +38,7 @@ export const DialogContent = React.forwardRef<
       {...props}
     >
       {children}
-      <DialogPrimitive.Close className="absolute right-[1rem] top-[1rem] rounded-[var(--radius-sm)] p-[0.25rem] text-[var(--foreground-muted)] transition-opacity hover:text-[var(--foreground)] hover:bg-[var(--surface-muted)] cursor-pointer">
+      <DialogPrimitive.Close className="absolute right-[0.5rem] top-[0.5rem] flex min-w-[2.75rem] min-h-[2.75rem] items-center justify-center rounded-[var(--radius-sm)] text-[var(--foreground-muted)] transition-opacity hover:text-[var(--foreground)] hover:bg-[var(--surface-muted)] cursor-pointer">
         <X className="w-[1.125rem] h-[1.125rem]" />
         <span className="sr-only">Fechar</span>
       </DialogPrimitive.Close>
@@ -52,7 +52,7 @@ export const DialogHeader = ({
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
-    className={cn('flex flex-col space-y-[0.35rem] text-left', className)}
+    className={cn('flex flex-col space-y-[0.35rem] text-left pr-[1.5rem]', className)}
     {...props}
   />
 );

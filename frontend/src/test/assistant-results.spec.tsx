@@ -45,24 +45,24 @@ it('distinguishes a restricted source from insufficient evidence without showing
   expect(screen.getByRole('status', { name: 'Estado do assistente' })).toHaveTextContent('Última análise: Fonte restrita.');
 });
 it('retains the question on technical failure and allows a successful retry', async () => {
-  failing = true; mount(); send(); await screen.findByText('Erro no assistente de IA');
+  failing = true; mount(); send(); await screen.findByText('Não foi possível concluir a pesquisa');
   expect(screen.getByLabelText('Pergunta investigativa')).toHaveValue('Technical question');
   failing = false; send(); await screen.findByText('Análise de IA concluída.');
   expect(screen.getByLabelText('Pergunta investigativa')).toHaveValue('');
 });
 it('rejects over-limit UTF8 input locally and guides unauthenticated users', async () => {
   mount(); send('á'.repeat(251)); await screen.findByText('Pergunta muito longa');
-  expect(screen.getByText('O limite máximo é de 500 bytes UTF-8. A pergunta atual possui 502 bytes.')).toBeInTheDocument();
+  expect(screen.getByText('A pergunta é demasiado longa. Encurta o texto para pesquisar.')).toBeInTheDocument();
   expect(vi.mocked(fetch).mock.calls.some(([url]) => String(url).endsWith('/ai-analyses'))).toBe(false);
   cleanup(); authenticated = false; mount(); send(); await screen.findByText('Autenticação necessária');
   expect(screen.getByText('Entra na tua conta para usar o assistente com os teus estudos.')).toBeInTheDocument();
   fireEvent.click(screen.getByRole('tab', { name: 'Anotações' }));
-  expect(screen.getByText(/Entre na conta e abra um estudo/)).toBeInTheDocument();
+  expect(screen.getByText(/Entra na tua conta e abre um estudo/)).toBeInTheDocument();
 });
 it('requires a study and supports tab keyboard navigation', async () => {
   mount(''); send(); await screen.findByText('Nenhum estudo ativo');
-  expect(screen.getByText('Selecione ou gere um estudo primeiro para vincular a pergunta da IA.')).toBeInTheDocument();
-  const assistant = screen.getByRole('tab', { name: 'Assistente IA' }); assistant.focus();
+  expect(screen.getByText('Abre ou cria um estudo antes de perguntar sobre as fontes.')).toBeInTheDocument();
+  const assistant = screen.getByRole('tab', { name: 'Investigar' }); assistant.focus();
   fireEvent.keyDown(assistant, { key: 'ArrowRight' }); expect(screen.getByRole('tab', { name: 'Anotações' })).toHaveAttribute('aria-selected', 'true');
   expect(screen.getByRole('tab', { name: 'Anotações' })).toHaveFocus();
   fireEvent.keyDown(document.activeElement!, { key: 'End' }); expect(screen.getByRole('tab', { name: 'Referências' })).toHaveAttribute('aria-selected', 'true');
@@ -108,5 +108,5 @@ it('accepts exactly 500 trimmed UTF8 bytes and exposes pending state without dup
   await act(async () => finish(Response.json(response)));
   await screen.findByText('Análise de IA concluída.');
   expect(input).toHaveValue(''); expect(input).toBeEnabled();
-  expect(screen.queryByRole('button', { name: 'Cancelar inferência' })).not.toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'Cancelar pesquisa' })).not.toBeInTheDocument();
 });

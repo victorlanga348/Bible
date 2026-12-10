@@ -40,9 +40,9 @@ it.each([
   render(<QueryClientProvider client={client}><ToastProvider><StudyView initialReference="JON" activeStudyId={study.id} activeStudyVersion={1} onStudyChange={changed} /></ToastProvider></QueryClientProvider>);
   await screen.findByText('Jonas — livro completo');
   expect(screen.getByLabelText('Referência do estudo')).toHaveValue('JON');
-  fireEvent.click(screen.getByRole('button', { name: operation === 'revision' ? 'Criar nova versão' : 'Gerar Estudo' }));
+  fireEvent.click(screen.getByRole('button', { name: operation === 'revision' ? 'Criar nova versão' : 'Criar estudo' }));
   await waitFor(() => expect(writes).toHaveLength(1));
-  fireEvent.click(screen.getByRole('button', { name: 'Gerar Estudo' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Criar estudo' }));
   if (operation === 'revision') {
     expect(writes).toEqual([{ path: `/api/studies/${study.id}/versions`, body: { expectedVersion: 1, guided: true } }]);
   } else {

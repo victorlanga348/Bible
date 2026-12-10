@@ -9,11 +9,11 @@ test.afterAll(async () => { await api?.close(); });
 test('keeps contextual inputs, actions and tabs within the available viewport', async ({ page }, info) => {
   await page.goto('/');
   const mobile = info.project.name === 'Mobile Chrome';
-  if (mobile) await page.getByRole('button', { name: 'Abrir Painel Contextual de IA' }).click();
+  if (mobile) await page.getByRole('button', { name: 'Abrir ferramentas do estudo' }).click();
   const panel = mobile ? page.getByRole('dialog') : page.getByRole('complementary'); await expect(panel).toBeVisible();
   const size = await panel.evaluate(element => ({ width: element.clientWidth, content: element.scrollWidth }));
   expect(size.content).toBeLessThanOrEqual(size.width + 1);
-  for (const name of ['Assistente IA', 'Anotações', 'Referências']) {
+  for (const name of ['Investigar', 'Anotações', 'Referências']) {
     const bounds = await panel.getByRole('tab', { name, exact: true }).boundingBox();
     expect(bounds).toBeTruthy(); expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(page.viewportSize()!.width);
   }
@@ -24,7 +24,7 @@ test('keeps contextual inputs, actions and tabs within the available viewport', 
 test('selects the actual admitted source and reads its provenance through the native API', async ({ page }, info) => {
   await page.goto('/');
   if (info.project.name === 'Mobile Chrome') await page.getByRole('button', { name: 'Abrir Menu' }).click();
-  await page.getByRole('button', { name: 'Fontes Históricas', exact: true }).click();
+  await page.getByRole('button', { name: 'Fontes históricas', exact: true }).click();
   const response = await page.request.get('/api/sources'); expect(response.status()).toBe(200);
   const { sources } = await response.json() as { sources: { id: string; title: string; rightsStatement: string }[] };
   expect(sources.length).toBeGreaterThan(0);
@@ -48,7 +48,7 @@ test('selects the actual admitted source and reads its provenance through the na
 });
 test('keeps the contextual drawer reachable at an intermediate tablet width', async ({ page }, info) => {
   await page.setViewportSize({ width: 900, height: 900 }); await page.goto('/');
-  await page.getByRole('button', { name: 'Abrir Painel Contextual de IA' }).click();
+  await page.getByRole('button', { name: 'Abrir ferramentas do estudo' }).click();
   const dialog = page.getByRole('dialog'); await expect(dialog).toBeVisible();
   await expect(dialog.getByRole('tab', { name: 'Anotações' })).toBeVisible();
   const bounds = await dialog.boundingBox(); expect(bounds!.x).toBeGreaterThanOrEqual(0); expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(900);

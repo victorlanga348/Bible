@@ -15,5 +15,7 @@ Correção operacional do arranque S10-T006 solicitada2026-12-01: [plano e prova
 | S10-T009 | Estudo estruturado de livro inteiro | READY | Funcionalidade66livros confirmada; mutação final pendente; prioridade posterior T010; agy interrompida por ordem do utilizador |
 | S10-T010 | Autoria correta e documentada nos66livros | READY | Implementação e provas funcionais PASS; mutação final PENDING sem fecho técnico; prioridade posterior T011, Codex sem agy |
 | S10-T011 | Perguntas funcionais no assistente de estudo | READY | Retoma de aceitação global T005; pergunta real NUM36:13 PASS/custo0 em2026-11-30; Campo visível para passagem/livro; API e IA real gratuitas verificadas; perguntas por estudo/versão na sessão; T011_STUDY_QUESTIONS_SPEC/T011_TEST_REPORT; investigação de outras páginas cancelada |
+| S10-T012 | Conversa bíblica geral e página própria do assistente | READY | Implementação e pendências preservadas; prioridade expressa T013 em2026-12-02. [Contrato](T012_BIBLICAL_CHAT_SPEC.md), [extensão da página](T012_ASSISTANT_PAGE.md); sem fecho presumido dos gates |
+| S10-T013 | Rever e refinar todo o frontend | IN_PROGRESS | Utilizador libertou memória e autorizou retoma; dois casos do seletor corrigidos com RED2FAIL→GREEN8PASS. Revisão agy e correções principais aplicadas; [provas e pendências](T013_FRONTEND_REFINEMENT.md). Gates finais em validação serial, sem DONE presumido |
 
 Uma tarefa de cada vez. Priorizar integração existente antes de alterar IA. Falha de infraestrutura não é RED e nenhuma ausência de prova se torna PASS.

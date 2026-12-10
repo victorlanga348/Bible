@@ -6,8 +6,9 @@ import type { InstalledRuntimeProfile } from '../modules/ai-assistant/infrastruc
 import { lstat, readFile } from 'node:fs/promises';
 import { isAbsolute, join } from 'node:path';
 import { FreeStudyReading } from './free-study-reading';
+import { BIBLE_CHAT, type BibleChatPort } from '../modules/ai-assistant/application/bible-chat-ports';
 
-export function configuredStudyReading(home?: string, send: typeof fetch = fetch): StudyReadingPort & StudyQuestionsPort {
+export function configuredStudyReading(home?: string, send: typeof fetch = fetch): StudyReadingPort & StudyQuestionsPort & BibleChatPort {
   let configured: { key: string; reader: FreeStudyReading } | undefined;
   async function reader(): Promise<FreeStudyReading> {
     if (!home || !isAbsolute(home)) throw new StudyGenerationSetupError();
@@ -21,7 +22,7 @@ export function configuredStudyReading(home?: string, send: typeof fetch = fetch
     if (!configured || configured.key !== key) configured = { key, reader: new FreeStudyReading(key, send) };
     return configured.reader;
   }
-  return { generate: async canon => (await reader()).generate(canon), generateBook: async canon => (await reader()).generateBook(canon), answer: async (context, question) => (await reader()).answer(context, question) };
+  return { generate: async canon => (await reader()).generate(canon), generateBook: async canon => (await reader()).generateBook(canon), answer: async (context, question) => (await reader()).answer(context, question), answerBible: async (context, signal) => (await reader()).answerBible(context, signal) };
 }
 
 export function studyReadingProfile(base: InstalledRuntimeProfile): InstalledRuntimeProfile {
@@ -34,6 +35,6 @@ export function studyReadingProfile(base: InstalledRuntimeProfile): InstalledRun
 @Module({})
 export class StudyReadingModule {
   static register(config: RuntimeConfig): DynamicModule {
-    return { module: StudyReadingModule, providers: [{ provide: STUDY_READING, useFactory: () => configuredStudyReading(config.aiHome) }, { provide: STUDY_QUESTIONS, useExisting: STUDY_READING }], exports: [STUDY_READING, STUDY_QUESTIONS] };
+    return { module: StudyReadingModule, providers: [{ provide: STUDY_READING, useFactory: () => configuredStudyReading(config.aiHome) }, { provide: STUDY_QUESTIONS, useExisting: STUDY_READING }, { provide: BIBLE_CHAT, useExisting: STUDY_READING }], exports: [STUDY_READING, STUDY_QUESTIONS, BIBLE_CHAT] };
   }
 }

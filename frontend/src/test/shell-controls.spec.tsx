@@ -39,9 +39,9 @@ it('reopens contextual tools on desktop after closing the mobile drawer', () => 
   fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Fechar' }));
   act(() => { media.matches = false; media.dispatchEvent(Object.assign(new Event('change'), { matches: false })); });
   expect(screen.queryByText('Preserved study tools')).not.toBeInTheDocument();
-  fireEvent.click(screen.getByRole('button', { name: 'Reabrir assistente e anotações' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Abrir ferramentas do estudo' }));
   expect(screen.getByText('Preserved study tools')).toBeInTheDocument();
-  expect(screen.queryByRole('button', { name: 'Reabrir assistente e anotações' })).not.toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'Abrir ferramentas do estudo' })).not.toBeInTheDocument();
 });
 it('requires account controls to live outside the private application generation', () => {
   expect(() => render(<ThemeProvider><SessionProvider><AppShell activeTab="reader" onTabChange={() => {}}>Public</AppShell></SessionProvider></ThemeProvider>))
@@ -57,7 +57,7 @@ it('supports desktop/mobile navigation, account entry and both theme states', ()
   expect(screen.getByText('Modo Escuro')).toBeInTheDocument();
   expect(document.documentElement).toHaveClass('dark');
   fireEvent.click(screen.getByRole('button', { name: 'Abrir Menu' }));
-  fireEvent.click(screen.getAllByRole('button', { name: 'Fontes Históricas' }).at(-1)!);
+  fireEvent.click(screen.getAllByRole('button', { name: 'Fontes históricas' }).at(-1)!);
   expect(navigate).toHaveBeenCalledWith('sources');
   expect(screen.queryByRole('button', { name: 'Fechar Menu' })).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: 'Abrir Menu' }));
@@ -78,10 +78,10 @@ it('honors focus keyboard shortcuts and optional callbacks without intercepting 
   fireEvent.keyDown(window, { key: 'Escape' }); expect(focus).not.toHaveBeenCalled();
   fireEvent.keyDown(window, { key: 'F', ctrlKey: true, shiftKey: true });
   fireEvent.keyDown(window, { key: 'f', metaKey: true, shiftKey: true }); expect(focus).toHaveBeenCalledTimes(2);
-  fireEvent.click(screen.getByRole('button', { name: 'Abrir Painel Contextual de IA' })); expect(context).toHaveBeenCalledTimes(1);
+  fireEvent.click(screen.getByRole('button', { name: 'Ferramentas do estudo' })); expect(context).toHaveBeenCalledTimes(1);
   rerender(wrap(<AppShell activeTab="study" onTabChange={() => {}} isFocusMode onToggleFocusMode={focus}>Focused</AppShell>));
   fireEvent.keyDown(window, { key: 'Escape' });
-  fireEvent.click(screen.getByRole('button', { name: /Sair do Modo Foco/ })); expect(focus).toHaveBeenCalledTimes(4);
+  fireEvent.click(screen.getByRole('button', { name: /Sair do modo de leitura/ })); expect(focus).toHaveBeenCalledTimes(4);
   rerender(wrap(<AppShell activeTab="history" onTabChange={() => {}}>No focus callback</AppShell>));
   fireEvent.keyDown(window, { key: 'f', ctrlKey: true, shiftKey: true }); expect(focus).toHaveBeenCalledTimes(4);
 });
@@ -89,13 +89,13 @@ it('marks only the active desktop destination and provides a keyboard focus targ
   const { rerender } = render(wrap(<AppShell activeTab="reader" onTabChange={() => {}}>Public</AppShell>));
   const navigation = screen.getByRole('navigation', { name: 'Navegação Principal' });
   expect(within(navigation).getByRole('button', { name: 'Bíblia' })).toHaveAttribute('aria-current', 'page');
-  expect(within(navigation).getByRole('button', { name: 'Fontes Históricas' })).not.toHaveAttribute('aria-current');
+  expect(within(navigation).getByRole('button', { name: 'Fontes históricas' })).not.toHaveAttribute('aria-current');
   expect(navigation.querySelectorAll('[aria-current="page"]')).toHaveLength(1);
   expect(screen.getByRole('main')).toHaveAttribute('id', 'main-content');
   expect(screen.getByRole('main')).toHaveAttribute('tabindex', '-1');
-  expect(screen.queryByRole('button', { name: /Sair do Modo Foco/ })).not.toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: /Sair do modo de leitura/ })).not.toBeInTheDocument();
   rerender(wrap(<AppShell activeTab="sources" onTabChange={() => {}}>Sources</AppShell>));
-  expect(within(navigation).getByRole('button', { name: 'Fontes Históricas' })).toHaveAttribute('aria-current', 'page');
+  expect(within(navigation).getByRole('button', { name: 'Fontes históricas' })).toHaveAttribute('aria-current', 'page');
   expect(within(navigation).getByRole('button', { name: 'Bíblia' })).not.toHaveAttribute('aria-current');
 });
 it('shows the contextual content by default and removes it when explicitly closed', () => {

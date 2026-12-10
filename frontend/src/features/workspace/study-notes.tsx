@@ -17,7 +17,7 @@ export function StudyNotes({ studyId, studyVersion }: { studyId: string; studyVe
       setDraft(''); await notes.refetch();
       toast('Anotação guardada.', { type: 'success' });
     } catch (error) {
-      toast('Não foi possível guardar a anotação.', { type: 'error', description: error instanceof Error ? error.message : 'Tente novamente.' });
+      toast('Não foi possível guardar a anotação.', { type: 'error', description: error instanceof Error ? error.message : 'Tenta novamente.' });
     }
   }
   return <section aria-label={`Anotações do estudo, versão ${studyVersion}`} className="space-y-[1rem] font-ui text-[0.85rem]">
@@ -28,9 +28,9 @@ export function StudyNotes({ studyId, studyVersion }: { studyId: string; studyVe
     {!notes.isLoading && !notes.error && notes.data?.items?.length === 0 && <p>Ainda não há anotações nesta versão.</p>}
     <form onSubmit={event => void save(event)} className="space-y-[0.5rem]">
       <label htmlFor="context-note">Nova anotação</label>
-      <textarea id="context-note" value={draft} onChange={event => setDraft(event.target.value)} placeholder="Escreva uma anotação sobre este estudo" className="w-full min-h-[6rem] p-[0.75rem] rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)]" aria-describedby="context-note-limit" />
-      <p id="context-note-limit" className="text-[0.75rem] text-[var(--foreground-muted)]">{bytes}/8000 bytes</p>
-      <Button type="submit" size="sm" disabled={!bytes || bytes > 8000} loading={create.isPending}>Salvar anotação</Button>
+      <textarea id="context-note" value={draft} onChange={event => setDraft(event.target.value)} placeholder="Escreve uma anotação sobre este estudo" className="w-full min-h-[6rem] p-[0.75rem] rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)]" aria-describedby="context-note-limit" />
+      <p id="context-note-limit" className="text-[0.75rem] text-[var(--foreground-muted)]">{bytes > 8000 ? 'A anotação é demasiado longa. Encurta o texto para guardar.' : 'A anotação fica associada a esta versão do estudo.'}</p>
+      <Button type="submit" size="sm" disabled={!bytes || bytes > 8000} loading={create.isPending}>Guardar anotação</Button>
     </form>
   </section>;
 }

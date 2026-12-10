@@ -1,4 +1,11 @@
 import { AiHistoryLibrary } from './application/ai-history-library';
+import { BibleChatLibrary } from './application/bible-chat-library';
+import { BIBLE_CHAT, type BibleChatPort } from './application/bible-chat-ports';
+import { LibraryBibleChatSources } from './infrastructure/library-bible-chat-sources';
+import { BibleChatController } from './presentation/bible-chat.controller';
+import { BiblicalCanonModule } from '../biblical-canon/module';
+import { CanonLibrary } from '../biblical-canon/application/canon-library';
+import { StudyGenerationSetupError } from '../study/application/errors';
 import { PrismaHistoryStore } from './infrastructure/prisma-history-store';
 import { Module, type DynamicModule } from '@nestjs/common';
 import { join } from 'node:path';
@@ -62,7 +69,8 @@ async function compose(config: RuntimeConfig, database: Database, sourceLibrary:
 @Module({})
 export class AiAssistantModule {
   static register(config: RuntimeConfig): DynamicModule {
-    return { module: AiAssistantModule, imports: [SourceLibraryModule, StudyModule], controllers: [AiAnalysisController, ConversationController], providers: [
+    return { module: AiAssistantModule, imports: [SourceLibraryModule, StudyModule, BiblicalCanonModule], controllers: [AiAnalysisController, ConversationController, BibleChatController], providers: [
+      { provide: BibleChatLibrary, useFactory: (canon: CanonLibrary, studies: StudyLibrary, provider?: BibleChatPort) => new BibleChatLibrary(provider ?? { answerBible: async () => { throw new StudyGenerationSetupError(); } }, new LibraryBibleChatSources(canon, studies)), inject: [CanonLibrary, StudyLibrary, { token: BIBLE_CHAT, optional: true }] },
       { provide: AiHistoryLibrary, useFactory: (database: Database) => new AiHistoryLibrary(new PrismaHistoryStore(database)), inject: [Database] },
       { provide: resourcesToken, useFactory: (database: Database, sources: SourceLibrary, studies: StudyLibrary) => compose(config, database, sources, studies), inject: [Database, SourceLibrary, StudyLibrary] },
       { provide: AiAnalysisLibrary, useFactory: (resources: Awaited<ReturnType<typeof compose>>) => resources.library, inject: [resourcesToken] },

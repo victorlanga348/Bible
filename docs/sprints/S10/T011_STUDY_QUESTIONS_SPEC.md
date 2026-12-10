@@ -1,5 +1,7 @@
 # S10-T011 — Perguntas ao assistente de estudo
 
+Atualização2026-12-01: a interface limitada ao estudo foi substituída pela [conversa bíblica geral T012](T012_BIBLICAL_CHAT_SPEC.md), com [página própria e anexo opcional](T012_ASSISTANT_PAGE.md). A rota privada `/studies/:id/questions` abaixo permanece compatível e testada; as instruções históricas de interface/contexto obrigatório não definem a conversa nova.
+
 2026-11-28. IN_PROGRESS. Pedido vigente posterior: «esquece a última conversa» sobre navegação/histórico e tornar o assistente lateral funcional, com campo para escrever perguntas. Prioridade exclusiva agora é o assistente, para passagem e livro inteiro. Diagnóstico anterior de navegação abaixo é histórico, sem correções de outras páginas neste incremento. Codex sozinho, sem agy. T010 fica preservada com a sua mutação pendente.
 
 Diagnóstico inicial histórico: API/PG prontos,66livros/2fontes HTTP200; navegação pública real pelas quatro páginas sem exceção; listagem dos26estudos existentes de10proprietários validada somente por leitura, sem falhas; GET autenticado de workspace para identidade técnica200. Falha específica da sessão do utilizador não reproduzida. Investigação de outras páginas cancelada como prioridade pelo pedido posterior; não alegar causa ou correção dessas páginas.

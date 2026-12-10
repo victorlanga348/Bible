@@ -59,7 +59,7 @@ describe('Design System Primitives', () => {
   describe('EpistemicBadge', () => {
     it('renders documented fact badge correctly', () => {
       render(<EpistemicBadge classification="documented-fact" />);
-      expect(screen.getByText('Fato Documentado')).toBeInTheDocument();
+      expect(screen.getByText('Facto documentado')).toBeInTheDocument();
     });
 
     it('renders insufficient evidence badge correctly', () => {

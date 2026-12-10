@@ -13,6 +13,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { ReadingPreferences, type FontSizeOption, type ReaderWidthOption } from '../features/canon/reading-preferences';
 import { ReaderView } from '../features/canon/reader-view';
 import { ContextPanel } from '../features/assistant/context-panel';
+import { AssistantView } from '../features/assistant/assistant-view';
 import { StudyView } from '../features/studies/study-view';
 import { SourcesView } from '../features/sources/sources-view';
 import { HistoryView } from '../features/workspace/history-view';
@@ -63,15 +64,17 @@ beforeAll(async () => {
   page = await browser.newPage();
   await page.route('**/*', route => route.abort()); // Static local HTML/CSS only; no external fonts or providers.
   // Parse production CSS during browser setup, before the per-test time budget.
-  await publish('');
+  await publish('<main class="font-ui"><h1 class="font-editorial-heading">Verificação de layout</h1><p>Texto técnico para preparar a primeira medição de leitura.</p></main>');
+  await page.evaluate(async () => { await document.fonts.ready; document.body.getBoundingClientRect(); });
   page.setDefaultTimeout(3000);
 }, 30000);
 beforeEach(() => { vi.mocked(request).mockImplementation(baseRequest); vi.stubGlobal('matchMedia', vi.fn(() => ({ matches: false, addEventListener() {}, removeEventListener() {} }))); });
 afterEach(() => { cleanup(); clients.forEach(client => client.clear()); clients.length = 0; vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 // Windows Chrome can take longer to release its temporary profile than a test hook.
 afterAll(async () => { await page?.context().close(); await browser?.close(); }, 60000);
-function mount(child: ReactNode) {
+function mount(child: ReactNode, prepare?: (client: QueryClient) => void) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } }); clients.push(client);
+  prepare?.(client);
   return render(<QueryClientProvider client={client}><ToastProvider>{child}</ToastProvider></QueryClientProvider>);
 }
 async function publish(html: string, theme = 'light', width = 1280, height = 900) {
@@ -99,13 +102,66 @@ async function measure(selector: string) {
   });
 }
 
+it.each([320, 900, 1440])('contains long assistant messages and keeps the editor reachable at %ipx', async width => {
+  const { container } = mount(<div style={{ height: '640px' }}><AssistantView studyVersion={1} reference="GEN" /></div>, client => {
+    client.setQueryData(['assistant', 'bible-chat', 'technical-owner', 1], {
+    question: '', answers: Array.from({ length: 8 }, (_, i) => ({ question: `Technical question ${i}`, text: `Technical response ${i}: ${'Layout test. '.repeat(300)}`,
+      references: [], warnings: [], modelId: 'technical-double', promptVersion: 'technical-v1' })),
+    });
+  });
+  expect(screen.getByText('Technical question 7')).toBeVisible();
+  await publish(container.innerHTML, 'light', width, 640);
+  const measured = await page.evaluate(() => {
+    const element = document.querySelector<HTMLElement>('[aria-label="Mensagens da conversa"]')!;
+    const editor = document.querySelector('textarea')!;
+    return { height: element.clientHeight, scroll: element.scrollHeight, overflow: getComputedStyle(element).overflowY,
+      parent: element.parentElement!.getBoundingClientRect().bottom,
+      editorFont: parseFloat(getComputedStyle(editor).fontSize), editorBottom: editor.getBoundingClientRect().bottom,
+      turns: element.querySelectorAll('details').length, open: element.querySelectorAll('details[open]').length,
+      bodyWidth: document.body.scrollWidth };
+  });
+  expect(measured.overflow).toBe('auto');
+  expect(measured.scroll).toBeGreaterThan(measured.height);
+  expect(measured.parent).toBeLessThanOrEqual(640);
+  expect(measured.editorFont).toBeGreaterThanOrEqual(16);
+  expect(measured.editorBottom).toBeLessThanOrEqual(640);
+  expect(measured.turns).toBe(6);
+  expect(measured.open).toBe(1);
+  expect(measured.bodyWidth).toBeLessThanOrEqual(width);
+});
+
+it('keeps touch fields at 16px and reading controls at least 44px wide', async () => {
+  const { container } = render(<div>
+    <Input aria-label="Referência tátil" className="text-[0.825rem]" />
+    <textarea aria-label="Pergunta tátil" className="text-[0.875rem]" />
+    <select aria-label="Livro tátil" className="text-[0.825rem]"><option>Gênesis</option></select>
+    <ReadingPreferences fontSize="md" readerWidth="normal" isFocusMode={false} onFontSizeChange={() => {}} onReaderWidthChange={() => {}} onToggleFocusMode={() => {}} />
+  </div>);
+  const touch = await browser.newPage({ hasTouch: true, isMobile: true, viewport: { width: 320, height: 640 } });
+  try {
+    await touch.route('**/*', route => route.abort());
+    await touch.setContent(`<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"><style>${css}</style></head><body>${container.innerHTML}</body></html>`);
+    const metrics = await touch.evaluate(() => ({
+      coarse: matchMedia('(pointer: coarse)').matches,
+      fonts: [...document.querySelectorAll('input, textarea, select')].map(element => parseFloat(getComputedStyle(element).fontSize)),
+      targets: [...document.querySelectorAll('button')].filter(element => element.checkVisibility()).map(element => ({ width: element.getBoundingClientRect().width, height: element.getBoundingClientRect().height })),
+      overflow: document.documentElement.scrollWidth > innerWidth,
+    }));
+    expect(metrics.coarse).toBe(true);
+    expect(metrics.fonts).toEqual([16, 16, 16]);
+    expect(metrics.targets).toHaveLength(5);
+    for (const target of metrics.targets) { expect(target.width).toBeGreaterThanOrEqual(44); expect(target.height).toBeGreaterThanOrEqual(44); }
+    expect(metrics.overflow).toBe(false);
+  } finally { await touch.close(); }
+}, 15000);
+
 it.each(['light', 'dark'])('keeps source limitations readable in the %s theme', async theme => {
   vi.spyOn(api, 'sources').mockResolvedValue({ sources: [source] });
   const original = vi.mocked(request).getMockImplementation()!;
   vi.mocked(request).mockImplementation(async (url, options) => url.includes('/excerpts') ? { excerpts } : original(url, options));
   const { container } = mount(<SourcesView />);
   (await screen.findByText(source.limitations)).setAttribute('data-css-probe', 'limitations');
-  screen.getByText('Limitações Acadêmicas e de Escopo').setAttribute('data-css-probe', 'limitations-heading');
+  screen.getByText('Limites desta fonte').setAttribute('data-css-probe', 'limitations-heading');
   await publish(container.innerHTML, theme, 375, 900);
   expect((await measure('[data-css-probe=limitations]')).contrast).toBeGreaterThanOrEqual(4.5);
   expect((await measure('[data-css-probe=limitations-heading]')).contrast).toBeGreaterThanOrEqual(4.5);
@@ -171,7 +227,7 @@ it.each(['light', 'dark'])('preserves distinct readable epistemic categories inc
   }
   expect(new Set(backgrounds).size).toBe(kinds.length);
   expect((await measure('[data-testid=insufficient-evidence]')).borderStyle).toBe('dashed');
-  expect(screen.getByText('Fato Documentado')).toBeInTheDocument();
+  expect(screen.getByText('Facto documentado')).toBeInTheDocument();
 });
 
 it.each([375, 1366])('keeps long authentic source dialogs readable and closeable at width %i', async width => {
@@ -195,16 +251,16 @@ it.each([375, 1366])('keeps long authentic source dialogs readable and closeable
 it('makes reading preferences visibly selected and changes actual reading type and line width', async () => {
   function Preferences() { const [font, setFont] = useState<FontSizeOption>('md'), [width, setWidth] = useState<ReaderWidthOption>('normal'); return <ReadingPreferences fontSize={font} onFontSizeChange={setFont} readerWidth={width} onReaderWidthChange={setWidth} isFocusMode={false} onToggleFocusMode={() => {}} />; }
   const controls = render(<Preferences />);
-  for (const chosen of ['SM', 'MD', 'LG', 'XL', 'Estreito', 'Padrão', 'Amplo']) {
+  for (const chosen of ['Texto pequeno', 'Texto médio', 'Texto grande', 'Texto muito grande', 'Estreito', 'Padrão', 'Amplo']) {
     fireEvent.click(screen.getByRole('button', { name: chosen })); await publish(controls.container.innerHTML);
     const active = await page.getByRole('button', { name: chosen, exact: true }).evaluate(element => { const s = getComputedStyle(element); return { weight: Number(s.fontWeight), color: s.color, background: s.backgroundColor }; });
-    const sibling = chosen.length === 2 ? (chosen === 'MD' ? 'SM' : 'MD') : (chosen === 'Padrão' ? 'Amplo' : 'Padrão');
+    const sibling = chosen.startsWith('Texto ') ? (chosen === 'Texto médio' ? 'Texto pequeno' : 'Texto médio') : (chosen === 'Padrão' ? 'Amplo' : 'Padrão');
     const inactive = await page.getByRole('button', { name: sibling, exact: true }).evaluate(element => { const s = getComputedStyle(element); return { weight: Number(s.fontWeight), color: s.color, background: s.backgroundColor }; });
     expect(active.weight).toBeGreaterThan(inactive.weight); expect(active.color).not.toBe(inactive.color); expect(active.background).not.toBe(inactive.background);
   }
   cleanup(); const reader = mount(<ReaderView onToggleFocusMode={() => {}} />); await screen.findByText(studyFixture().passage.verses[0].text.trim());
   const sizes: number[] = [];
-  for (const size of ['SM', 'MD', 'LG', 'XL']) { fireEvent.click(screen.getByRole('button', { name: size })); await publish(reader.container.innerHTML); sizes.push((await measure('[aria-label^="Versículo 1."]')).font); }
+  for (const size of ['Texto pequeno', 'Texto médio', 'Texto grande', 'Texto muito grande']) { fireEvent.click(screen.getByRole('button', { name: size })); await publish(reader.container.innerHTML); sizes.push((await measure('[aria-label^="Versículo 1."]')).font); }
   expect(sizes[0]).toBeLessThan(sizes[1]); expect(sizes[1]).toBeLessThan(sizes[2]); expect(sizes[2]).toBeLessThan(sizes[3]);
   const body = await measure('body'); expect(sizes[0]).toBeLessThan(body.font); expect(sizes[1]).toBeGreaterThan(body.font);
   const widths: number[] = [];
@@ -221,7 +277,7 @@ it('makes reading preferences visibly selected and changes actual reading type a
 
 it('keeps contextual tabs visually distinct and the panel footer at the available bottom', async () => {
   const { container } = mount(<ContextPanel />);
-  for (const name of ['Assistente IA', 'Anotações', 'Referências']) {
+  for (const name of ['Investigar', 'Anotações', 'Referências']) {
     fireEvent.click(screen.getByRole('tab', { name })); await publish(`<main style="height:812px;width:375px">${container.innerHTML}</main>`, 'light', 375, 812);
     expect(await page.locator('[role=tab][aria-selected=true]').count()).toBe(1);
     const active = await measure('[role=tab][aria-selected=true]'), inactive = await measure('[role=tab][aria-selected=false]');
@@ -256,7 +312,7 @@ it.each(['sources', 'cross-reference', 'workspace'] as const)('keeps %s failures
 
 it('keeps the active workspace tab visually identifiable across all three views', async () => {
   const { container } = mount(<HistoryView />);
-  const labels = [/Estudos Recentes/, /Anotações Pessoais/, /Favoritos/];
+  const labels = [/Estudos/, /Anotações/, /Favoritos/];
   for (let chosen = 0; chosen < labels.length; chosen++) {
     const tabs = labels.map(name => screen.getByRole('button', { name }));
     tabs.forEach((tab, index) => tab.setAttribute('data-css-probe', `history-${index}`));
@@ -300,7 +356,7 @@ it.each([375, 900, 1366])('keeps navigation, contextual access and content scrol
     return <ThemeProvider><AccountAccessProvider><AppShell activeTab={tab} onTabChange={setTab} isFocusMode={focus} onToggleFocusMode={() => setFocus(value => !value)} isContextOpen={context} onToggleContext={() => setContext(value => !value)} contextPanel={<p>Technical contextual content.</p>}><button onClick={() => setFocus(value => !value)}>Toggle fixture focus</button>{Array.from({ length: 24 }, (_, index) => <p key={index} style={{ height: 48 }}>Technical scroll row {index}</p>)}</AppShell></AccountAccessProvider></ThemeProvider>;
   }
   const { container } = mount(<ShellStory />); await publish(container.innerHTML, 'light', width, 900);
-  if (width < 1024) expect(await page.getByRole('button', { name: 'Abrir Painel Contextual de IA' }).isVisible()).toBe(true);
+  if (width < 1024) expect(await page.getByRole('button', { name: 'Ferramentas do estudo', exact: true }).isVisible()).toBe(true);
   expect(await page.getByRole('navigation', { name: 'Navegação Principal' }).isVisible()).toBe(width >= 1024);
   expect(await page.locator('header').isVisible()).toBe(width < 1024);
   const main = await measure('#main-content'); expect(main.width).toBeGreaterThan(width * (width >= 1024 ? 0.4 : 0.6));
@@ -308,14 +364,14 @@ it.each([375, 900, 1366])('keeps navigation, contextual access and content scrol
   const scroll = await page.locator('#main-content').evaluate(element => { element.scrollTop = element.scrollHeight; return element.scrollTop; }); expect(scroll).toBeGreaterThan(0);
   if (width >= 1024) {
     const panel = await measure('[role=complementary]'); expect(panel.width).toBeGreaterThan(width * 0.25); expect(panel.width).toBeLessThan(width * 0.4);
-    fireEvent.click(screen.getByRole('button', { name: 'Fontes Históricas' })); await publish(container.innerHTML, 'light', width, 900);
+    fireEvent.click(screen.getByRole('button', { name: 'Fontes históricas' })); await publish(container.innerHTML, 'light', width, 900);
     const active = await measure('[aria-current=page]'), inactive = await measure('[role=navigation] button:not([aria-current]):first-of-type');
     expect(active.background).not.toEqual(inactive.background); expect(active.foreground).not.toEqual(inactive.foreground); expect(active.weight).toBeGreaterThan(inactive.weight);
   } else {
     fireEvent.click(screen.getByRole('button', { name: 'Abrir Menu' })); await publish(container.innerHTML, 'light', width, 900);
     expect(await page.getByRole('button', { name: 'Bíblia', exact: true }).isVisible()).toBe(true);
     fireEvent.click(screen.getByRole('button', { name: 'Fechar Menu' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Abrir Painel Contextual de IA' })); await publish(document.body.innerHTML, 'light', width, 900);
+    fireEvent.click(screen.getByRole('button', { name: 'Ferramentas do estudo' })); await publish(document.body.innerHTML, 'light', width, 900);
     expect(await page.getByRole('dialog').isVisible()).toBe(true);
     expect(await page.getByText('Technical contextual content.', { exact: true }).isVisible()).toBe(true);
     fireEvent.click(screen.getByRole('button', { name: 'Fechar' }));

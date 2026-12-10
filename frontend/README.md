@@ -1,5 +1,7 @@
 # Bíblia App — Frontend Client
 
+**Assistente:** abre a página pelo menu principal, no computador ou no menu do telemóvel. Usa **Anexar estudo** para escolher um estudo guardado, ou **Anexar estudo aberto** depois de o consultar. A conversa tem rolagem própria, mostra as seis trocas recentes e recolhe respostas anteriores; **Mostrar mensagens anteriores** recupera as mais antigas, sem as apagar. **Nova conversa** limpa a conversa atual. Mensagens, anexo e rascunho permanecem ao navegar dentro da sessão; recarregar a aplicação ou sair da conta termina essa sessão. [Contrato e validação](../docs/sprints/S10/T012_ASSISTANT_PAGE.md).
+
 S10-T007: na janela **Entrar na conta**, usar email/palavra-passe ou escolher **Criar conta**, preencher email, palavra-passe (15–128 caracteres) e confirmação, depois **Criar conta e entrar**. A conta própria guarda estudos no PostgreSQL e permite voltar a entrar sem Google. [Contrato](../docs/sprints/S10/T007_ACCOUNT_SPEC.md). Google continua opcional e cada método mantém o seu espaço de estudos.
 
 Execução técnica S10-T006 concluída na branch `feat/biblia-integracao`, preservando `feat/biblia-frontend`. CI42265985431/921ca7c PASS351testes/47ficheiros, cobertura99,89%/95,66%, mutação global86,02247191011236%, zeroNoCoverage/RuntimeError. [Guia específico do utilizador](../docs/operations/USER_ACTIONS.md), [evidências atuais](../docs/sprints/S10/T006_TEST_REPORT.md). Google integrado tecnicamente; conta pessoal continua adiada. Métricas antigas limitadas à sessão permanecem históricas.
@@ -103,7 +105,13 @@ npm run preview
 
 ## 5. Atalhos de Teclado e Navegação Acessível
 
-- `Escape`: Fecha modais abertos, fecha painéis contextuais laterais ou sai do Modo Foco.
-- `Ctrl + Shift + F`: Alterna o **Modo Foco** (expande a coluna do leitor bíblico para tela cheia e oculta menus e ferramentas contextuais).
+- `Escape`: Fecha modais abertos, fecha painéis contextuais laterais ou sai do modo de leitura.
+- `Ctrl + Shift + F`: Alterna o **modo de leitura** (expande a coluna do leitor bíblico e oculta menus e ferramentas contextuais).
 - `Tab` / `Shift + Tab`: Navegação completa por teclado com indicação de foco de alto contraste (`outline-accent`).
 - Link de navegação rápida: `"Ir para o conteúdo principal"` no topo da página para leitores de tela.
+# Revisão de interface — S10-T013
+
+O pedido de2026-12-02 retoma a colaboração com agy para rever o frontend. A navegação passa a Bíblia, Estudar, Assistente, Fontes históricas e Meus estudos. A interface usa português de Moçambique; texto bíblico, citações e licenças mantêm o conteúdo original. Ferramentas de estudo abrem a pedido; detalhes técnicos das fontes ficam disponíveis por expansão. [Plano, validações e limites](../docs/sprints/S10/T013_FRONTEND_REFINEMENT.md).
+
+Para validação local com menos concorrência, `npm run test:mutation:serial` usa o mesmo inventário global, checker e limiares, conservando o sandbox e evitando junction para `node_modules`. Não mover nem apagar recursivamente sandboxes através de ligações às dependências.
+

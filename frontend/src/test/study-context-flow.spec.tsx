@@ -50,13 +50,14 @@ describe('S10-T003: Fluxo de Contexto de Estudo na Aplicação', () => {
     });
   });
 
-  it('conecta o estudo ativo ao painel do assistente após geração e navegação', async () => {
+  it('disponibiliza o estudo aberto para anexo sem limitar automaticamente a conversa bíblica', async () => {
     vi.mocked(httpClient.request).mockImplementation((url) => {
       const u = String(url);
-      if (u.includes('/translations')) {
+      if (u.includes('/conversations') || u.includes('/ai-analyses')) return Promise.resolve({ items: [], nextCursor: null });
+      if (u.endsWith('/translations')) {
         return Promise.resolve({ translations: [{ id: 'porbr2018', name: 'Bíblia Livre' }] });
       }
-      if (u.includes('/books')) {
+      if (u.endsWith('/books')) {
         return Promise.resolve({ books: [{ code: 'GEN', name: 'Gênesis', order: 1 }] });
       }
       if (u.includes('/verses')) {
@@ -105,22 +106,31 @@ describe('S10-T003: Fluxo de Contexto de Estudo na Aplicação', () => {
       </QueryClientProvider>
     );
 
-    // No leitor inicial, não há estudo conectado
+    fireEvent.click(screen.getByRole('button', { name: 'Abrir ferramentas do estudo' }));
+    // A conversa funciona sem um estudo anexado.
     await waitFor(() => {
-      expect(screen.getByText(/Estudo Não Selecionado/i)).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Abrir conversa bíblica' })).toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'Remover estudo anexado' })).not.toBeInTheDocument();
     });
 
     // Mudar para aba de Estudo
-    const studyTabBtn = screen.getByRole('button', { name: /Estudo Estruturado/i });
+    const studyTabBtn = screen.getByRole('button', { name: 'Estudar' });
     fireEvent.click(studyTabBtn);
 
     // O usuário gera o estudo
-    const generateBtn = await screen.findByRole('button', { name: /Gerar Estudo/i });
+    const generateBtn = await screen.findByRole('button', { name: /Criar estudo/i });
     fireEvent.click(generateBtn);
 
-    // Quando o estudo é criado/carregado na aba de estudos, o assistente deve conectar
+    // Abrir um estudo disponibiliza a ação, mas só um clique explícito o anexa.
+    await screen.findByRole('button', { name: 'Abrir conversa bíblica' });
+    // O estudo carregado é transmitido à página dedicada do assistente.
+    await screen.findByText('Estudo criado para GEN 1:1');
+    fireEvent.click(screen.getByRole('button', { name: 'Assistente' }));
     await waitFor(() => {
-      expect(screen.getByText(/Estudo Conectado/i)).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Anexar estudo aberto' })).toBeInTheDocument();
     });
+    expect(screen.queryByRole('button', { name: 'Remover estudo anexado' })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Anexar estudo aberto' }));
+    expect(await screen.findByRole('button', { name: 'Remover estudo anexado' })).toBeInTheDocument();
   });
 });

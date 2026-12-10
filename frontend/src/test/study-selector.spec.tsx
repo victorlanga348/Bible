@@ -57,6 +57,39 @@ describe('StudyView - Structured Canonical Selector (S10-T008 / S10-T009)', () =
     vi.unstubAllGlobals();
   });
 
+  it('preserves a manually typed reference while the catalogue and passage settle', async () => {
+    render(<QueryClientProvider client={queryClient}><ToastProvider><StudyView /></ToastProvider></QueryClientProvider>);
+    await screen.findByRole('option', { name: /Gênesis/ });
+    const input = screen.getByRole('textbox', { name: 'Referência do estudo' });
+    fireEvent.change(input, { target: { value: '' } });
+    expect(input).toHaveValue('');
+    for (const text of ['E', 'EX', 'EXO', 'EXO ', 'EXO 2', 'EXO 2:3-5']) {
+      fireEvent.change(input, { target: { value: text } });
+      expect(input).toHaveValue(text);
+    }
+    await waitFor(() => expect(input).toHaveValue('EXO 2:3-5'));
+    expect(screen.getByRole('combobox', { name: 'Livro' })).toHaveValue('EXO');
+    fireEvent.change(screen.getByRole('combobox', { name: 'Capítulo' }), { target: { value: '3' } });
+    await waitFor(() => expect(input).toHaveValue('EXO 3:1'));
+  });
+
+  it('preserves a verse range opened from the reader after the chapter loads', async () => {
+    render(<QueryClientProvider client={queryClient}><ToastProvider><StudyView initialReference="GEN 1:1-3" /></ToastProvider></QueryClientProvider>);
+    await waitFor(() => expect(screen.getByRole('combobox', { name: 'Livro' })).toHaveTextContent('Gênesis'));
+    await waitFor(() => expect(vi.mocked(fetch).mock.calls.some(([url]) => String(url).includes('/chapters/1/verses'))).toBe(true));
+    expect(screen.getByRole('textbox', { name: 'Referência do estudo' })).toHaveValue('GEN 1:1-3');
+  });
+
+  it('resets chapter and verse when choosing another book after a manual reference', async () => {
+    render(<QueryClientProvider client={queryClient}><ToastProvider><StudyView initialReference="GEN 3:7" /></ToastProvider></QueryClientProvider>);
+    await screen.findByRole('option', { name: 'Êxodo' });
+    fireEvent.change(screen.getByRole('combobox', { name: 'Livro' }), { target: { value: 'EXO' } });
+    expect(screen.getByRole('combobox', { name: 'Capítulo' })).toHaveValue('1');
+    expect(screen.getByRole('combobox', { name: 'Versículo' })).toHaveValue('all');
+    await waitFor(() => expect(screen.getByRole('textbox', { name: 'Referência do estudo' })).toHaveValue('EXO 1:1'));
+    expect(screen.getByRole('combobox', { name: 'Capítulo' }).querySelectorAll('option')).toHaveLength(41);
+  });
+
   it('renders Livro, Capítulo, and Versículo select blocks with "Todos" option', async () => {
     render(
       <QueryClientProvider client={queryClient}>

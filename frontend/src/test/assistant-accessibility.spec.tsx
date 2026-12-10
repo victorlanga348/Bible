@@ -39,7 +39,7 @@ describe('ContextPanel — Acessibilidade WCAG 2.2 AA (Passo 2)', () => {
     expect(tablist).toBeInTheDocument();
 
     // 2. Tabs com aria-selected correto
-    const assistantTab = screen.getByRole('tab', { name: /assistente ia/i });
+    const assistantTab = screen.getByRole('tab', { name: /investigar/i });
     const notesTab = screen.getByRole('tab', { name: /anotações/i });
     const linksTab = screen.getByRole('tab', { name: /referências/i });
 

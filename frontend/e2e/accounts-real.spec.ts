@@ -39,10 +39,10 @@ test('registers an app account, saves a structured study and returns to it after
   await page.getByLabel('Confirmar palavra-passe').fill(password);
   await page.getByRole('button', { name: 'Criar conta e entrar' }).click();
   await expect(dialog).not.toBeVisible();
-  await navigate('Estudo Estruturado');
+  await navigate('Estudar');
   await page.getByLabel('Referência do estudo').fill('GEN 1:1');
   const created = page.waitForResponse(response => response.url().endsWith('/api/studies') && response.request().method() === 'POST');
-  await page.getByRole('button', { name: 'Gerar Estudo' }).click();
+  await page.getByRole('button', { name: 'Criar estudo' }).click();
   const saved = await created; expect(saved.status()).toBe(201);
   const study = await saved.json(); expect(study.version).toBe(1);
   await openAccount(); await page.getByRole('button', { name: 'Sair da conta' }).click();
@@ -50,7 +50,7 @@ test('registers an app account, saves a structured study and returns to it after
   await page.getByLabel('Palavra-passe', { exact: true }).fill(password);
   await page.getByRole('button', { name: 'Entrar com email' }).click();
   await expect(dialog).not.toBeVisible();
-  await navigate('Histórico & Workspace');
+  await navigate('Meus estudos');
   await page.getByRole('button', { name: 'Abrir', exact: true }).click();
   await expect(page.getByText('GEN 1:1', { exact: true }).first()).toBeVisible();
   const stored = await page.evaluate(() => ({ ...localStorage, ...sessionStorage }));

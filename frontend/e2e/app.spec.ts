@@ -19,13 +19,13 @@ test.describe('Bíblia App — Fluxos E2E Reais', () => {
   test('alterna entre abas principais e preserva integridade visual', async ({ page }) => {
     await page.goto('/');
 
-    // Clica na aba de Fontes Históricas
+    // Clica na aba de Fontes históricas
     await page.getByRole('button', { name: /fontes históricas/i }).click();
-    await expect(page.locator('h1')).toContainText(/Biblioteca de Fontes Históricas/);
+    await expect(page.locator('h1')).toContainText(/Biblioteca de Fontes históricas/);
 
     // Clica na aba de Histórico e Workspace
     await page.getByRole('button', { name: /histórico & workspace/i }).click();
-    await expect(page.locator('h1')).toContainText(/Espaço de Estudo & Workspace/);
+    await expect(page.locator('h1')).toContainText(/Meus estudos/);
   });
 
   test('alterna entre temas Claro e Escuro persistindo a classe', async ({ page }) => {
@@ -49,11 +49,11 @@ test.describe('Bíblia App — Fluxos E2E Reais', () => {
     if (await focusBtn.isVisible()) {
       await focusBtn.click();
       // O botão flutuante de sair deve surgir
-      await expect(page.getByText('Sair do Modo Foco')).toBeVisible();
+      await expect(page.getByText('Sair do modo de leitura')).toBeVisible();
 
       // Pressiona Escape para restaurar
       await page.keyboard.press('Escape');
-      await expect(page.getByText('Sair do Modo Foco')).not.toBeVisible();
+      await expect(page.getByText('Sair do modo de leitura')).not.toBeVisible();
     }
   });
 });

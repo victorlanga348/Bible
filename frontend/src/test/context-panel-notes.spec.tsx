@@ -77,12 +77,12 @@ describe('ContextPanel — Criação de Anotações Inline (Opção A)', () => {
     expect(await screen.findByText('Primeira anotação sobre a soberania divina.')).toBeInTheDocument();
 
     // Deve possuir um campo de texto para nova anotação
-    const noteInput = screen.getByPlaceholderText(/escreva uma anotação sobre este estudo/i);
+    const noteInput = screen.getByPlaceholderText(/escreve uma anotação sobre este estudo/i);
     expect(noteInput).toBeInTheDocument();
 
     // Preenche o campo e envia
     fireEvent.change(noteInput, { target: { value: 'Nova reflexão hermenêutica.' } });
-    const submitBtn = screen.getByRole('button', { name: /salvar anotação/i });
+    const submitBtn = screen.getByRole('button', { name: /guardar anotação/i });
     fireEvent.click(submitBtn);
 
     // Deve chamar a API de criação de notas

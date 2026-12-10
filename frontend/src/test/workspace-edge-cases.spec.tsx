@@ -151,10 +151,10 @@ it('apresenta estados vazios legitimos em workspace autenticado sem acoes indevi
   mount();
 
   expect(
-    await screen.findByText('Nenhum estudo persistido ainda no workspace.')
+    await screen.findByText('Ainda não tens estudos guardados. Escolhe Criar estudo no menu para começar.')
   ).toBeInTheDocument();
   expect(screen.queryByRole('alert')).toBeNull();
-  expect(screen.queryByRole('button', { name: 'Excluir estudo' })).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Eliminar estudo' })).toBeNull();
   expect(screen.queryByRole('button', { name: 'Abrir' })).toBeNull();
 
   fireEvent.click(screen.getByRole('button', { name: /Favoritos/i }));
@@ -162,13 +162,13 @@ it('apresenta estados vazios legitimos em workspace autenticado sem acoes indevi
   expect(screen.queryByRole('alert')).toBeNull();
   expect(screen.queryByRole('button', { name: 'Remover' })).toBeNull();
 
-  fireEvent.click(screen.getByRole('button', { name: 'Anotações Pessoais' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Anotações' }));
   expect(
-    screen.getByText('Selecione um estudo acima para visualizar e editar suas notas contextuais.')
+    screen.getByText('Escolhe um estudo para ler e editar as tuas anotações.')
   ).toBeInTheDocument();
   expect(screen.queryByRole('alert')).toBeNull();
   expect(screen.queryByRole('button', { name: 'Adicionar Nota' })).toBeNull();
-  expect(screen.queryByTitle('Editar Nota (CAS)')).toBeNull();
+  expect(screen.queryByTitle('Editar anotação')).toBeNull();
   expect(screen.queryByTitle('Eliminar Nota')).toBeNull();
 });
 
@@ -215,11 +215,11 @@ it('cria nota para o estudo selecionado na versao atual, apara espacos e limpa i
 
   mount();
 
-  fireEvent.click(screen.getByRole('button', { name: 'Anotações Pessoais' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Anotações' }));
   await screen.findByRole('option', { name: 'GEN 1:1 (v3)' });
   fireEvent.change(screen.getByRole('combobox'), { target: { value: studyId } });
 
-  const input = await screen.findByPlaceholderText(/Escreva uma nova anotação/);
+  const input = await screen.findByPlaceholderText(/Escreve uma nova anotação/);
   fireEvent.change(input, { target: { value: '   Nota técnica com espaços limpos.   ' } });
 
   fireEvent.click(screen.getByRole('button', { name: 'Adicionar Nota' }));
@@ -320,7 +320,7 @@ it('ao alternar estudo selecionado descarta rascunho e reinicia cursor preservan
 
   mount();
 
-  fireEvent.click(screen.getByRole('button', { name: 'Anotações Pessoais' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Anotações' }));
   await screen.findByRole('option', { name: 'GEN 1:1 (v3)' });
   fireEvent.change(screen.getByRole('combobox'), { target: { value: studyId } });
 
@@ -330,7 +330,7 @@ it('ao alternar estudo selecionado descarta rascunho e reinicia cursor preservan
   fireEvent.click(nextPageBtn);
   expect(await screen.findByText('Nota técnica página 2')).toBeInTheDocument();
 
-  const draftInput = screen.getByPlaceholderText(/Escreva uma nova anotação/);
+  const draftInput = screen.getByPlaceholderText(/Escreve uma nova anotação/);
   fireEvent.change(draftInput, {
     target: { value: 'Rascunho a ser descartado ao mudar de estudo' },
   });
@@ -338,7 +338,7 @@ it('ao alternar estudo selecionado descarta rascunho e reinicia cursor preservan
 
   fireEvent.change(screen.getByRole('combobox'), { target: { value: secondStudyId } });
 
-  expect(screen.getByPlaceholderText(/Escreva uma nova anotação/)).toHaveValue('');
+  expect(screen.getByPlaceholderText(/Escreve uma nova anotação/)).toHaveValue('');
   expect(screen.getByRole('button', { name: 'Página anterior' })).toBeDisabled();
   expect(
     calls().some(
@@ -351,7 +351,7 @@ it('ao alternar estudo selecionado descarta rascunho e reinicia cursor preservan
     await screen.findByText('Nenhuma anotação associada a este estudo ainda.')
   ).toBeInTheDocument();
 
-  const freshInput = screen.getByPlaceholderText(/Escreva uma nova anotação/);
+  const freshInput = screen.getByPlaceholderText(/Escreve uma nova anotação/);
   fireEvent.change(freshInput, {
     target: { value: 'Nova anotação vinculada ao segundo estudo.' },
   });
@@ -441,14 +441,14 @@ it('abrir edicao normal nao exibe conflito, espacos nao disparam escrita e salva
 
   mount();
 
-  fireEvent.click(screen.getByRole('button', { name: 'Anotações Pessoais' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Anotações' }));
   await screen.findByRole('option', { name: 'GEN 1:1 (v3)' });
   fireEvent.change(screen.getByRole('combobox'), { target: { value: studyId } });
 
   expect(await screen.findByText('Nota técnica inicial para edição.')).toBeInTheDocument();
 
-  fireEvent.click(screen.getByTitle('Editar Nota (CAS)'));
-  await screen.findByText(/Editar Anotação \(Revisão CAS r1\)/);
+  fireEvent.click(screen.getByTitle('Editar anotação'));
+  await screen.findByText(/Editar anotação/);
 
   expect(screen.queryByRole('button', { name: 'Carregar revisão atual' })).toBeNull();
   expect(screen.queryByText(/A nota foi alterada noutro local/)).toBeNull();
@@ -456,15 +456,15 @@ it('abrir edicao normal nao exibe conflito, espacos nao disparam escrita e salva
 
   const editInput = screen.getByLabelText('Rascunho da anotação');
   fireEvent.change(editInput, { target: { value: '    ' } });
-  fireEvent.click(screen.getByRole('button', { name: 'Salvar Revisão' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Guardar alterações' }));
   expect(calls().some((c) => c.options?.method === 'PATCH')).toBe(false);
 
   fireEvent.change(editInput, { target: { value: 'Alteração com colisão CAS esperada' } });
-  fireEvent.click(screen.getByRole('button', { name: 'Salvar Revisão' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Guardar alterações' }));
 
   expect(
     await screen.findByText(
-      'A nota foi alterada noutro local. O seu rascunho foi preservado. Carregue a revisão atual e compare antes de guardar.'
+      'A nota foi alterada noutro local. O teu rascunho foi preservado. Carrega a revisão atual e compare antes de guardar.'
     )
   ).toBeInTheDocument();
   expect(screen.getByRole('button', { name: 'Carregar revisão atual' })).toBeInTheDocument();
@@ -474,8 +474,8 @@ it('abrir edicao normal nao exibe conflito, espacos nao disparam escrita e salva
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
-  fireEvent.click(screen.getByTitle('Editar Nota (CAS)'));
-  await screen.findByText(/Editar Anotação \(Revisão CAS r1\)/);
+  fireEvent.click(screen.getByTitle('Editar anotação'));
+  await screen.findByText(/Editar anotação/);
 
   expect(screen.queryByRole('button', { name: 'Carregar revisão atual' })).toBeNull();
   expect(screen.queryByRole('alert')).toBeNull();
@@ -484,7 +484,7 @@ it('abrir edicao normal nao exibe conflito, espacos nao disparam escrita e salva
   fireEvent.change(screen.getByLabelText('Rascunho da anotação'), {
     target: { value: 'Revisão técnica válida e persistida.' },
   });
-  fireEvent.click(screen.getByRole('button', { name: 'Salvar Revisão' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Guardar alterações' }));
 
   await waitFor(() => {
     expect(screen.queryByRole('dialog')).toBeNull();
@@ -555,19 +555,19 @@ it('eliminar estudo selecionado limpa selecao de notas e cursores enquanto elimi
 
   mount();
 
-  fireEvent.click(screen.getByRole('button', { name: 'Anotações Pessoais' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Anotações' }));
   await screen.findByRole('option', { name: 'GEN 1:1 (v3)' });
   fireEvent.change(screen.getByRole('combobox'), { target: { value: studyId } });
   expect(await screen.findByText('Nota técnica vinculada ao estudo 1.')).toBeInTheDocument();
 
-  fireEvent.click(screen.getByRole('button', { name: /Estudos Recentes/i }));
+  fireEvent.click(screen.getByRole('button', { name: /Estudos/i }));
   const study2Heading = await screen.findByText('GEN 1:2');
   const study2Article = study2Heading.closest('article')!;
-  const deleteBtn2 = within(study2Article).getByRole('button', { name: 'Excluir estudo' });
+  const deleteBtn2 = within(study2Article).getByRole('button', { name: 'Eliminar estudo' });
   fireEvent.click(deleteBtn2);
 
   const confirmDeleteBtn = await screen.findByRole('button', {
-    name: 'Excluir definitivamente',
+    name: 'Eliminar definitivamente',
   });
   fireEvent.click(confirmDeleteBtn);
 
@@ -581,19 +581,19 @@ it('eliminar estudo selecionado limpa selecao de notas e cursores enquanto elimi
     ).toBe(true);
   });
 
-  fireEvent.click(screen.getByRole('button', { name: 'Anotações Pessoais' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Anotações' }));
   const selectBefore = screen.getByRole('combobox') as HTMLSelectElement;
   expect(selectBefore.value).toBe(studyId);
   expect(screen.getByText('Nota técnica vinculada ao estudo 1.')).toBeInTheDocument();
 
-  fireEvent.click(screen.getByRole('button', { name: /Estudos Recentes/i }));
+  fireEvent.click(screen.getByRole('button', { name: /Estudos/i }));
   const study1Heading = await screen.findByText('GEN 1:1');
   const study1Article = study1Heading.closest('article')!;
-  const deleteBtn1 = within(study1Article).getByRole('button', { name: 'Excluir estudo' });
+  const deleteBtn1 = within(study1Article).getByRole('button', { name: 'Eliminar estudo' });
   fireEvent.click(deleteBtn1);
 
   const confirmDeleteBtn1 = await screen.findByRole('button', {
-    name: 'Excluir definitivamente',
+    name: 'Eliminar definitivamente',
   });
   fireEvent.click(confirmDeleteBtn1);
 
@@ -607,11 +607,11 @@ it('eliminar estudo selecionado limpa selecao de notas e cursores enquanto elimi
     ).toBe(true);
   });
 
-  fireEvent.click(screen.getByRole('button', { name: 'Anotações Pessoais' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Anotações' }));
   const selectAfter = screen.getByRole('combobox') as HTMLSelectElement;
   expect(selectAfter.value).toBe('');
   expect(
-    screen.getByText('Selecione um estudo acima para visualizar e editar suas notas contextuais.')
+    screen.getByText('Escolhe um estudo para ler e editar as tuas anotações.')
   ).toBeInTheDocument();
-  expect(screen.queryByPlaceholderText(/Escreva uma nova anotação/)).toBeNull();
+  expect(screen.queryByPlaceholderText(/Escreve uma nova anotação/)).toBeNull();
 });

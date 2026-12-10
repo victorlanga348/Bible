@@ -40,12 +40,12 @@ export function CrossRefPanel({ reference, onNavigateToPassage }: CrossRefPanelP
         </div>
       ) : error ? (
         <div className="p-[0.75rem] rounded-[var(--radius-md)] border border-[var(--danger-border)] bg-[var(--danger-bg)] text-[var(--danger-foreground)] text-[0.75rem]">
-          {error instanceof Error ? error.message : 'Erro ao buscar referências cruzadas.'}
+          {error instanceof Error ? error.message : 'Não foi possível carregar as referências. Tenta novamente.'}
         </div>
       ) : relations.length === 0 ? (
         <div className="p-[1.5rem] text-center border border-[var(--border)] rounded-[var(--radius-md)] text-[0.8rem] text-[var(--foreground-muted)] space-y-[0.35rem]">
           <AlertCircle className="w-[1.5rem] h-[1.5rem] mx-auto opacity-40" />
-          <p>Nenhuma referência cruzada catalogada para esta passagem.</p>
+          <p>Ainda não há referências cruzadas para esta passagem.</p>
         </div>
       ) : (
         <div className="space-y-[0.75rem]">
@@ -73,7 +73,7 @@ export function CrossRefPanel({ reference, onNavigateToPassage }: CrossRefPanelP
 
               <div className="flex justify-between items-center text-[0.7rem] text-[var(--foreground-muted)] pt-[0.25rem] border-t border-[var(--border)]/60">
                 <span>Avaliação: Interpretação do utilizador</span>
-                <span>{rel.evidence.length} evidência(s)</span>
+                <span>{rel.evidence.length} {rel.evidence.length === 1 ? 'fonte' : 'fontes'}</span>
               </div>
             </article>
           ))}

@@ -31,7 +31,7 @@ describe('application sign-in interface', () => {
   it('uses the official Google callback and verifies local identity before announcing access', async () => {
     shell();
     fireEvent.click(await screen.findByRole('button', { name: 'Continuar com Google' }));
-    await screen.findByText('Sessão Ativa');
+    await screen.findByText('Conta ligada');
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
     expect(initialize).toHaveBeenCalledWith(expect.objectContaining({ client_id: '123456789012-protocoltest.apps.googleusercontent.com', nonce: 'n'.repeat(43), auto_select: false }));
     const exchange = vi.mocked(fetch).mock.calls.find(([url]) => String(url).endsWith('/auth/google'));
@@ -56,10 +56,10 @@ describe('application sign-in interface', () => {
   });
   it('clears a verified session through the account controls', async () => {
     shell(); fireEvent.click(await screen.findByRole('button', { name: 'Continuar com Google' }));
-    await screen.findByText('Sessão Ativa');
+    await screen.findByText('Conta ligada');
     fireEvent.click(screen.getByRole('button', { name: 'Gerir conta' }));
     fireEvent.click(screen.getByRole('button', { name: 'Sair da conta' }));
-    expect(screen.getByText('Sem sessão')).toBeInTheDocument();
+    expect(screen.getByText('Leitura livre')).toBeInTheDocument();
   });
   it.each([
     { clientId: 'invalid-client', nonce: 'n'.repeat(43) },
@@ -79,7 +79,7 @@ describe('application sign-in interface', () => {
     });
     shell(); fireEvent.click(await screen.findByRole('button', { name: 'Continuar com Google' }));
     expect(await screen.findByRole('alert')).toHaveTextContent('Google');
-    expect(screen.queryByText('Sessão Ativa')).not.toBeInTheDocument();
+    expect(screen.queryByText('Conta ligada')).not.toBeInTheDocument();
   });
   it('does not initialize Google after the access dialog has been closed', async () => {
     let finish!: (response: Response) => void;
