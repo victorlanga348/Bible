@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import '@testing-library/jest-dom/vitest';
 import type { WorkspaceNoteDto } from '../shared/api/contracts';
 
-describe('Espaço de Estudo & Workspace (Notas CAS e Favoritos)', () => {
+describe('Meus estudos (Notas CAS e Favoritos)', () => {
   it('garante que a nota armazena a revisão inteira para controle CAS', () => {
     const mockNote: WorkspaceNoteDto = {
       id: 'uuid-note-1',

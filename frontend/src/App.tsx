@@ -10,6 +10,7 @@ import { StudyView } from './features/studies/study-view';
 import { SourcesView } from './features/sources/sources-view';
 import { HistoryView } from './features/workspace/history-view';
 import { ContextPanel } from './features/assistant/context-panel';
+import { AssistantView } from './features/assistant/assistant-view';
 
 export function AppContent() {
   const [activeTab, setActiveTab] = useState<NavTab>('reader');
@@ -17,7 +18,7 @@ export function AppContent() {
   const [activeStudy, setActiveStudy] = useState<{ id: string; version: number; scope?: 'book' } | null>(null);
   const [selectedStudy, setSelectedStudy] = useState<{ id: string; version: number } | null>(null);
   const [readerTarget, setReaderTarget] = useState<string>();
-  const [isContextOpen, setIsContextOpen] = useState(() => !window.matchMedia('(max-width: 1023px)').matches);
+  const [isContextOpen, setIsContextOpen] = useState(false);
   const [isFocusMode, setIsFocusMode] = useState<boolean>(false);
 
   const handleStudyPassage = useCallback((refStr: string) => {
@@ -67,7 +68,7 @@ export function AppContent() {
       onToggleContext={() => setIsContextOpen(!isContextOpen)}
       isFocusMode={isFocusMode}
       onToggleFocusMode={toggleFocusMode}
-      contextPanel={
+      contextPanel={activeTab !== 'assistant' ? (
         <ContextPanel
           activeStudyId={activeStudy?.id}
           activeStudyVersion={activeStudy?.version}
@@ -75,8 +76,9 @@ export function AppContent() {
           activeReference={activeStudyReference}
           onNavigateToPassage={handleNavigatePassage}
           onOpenHistory={() => setActiveTab('history')}
+          onOpenAssistant={() => setActiveTab('assistant')}
         />
-      }
+      ) : undefined}
     >
       {activeTab === 'reader' && (
         <ReaderView
@@ -95,6 +97,7 @@ export function AppContent() {
           onStudyChange={handleStudyChange}
         />
       )}
+      {activeTab === 'assistant' && <AssistantView studyId={activeStudy?.id} studyVersion={activeStudy?.version ?? 1} reference={activeStudyReference} />}
       {activeTab === 'sources' && <SourcesView />}
       {activeTab === 'history' && (
         <HistoryView onOpenStudy={handleOpenStudy} onStudyDeleted={id => {

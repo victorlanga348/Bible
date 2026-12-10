@@ -6,8 +6,10 @@ import { z } from 'zod';
 import { bookStudyMessages, bookStudyResponseFormat, decodeBookStudy } from './book-study-prompt';
 import type { StudyQuestionContext, StudyQuestionDraft } from '../modules/study/domain/study-question';
 import { questionDraft, studyQuestionRequest } from './study-question-prompt';
+import type { BibleChatContext, BibleChatDraft } from '../modules/ai-assistant/domain/bible-chat';
+import { bibleChatDraft, bibleChatRequest } from './bible-chat-prompt';
 
-export const FREE_STUDY_MODEL = 'baidu/ernie-5.5-flash-preview:free';
+export const FREE_STUDY_MODEL = 'nvidia/nemotron-3.5-super-vl:free';
 const zero = z.string().regex(/^0(?:\.0+)?$/);
 const freeModel = z.object({ id: z.literal(FREE_STUDY_MODEL), pricing: z.object({ prompt: zero, completion: zero, request: zero.optional() }),
   supported_parameters: z.array(z.string()).refine(values => values.includes('response_format')), context_length: z.number().int().positive().optional() });
@@ -45,6 +47,12 @@ async function readJson(response: Response, maximum: number): Promise<unknown> {
 export class FreeStudyReading implements StudyReadingPort {
   private cooldown: { until: number; providerBusy: boolean } | undefined;
   constructor(private readonly apiKey: string, private readonly send: typeof fetch = fetch) {}
+  async answerBible(context: BibleChatContext, signal?: AbortSignal): Promise<BibleChatDraft> {
+    const request = bibleChatRequest(context);
+    const content = await this.complete(request.messages, request.schema, Boolean(context.study && context.study.chapters.length > 1), 4096, signal);
+    try { return { ...bibleChatDraft.parse(JSON.parse(content)), modelId: FREE_STUDY_MODEL, promptVersion: 'bible-chat-v1' }; }
+    catch (cause) { throw new StudyGenerationUnavailableError('Invalid Bible chat response', { cause }); }
+  }
 
   private limited(providerBusy: boolean, seconds?: number): StudyGenerationQuotaError | StudyGenerationBusyError {
     const error = providerBusy ? new StudyGenerationBusyError() : new StudyGenerationQuotaError();
@@ -80,7 +88,7 @@ export class FreeStudyReading implements StudyReadingPort {
     try { return { ...questionDraft.parse(JSON.parse(content)), modelId: FREE_STUDY_MODEL, promptVersion: 'study-question-v2' }; }
     catch (cause) { throw new StudyGenerationUnavailableError('Invalid study question response', { cause }); }
   }
-  private async complete(messages: { role: 'system' | 'user'; content: string }[], schema: unknown, wholeBook = false, outputTokens = wholeBook ? 16384 : 4096): Promise<string> {
+  private async complete(messages: { role: 'system' | 'user'; content: string }[], schema: unknown, wholeBook = false, outputTokens = wholeBook ? 16384 : 4096, signal?: AbortSignal): Promise<string> {
     if (!/^[A-Za-z0-9_-]{32,512}$/.test(this.apiKey)) throw new StudyGenerationSetupError();
     if (this.cooldown) {
       const seconds = Math.ceil((this.cooldown.until - Date.now()) / 1000);
@@ -89,8 +97,10 @@ export class FreeStudyReading implements StudyReadingPort {
     }
     if (wholeBook && Buffer.byteLength(JSON.stringify(messages), 'utf8') > 1000000) throw new StudyBookCapacityError();
     try {
+      signal?.throwIfAborted();
+      const deadline = (milliseconds: number) => signal ? AbortSignal.any([signal, AbortSignal.timeout(milliseconds)]) : AbortSignal.timeout(milliseconds);
       const modelsResponse = await this.send('https://openrouter.ai/api/v1/models', {
-        method: 'GET', redirect: 'error', signal: AbortSignal.timeout(90000), headers: { Accept: 'application/json' },
+        method: 'GET', redirect: 'error', signal: deadline(90000), headers: { Accept: 'application/json' },
       });
       if (!modelsResponse.ok) {
         if (modelsResponse.status === 429 || modelsResponse.status === 503) {
@@ -109,7 +119,7 @@ export class FreeStudyReading implements StudyReadingPort {
       });
       if (wholeBook && (Buffer.byteLength(request, 'utf8') > 1000000 || !model.context_length || Buffer.byteLength(request, 'utf8') + outputTokens > model.context_length)) throw new StudyBookCapacityError();
       const response = await this.send('https://openrouter.ai/api/v1/chat/completions', {
-        method: 'POST', redirect: 'error', signal: AbortSignal.timeout(wholeBook ? 180000 : 90000),
+        method: 'POST', redirect: 'error', signal: deadline(wholeBook ? 180000 : 90000),
         headers: { Authorization: `Bearer ${this.apiKey}`, 'Content-Type': 'application/json', Accept: 'application/json' },
         body: request,
       });

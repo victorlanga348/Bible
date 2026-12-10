@@ -12,7 +12,7 @@ import {
   DialogTitle,
   DialogDescription,
 } from '../../shared/ui/dialog';
-import { Library, ShieldCheck, ExternalLink, AlertCircle, FileText } from 'lucide-react';
+import { Library, ExternalLink, AlertCircle, FileText } from 'lucide-react';
 import { request } from '../../shared/api/http-client';
 
 export function SourcesView() {
@@ -87,10 +87,10 @@ export function SourcesView() {
       {/* Cabeçalho */}
       <div className="pb-[1.5rem] border-b border-[var(--border)] space-y-[0.35rem]">
         <h1 className="font-editorial-heading font-semibold text-[clamp(1.5rem,1.35rem+0.8vw,2.2rem)] text-[var(--foreground)]">
-          Biblioteca de Fontes Históricas
+          Fontes históricas
         </h1>
         <p className="text-[0.85rem] text-[var(--foreground-muted)] font-ui">
-          Documentos extrabíblicos homologados com integridade e direitos autorais auditados.
+          Consulta os textos usados na investigação e a origem de cada citação.
         </p>
       </div>
 
@@ -108,14 +108,14 @@ export function SourcesView() {
         ) : sources.length === 0 ? (
           <div className="text-center py-[4rem] text-[var(--foreground-muted)] font-ui">
             <Library className="w-[3rem] h-[3rem] mx-auto mb-[0.75rem] opacity-40" />
-            Nenhuma fonte histórica cadastrada no banco.
+            Ainda não há fontes históricas disponíveis.
           </div>
         ) : (
           <div className="space-y-[2rem]">
             <div className="space-y-[0.5rem] font-ui text-[0.85rem]">
               <label htmlFor="historical-source">Fonte histórica</label>
               <select id="historical-source" className="w-full border border-[var(--border)] bg-[var(--surface)] rounded-[var(--radius-sm)] p-[0.5rem]" value={selectedSourceId} onChange={event => { setSelectedSourceId(event.target.value); setSearchQuery(''); }}>
-                {sources.map(source => <option key={source.id} value={source.id}>{source.title} · {source.id}</option>)}
+                {sources.map(source => <option key={source.id} value={source.id}>{source.title}</option>)}
               </select>
             </div>
             {/* Cartão de Detalhe da Obra */}
@@ -137,16 +137,13 @@ export function SourcesView() {
                 </div>
 
                 {/* Direitos e Licença */}
-                <div className="p-[0.875rem] rounded-[var(--radius-md)] bg-[var(--surface-muted)] text-[0.8rem] font-ui space-y-[0.5rem] border border-[var(--border)]">
-                  <div className="flex items-center gap-[0.4rem] font-semibold text-[var(--foreground)]">
-                    <ShieldCheck className="w-[1rem] h-[1rem] text-[var(--accent)]" />
-                    Declaração de Direitos & Proveniência
-                  </div>
+                <details className="text-[0.85rem] font-ui space-y-[0.5rem]">
+                  <summary className="cursor-pointer font-medium text-[var(--accent)]">Direitos e origem</summary>
                   <p lang="en" className="text-[var(--foreground-muted)] leading-relaxed">
                     {activeSource.rightsStatement}
                   </p>
                   <div className="flex flex-wrap items-center justify-between gap-[0.5rem] pt-[0.35rem]">
-                    <span className="font-mono text-[0.7rem] text-[var(--foreground-muted)]">
+                    <span className="break-all font-mono text-[0.7rem] text-[var(--foreground-muted)]">
                       SHA-256: {activeSource.snapshotSha256.substring(0, 16)}...
                     </span>
                     <a
@@ -155,16 +152,16 @@ export function SourcesView() {
                       rel="noreferrer"
                       className="inline-flex items-center gap-[0.25rem] text-[var(--accent)] hover:underline text-[0.75rem]"
                     >
-                      Fonte Original <ExternalLink className="w-[0.75rem] h-[0.75rem]" />
+                      Fonte original <ExternalLink className="w-[0.75rem] h-[0.75rem]" />
                     </a>
                   </div>
-                </div>
+                </details>
 
                 {/* Limitações Hermenêuticas */}
                 <div className="p-[0.75rem] rounded-[var(--radius-md)] border border-[var(--warning-border)] bg-[var(--warning-bg)] text-[var(--warning-foreground)] text-[0.8rem] font-ui space-y-[0.25rem]">
                   <div className="flex items-center gap-[0.35rem] font-medium">
                     <AlertCircle className="w-[0.95rem] h-[0.95rem]" />
-                    Limitações Acadêmicas e de Escopo
+                    Limites desta fonte
                   </div>
                   <p lang="en" className="leading-relaxed">
                     {activeSource.limitations}
@@ -178,12 +175,13 @@ export function SourcesView() {
               <div className="flex flex-wrap items-center justify-between gap-[0.75rem]">
                 <h3 className="flex items-center gap-[0.5rem] text-[0.9rem] uppercase tracking-wider font-semibold text-[var(--foreground-muted)] font-ui">
                   <FileText className="w-[1rem] h-[1rem]" />
-                  Trechos e Parágrafos Admitidos
+                  Trechos disponíveis
                 </h3>
 
                 <div className="w-full sm:w-[16rem]">
                   <Input
                     ref={searchInput}
+                    aria-label="Pesquisar nos trechos"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Filtrar trechos..."
@@ -224,9 +222,6 @@ export function SourcesView() {
                         <span className="font-ui font-medium text-[0.85rem] text-[var(--foreground)]">
                           {ex.locator}
                         </span>
-                        <span className="font-mono text-[0.7rem] text-[var(--foreground-muted)]">
-                          SHA: {ex.textSha256.substring(0, 10)}...
-                        </span>
                       </div>
                       <p lang={activeSource?.language} className="text-[0.825rem] font-serif text-[var(--foreground-muted)] line-clamp-2 italic">
                         "{ex.text}"
@@ -248,7 +243,7 @@ export function SourcesView() {
               <DialogHeader>
                 <DialogTitle>{activeExcerpt.locator}</DialogTitle>
                 <DialogDescription>
-                  Texto histórico integral verificado e auditado criptograficamente.
+                  Trecho integral de {activeSource?.title}. Texto no idioma original da fonte.
                 </DialogDescription>
               </DialogHeader>
 
@@ -257,14 +252,15 @@ export function SourcesView() {
                   "{activeExcerpt.text}"
                 </blockquote>
 
-                <div className="p-[0.75rem] rounded-[var(--radius-md)] bg-[var(--surface-muted)] text-[0.75rem] font-ui space-y-[0.25rem] text-[var(--foreground-muted)]">
+                <details className="text-[0.75rem] font-ui space-y-[0.5rem] text-[var(--foreground-muted)]">
+                  <summary className="cursor-pointer">Verificação do texto</summary>
                   <div>
                     <strong>Hash SHA-256 do Texto:</strong>
                   </div>
-                  <code className="block p-[0.25rem] bg-[var(--background)] font-mono select-all">
+                  <code className="block break-all p-[0.25rem] bg-[var(--background)] font-mono select-all">
                     {activeExcerpt.textSha256}
                   </code>
-                </div>
+                </details>
               </div>
             </>
           )}

@@ -1,7 +1,7 @@
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { SessionProvider } from '../shared/hooks/use-session';
-import { AccountAccessProvider, AppShell } from '../shared/ui/shell';
+import { AccountAccessButton, AccountAccessProvider, AppShell } from '../shared/ui/shell';
 import { ThemeProvider } from '../shared/hooks/use-theme';
 import { PasswordSignIn } from '../shared/auth/password-sign-in';
 import { useSession } from '../shared/hooks/use-session';
@@ -20,6 +20,29 @@ function open() {
   render(<ThemeProvider><SessionProvider><AccountAccessProvider><AppShell activeTab="reader" onTabChange={vi.fn()}>Reader</AppShell></AccountAccessProvider></SessionProvider></ThemeProvider>);
   fireEvent.click(screen.getByRole('button', { name: 'Entrar na conta' }));
 }
+it('opens account access from a private page and restores focus to its action', async () => {
+  render(<ThemeProvider><SessionProvider><AccountAccessProvider><AccountAccessButton /></AccountAccessProvider></SessionProvider></ThemeProvider>);
+  const action = screen.getByRole('button', { name: 'Entrar na conta' });
+  fireEvent.click(action);
+  expect(screen.getByRole('dialog', { name: 'Entrar na conta' })).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Fechar' }));
+  await waitFor(() => expect(action).toHaveFocus());
+});
+it('focuses the private page when its account entry action disappears after login', async () => {
+  function PrivatePage() {
+    const { isAuthenticated } = useSession();
+    return isAuthenticated ? <p>Technical private page</p> : <AccountAccessButton />;
+  }
+  render(<ThemeProvider><SessionProvider><AccountAccessProvider><AppShell activeTab="study" onTabChange={vi.fn()}><PrivatePage /></AppShell></AccountAccessProvider></SessionProvider></ThemeProvider>);
+  const main = screen.getByRole('main');
+  fireEvent.click(within(main).getByRole('button', { name: 'Entrar na conta' }));
+  fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'reader@example.test' } });
+  fireEvent.change(screen.getByLabelText('Palavra-passe'), { target: { value: 'Technical account password 2026!' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Entrar com email' }));
+  await screen.findByText('Technical private page');
+  await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  expect(main).toHaveFocus();
+});
 it('offers account registration, confirms the password and establishes a verified session', async () => {
   open();
   fireEvent.click(screen.getByRole('button', { name: 'Criar conta' }));
@@ -27,7 +50,7 @@ it('offers account registration, confirms the password and establishes a verifie
   fireEvent.change(screen.getByLabelText('Palavra-passe'), { target: { value: 'Uma palavra-passe segura 123!' } });
   fireEvent.change(screen.getByLabelText('Confirmar palavra-passe'), { target: { value: 'Uma palavra-passe segura 123!' } });
   fireEvent.click(screen.getByRole('button', { name: 'Criar conta e entrar' }));
-  await screen.findByText('Sessão Ativa');
+  await screen.findByText('Conta ligada');
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   const call = vi.mocked(fetch).mock.calls.find(([url]) => String(url).endsWith('/auth/register'))!;
   expect(JSON.parse(String(call[1]?.body))).toEqual({ email: 'reader@example.test', password: 'Uma palavra-passe segura 123!' });
@@ -160,7 +183,7 @@ it('aborts a closed dialog and ignores a late registration response', async () =
   fireEvent.click(screen.getByRole('button', { name: 'Fechar' }));
   expect(call[1]?.signal?.aborted).toBe(true);
   await act(async () => { response.resolve(Response.json({ accessToken: 'late-token', tokenType: 'Bearer', expiresIn: 3600 })); });
-  expect(screen.getByText('Sem sessão')).toBeInTheDocument();
+  expect(screen.getByText('Leitura livre')).toBeInTheDocument();
   expect(vi.mocked(fetch).mock.calls.some(([url]) => String(url).endsWith('/auth/me'))).toBe(false);
 });
 it('cancels identity confirmation when the dialog closes and prevents a late session', async () => {
@@ -170,7 +193,7 @@ it('cancels identity confirmation when the dialog closes and prevents a late ses
   await waitFor(() => expect(screen.getByText('A confirmar acesso…')).toBeInTheDocument());
   fireEvent.click(screen.getByRole('button', { name: 'Fechar' }));
   await act(async () => { response.resolve(Response.json({ ownerId: 'late-owner' })); });
-  expect(screen.getByText('Sem sessão')).toBeInTheDocument();
+  expect(screen.getByText('Leitura livre')).toBeInTheDocument();
 });
 it('ignores an exchange started before a newer session generation', async () => {
   const response = deferred(); vi.mocked(fetch).mockReturnValueOnce(response.promise);

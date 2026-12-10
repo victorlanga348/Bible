@@ -75,7 +75,7 @@ it('creates on explicit action with the selected study version and appends using
   const append = calls().find(call => call.path.endsWith('/turns'));
   expect(JSON.parse(String(append?.options?.body))).toEqual({ expectedRevision: 0, question: 'Próxima pergunta técnica' });
   expect(append?.options?.signal).toBeInstanceOf(AbortSignal);
-  await screen.findByText('Turno guardado.');
+  await screen.findByText('Pergunta e resposta guardadas.');
   expect(screen.getByText('Conversa criada.')).toBeInTheDocument();
 });
 it('pages conversation summaries using the server cursor and allows returning', async () => {
@@ -100,7 +100,7 @@ it('cancels transport and ignores late success without erasing the draft', async
   expect(signal?.aborted).toBe(true);
   await act(async () => { appendDeferred?.(Response.json({ ...detail, revision: 2 })); });
   expect(screen.getByLabelText('Pergunta na conversa')).toHaveValue('Próxima pergunta técnica');
-  expect(screen.queryByText('Turno guardado.')).not.toBeInTheDocument();
+  expect(screen.queryByText('Pergunta e resposta guardadas.')).not.toBeInTheDocument();
 });
 it('aborts a pending turn when the study panel unmounts', async () => {
   deferAppend = true; const view = mount(); fireEvent.click(await screen.findByRole('button', { name: /Abrir conversa 1/i }));
@@ -154,7 +154,7 @@ it('blocks duplicate pending turns and submits exactly the trimmed UTF8 boundary
   fireEvent.submit(form); expect(calls().filter(call => call.path.endsWith('/turns'))).toHaveLength(1);
   expect(JSON.parse(String(calls().find(call => call.path.endsWith('/turns'))?.options?.body))).toEqual({ expectedRevision: 1, question: 'á'.repeat(250) });
   await act(async () => appendDeferred?.(Response.json({ ...detail, revision: 2 })));
-  await screen.findByText('Turno guardado.'); expect(input).toHaveValue(''); expect(input).toBeEnabled();
+  await screen.findByText('Pergunta e resposta guardadas.'); expect(input).toHaveValue(''); expect(input).toBeEnabled();
 });
 it('shows an empty conversation list explicitly without displaying an idle loading message', async () => {
   const original = vi.mocked(fetch).getMockImplementation()!;
@@ -190,7 +190,7 @@ it('keeps creation and deletion failures recoverable without claiming success', 
   fireEvent.click(screen.getByRole('button', { name: 'Nova conversa' })); await screen.findByLabelText('Pergunta na conversa');
   deleteStatus = 503; fireEvent.click(screen.getByRole('button', { name: 'Eliminar conversa' }));
   fireEvent.click(await screen.findByRole('button', { name: 'Confirmar eliminação da conversa' }));
-  await screen.findByText('Não foi possível eliminar a conversa. Tente novamente.');
+  await screen.findByText('Não foi possível eliminar a conversa. Tenta novamente.');
   expect(screen.getByRole('dialog')).toBeInTheDocument(); deleteStatus = 204;
   fireEvent.click(screen.getByRole('button', { name: 'Confirmar eliminação da conversa' })); await screen.findByText('Conversa eliminada.');
 });
@@ -200,5 +200,5 @@ it('enforces the UTF8 boundary and preserves a question on a recoverable model f
   fireEvent.change(question, { target: { value: 'á'.repeat(251) } }); expect(screen.getByRole('button', { name: 'Enviar na conversa' })).toBeDisabled();
   appendStatus = 503; await send(); await screen.findByText('Modelo indisponível.');
   expect(question).toHaveValue('Próxima pergunta técnica');
-  appendStatus = 200; fireEvent.click(screen.getByRole('button', { name: 'Enviar na conversa' })); await screen.findByText('Turno guardado.');
+  appendStatus = 200; fireEvent.click(screen.getByRole('button', { name: 'Enviar na conversa' })); await screen.findByText('Pergunta e resposta guardadas.');
 });

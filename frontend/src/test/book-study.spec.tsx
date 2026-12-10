@@ -252,7 +252,7 @@ describe('Book Study Frontend - StudyView (S10-T009)', () => {
     const chapterSelect = await screen.findByRole('combobox', { name: /Capítulo/i });
     fireEvent.change(chapterSelect, { target: { value: 'all' } });
 
-    const generateBtn = screen.getByRole('button', { name: /Gerar Estudo/i });
+    const generateBtn = screen.getByRole('button', { name: /Criar estudo/i });
     fireEvent.click(generateBtn);
 
     await waitFor(() => {
@@ -273,7 +273,7 @@ describe('Book Study Frontend - StudyView (S10-T009)', () => {
       </QueryClientProvider>
     );
 
-    const generateBtn = await screen.findByRole('button', { name: /Gerar Estudo/i });
+    const generateBtn = await screen.findByRole('button', { name: /Criar estudo/i });
     fireEvent.click(generateBtn);
 
     await waitFor(() => {
@@ -290,7 +290,7 @@ describe('Book Study Frontend - StudyView (S10-T009)', () => {
       </QueryClientProvider>
     );
 
-    const generateBtn = await screen.findByRole('button', { name: /Gerar Estudo/i });
+    const generateBtn = await screen.findByRole('button', { name: /Criar estudo/i });
     fireEvent.click(generateBtn);
 
     await waitFor(() => {
@@ -312,7 +312,7 @@ describe('Book Study Frontend - StudyView (S10-T009)', () => {
       </QueryClientProvider>
     );
 
-    const generateBtn = await screen.findByRole('button', { name: /Gerar Estudo/i });
+    const generateBtn = await screen.findByRole('button', { name: /Criar estudo/i });
     fireEvent.click(generateBtn);
 
     await waitFor(() => {
@@ -330,7 +330,7 @@ describe('Book Study Frontend - StudyView (S10-T009)', () => {
       </QueryClientProvider>
     );
 
-    const generateBtn = await screen.findByRole('button', { name: /Gerar Estudo/i });
+    const generateBtn = await screen.findByRole('button', { name: /Criar estudo/i });
     fireEvent.click(generateBtn);
 
     const citationSummaries = await screen.findAllByText(/Ler base bíblica:.*4:11/i);

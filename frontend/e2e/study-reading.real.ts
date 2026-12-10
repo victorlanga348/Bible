@@ -63,8 +63,8 @@ test('real study reading browser flow: register account, generate GEN 1:1 once, 
   await page.getByRole('button', { name: 'Criar conta e entrar' }).click();
   await expect(page.getByRole('dialog')).not.toBeVisible();
 
-  // 2. Navegar para Estudo Estruturado e Gerar Estudo Real GEN 1:1
-  await page.getByRole('button', { name: 'Estudo Estruturado', exact: true }).click();
+  // 2. Navegar para Criar estudo e Criar estudo Real GEN 1:1
+  await page.getByRole('button', { name: 'Estudar', exact: true }).click();
   await page.getByLabel('Referência do estudo').fill('GEN 1:1');
 
   const studyPromise = page.waitForResponse(
@@ -72,7 +72,7 @@ test('real study reading browser flow: register account, generate GEN 1:1 once, 
     { timeout: 240000 }
   );
 
-  await page.getByRole('button', { name: 'Gerar Estudo' }).click();
+  await page.getByRole('button', { name: 'Criar estudo' }).click();
   const studyResponse = await studyPromise;
   expect(studyResponse.status()).toBe(201);
   const studyData = await studyResponse.json();
@@ -113,12 +113,12 @@ test('real study reading browser flow: register account, generate GEN 1:1 once, 
   expect(hasHorizontalScrollMobile).toBe(false);
   await page.screenshot({ path: mobileScreenshot, fullPage: true });
 
-  // 7. Reabrir Histórico & Workspace e o estudo guardado
+  // 7. Reabrir Meus estudos e o estudo guardado
   // No viewport mobile (375px), o menu precisa ser aberto pelo botão "Abrir Menu"
   await page.getByRole('button', { name: 'Abrir Menu' }).click();
-  await page.getByRole('button', { name: 'Histórico & Workspace', exact: true }).click();
+  await page.getByRole('button', { name: 'Meus estudos', exact: true }).click();
 
-  // Na aba Estudos Recentes, abrir o estudo recém-criado
+  // Na aba Estudos, abrir o estudo recém-criado
   await expect(page.getByText('GEN 1:1', { exact: true }).first()).toBeVisible();
   await page.getByRole('button', { name: 'Abrir', exact: true }).first().click();
 

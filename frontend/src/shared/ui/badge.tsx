@@ -40,7 +40,7 @@ export function Badge({ classification = 'neutral', className, children, ...prop
 
 export function EpistemicBadge({ classification }: { classification: EpistemicClassification }) {
   const labels: Record<EpistemicClassification, string> = {
-    'documented-fact': 'Fato Documentado',
+    'documented-fact': 'Facto documentado',
     'inference': 'Inferência Hermenêutica',
     'tradition': 'Tradição Histórica',
     'hypothesis': 'Hipótese Debatida',

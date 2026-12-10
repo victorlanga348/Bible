@@ -133,7 +133,7 @@ export async function request<T>(endpoint: string, options: HttpRequestOptions =
       code: isTimeout ? 'TIMEOUT' : 'NETWORK_ERROR',
       message: isTimeout
         ? 'A requisição excedeu o tempo limite de resposta.'
-        : 'Falha de comunicação com o servidor. Verifique se o backend está em execução.',
+        : 'Não foi possível ligar ao serviço. Verifica a ligação e tenta novamente.',
     });
   }
 }

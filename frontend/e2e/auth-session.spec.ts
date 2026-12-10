@@ -59,7 +59,7 @@ test('verifies native browser/proxy/cookie/RSA/local JWT/PostgreSQL session tran
   expect((await page.context().cookies()).some(cookie => cookie.name === 'biblia_google_login')).toBe(false);
   if (mobile) await page.getByRole('button', { name: 'Abrir Menu' }).click();
   const workspace = page.waitForResponse(response => new URL(response.url()).pathname === '/api/workspace/studies');
-  await page.getByRole('button', { name: 'Histórico & Workspace' }).click();
+  await page.getByRole('button', { name: 'Meus estudos' }).click();
   expect((await workspace).status()).toBe(200);
   expect(Array.isArray((await (await workspace).json()).items)).toBe(true);
   await openAccount();

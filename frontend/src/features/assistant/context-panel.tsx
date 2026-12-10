@@ -30,6 +30,7 @@ interface ContextPanelProps {
   activeReference?: string;
   onNavigateToPassage?: (reference: string) => void;
   onOpenHistory?: () => void;
+  onOpenAssistant?: () => void;
 }
 
 export function ContextPanel(props: ContextPanelProps) {
@@ -43,6 +44,7 @@ function ContextPanelContent({
   activeReference = 'GEN 1:1-3',
   onNavigateToPassage,
   onOpenHistory,
+  onOpenAssistant,
 }: ContextPanelProps) {
   const [tab, setTab] = useState<'assistant' | 'notes' | 'links'>('assistant');
   const [question, setQuestion] = useState('');
@@ -71,7 +73,7 @@ function ContextPanelContent({
 
     if (!activeStudyId) {
       toast('Nenhum estudo ativo', {
-        description: 'Selecione ou gere um estudo primeiro para vincular a pergunta da IA.',
+        description: 'Abre ou cria um estudo antes de perguntar sobre as fontes.',
         type: 'warning',
       });
       return;
@@ -81,7 +83,7 @@ function ContextPanelContent({
     const byteLength = new TextEncoder().encode(trimmed).byteLength;
     if (byteLength > 500) {
       toast('Pergunta muito longa', {
-        description: `O limite máximo é de 500 bytes UTF-8. A pergunta atual possui ${byteLength} bytes.`,
+        description: 'A pergunta é demasiado longa. Encurta o texto para pesquisar.',
         type: 'warning',
       });
       return;
@@ -108,7 +110,7 @@ function ContextPanelContent({
         return;
       }
       const msg = err instanceof Error ? err.message : 'Falha na inferência da IA.';
-      toast('Erro no assistente de IA', { description: msg, type: 'error' });
+      toast('Não foi possível concluir a pesquisa', { description: msg, type: 'error' });
     } finally {
       if (abortControllerRef.current === controller) {
         abortControllerRef.current = null;
@@ -163,7 +165,7 @@ function ContextPanelContent({
           }`}
         >
           <Sparkles className="w-[0.85rem] h-[0.85rem] text-[var(--accent)]" />
-          Assistente IA
+          Investigar
         </button>
         <button
           role="tab"
@@ -209,6 +211,7 @@ function ContextPanelContent({
             className="space-y-[1.25rem]"
           >
             {tab === 'assistant' && <>
+            {onOpenAssistant && <Button type="button" size="sm" variant="outline" onClick={onOpenAssistant}>Abrir conversa bíblica</Button>}
             <StudyQuestions studyId={activeStudyId} studyVersion={activeStudyVersion} reference={activeReference} onOpenHistory={onOpenHistory} />
             {activeStudyScope !== 'book' && <section aria-label="Pesquisa histórica em Josefo" className="space-y-[1rem] border-t border-[var(--border)] pt-[1rem]">
             <h3 className="font-editorial-heading text-[1.1rem] font-semibold">Pesquisa histórica em Josefo</h3>
@@ -251,7 +254,7 @@ function ContextPanelContent({
                     variant="destructive"
                     size="sm"
                     onClick={handleCancelGeneration}
-                    aria-label="Cancelar inferência"
+                    aria-label="Cancelar pesquisa"
                     className="h-[2.25rem] px-[0.75rem]"
                   >
                     <StopCircle className="w-[0.9rem] h-[0.9rem]" />
@@ -350,7 +353,7 @@ function ContextPanelContent({
             ) : (
               <div className="text-center py-[2.5rem] text-[var(--foreground-muted)] font-ui space-y-[0.5rem]">
                 <Sparkles className="w-[2rem] h-[2rem] mx-auto opacity-30 text-[var(--accent)]" />
-                <p className="text-[0.8rem]">Nenhuma pergunta realizada para este estudo.</p>
+                <p className="text-[0.8rem]">Ainda não há pesquisas neste estudo.</p>
               </div>
             )}
             {isAuthenticated && activeStudyId && activeStudyScope !== 'book' && <ConversationPanel studyId={activeStudyId} studyVersion={activeStudyVersion} />}
@@ -368,7 +371,7 @@ function ContextPanelContent({
             {tab === 'notes' && <>
             {isAuthenticated && activeStudyId
               ? <StudyNotes studyId={activeStudyId} studyVersion={activeStudyVersion} />
-              : <p className="text-[0.8rem] text-[var(--foreground-muted)]">Entre na conta e abra um estudo para consultar as anotações.</p>}
+              : <p className="text-[0.8rem] text-[var(--foreground-muted)]">Entra na tua conta e abre um estudo para consultar as anotações.</p>}
             </>}
           </div>
 
@@ -403,3 +406,4 @@ function ContextPanelContent({
     </div>
   );
 }
+

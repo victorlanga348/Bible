@@ -85,3 +85,4 @@ export function StudyQuestions({ studyId, studyVersion, reference, onOpenHistory
     </article>)}
   </section>;
 }
+

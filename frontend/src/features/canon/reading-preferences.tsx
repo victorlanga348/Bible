@@ -22,6 +22,7 @@ export function ReadingPreferences({
   onToggleFocusMode,
 }: ReadingPreferencesProps) {
   const fontSizes: FontSizeOption[] = ['sm', 'md', 'lg', 'xl'];
+  const fontLabels: Record<FontSizeOption, string> = { sm: 'Pequeno', md: 'Médio', lg: 'Grande', xl: 'Muito grande' };
   const widths: Array<{ id: ReaderWidthOption; label: string }> = [
     { id: 'compact', label: 'Estreito' },
     { id: 'normal', label: 'Padrão' },
@@ -38,9 +39,11 @@ export function ReadingPreferences({
             key={size}
             onClick={() => onFontSizeChange(size)}
             aria-pressed={fontSize === size}
+            aria-label={`Texto ${fontLabels[size].toLowerCase()}`}
+            title={fontLabels[size]}
             className="px-[0.5rem] py-[0.15rem] rounded-[var(--radius-sm)] text-[0.75rem] font-medium transition-colors cursor-pointer text-[var(--foreground-muted)] hover:text-[var(--foreground)] aria-pressed:bg-[var(--surface)] aria-pressed:text-[var(--foreground)] aria-pressed:shadow-xs aria-pressed:font-semibold"
           >
-            {size.toUpperCase()}
+            <span aria-hidden="true" style={{ fontSize: { sm: '0.75rem', md: '0.875rem', lg: '1rem', xl: '1.125rem' }[size] }}>A</span>
           </button>
         ))}
       </div>
@@ -64,18 +67,19 @@ export function ReadingPreferences({
         variant="ghost"
         size="sm"
         onClick={onToggleFocusMode}
-        title={isFocusMode ? 'Sair do Modo Foco (Esc)' : 'Ativar Modo Foco (Leitura Imersiva)'}
+        aria-label={isFocusMode ? 'Restaurar interface' : 'Modo de leitura'}
+        title={isFocusMode ? 'Restaurar interface (Esc)' : 'Modo de leitura'}
         className="h-[1.9rem] px-[0.6rem] gap-[0.35rem] text-[0.75rem]"
       >
         {isFocusMode ? (
           <>
             <Minimize2 className="w-[0.85rem] h-[0.85rem]" />
-            <span className="hidden sm:inline">Restaurar</span>
+            <span className="hidden sm:inline">Restaurar interface</span>
           </>
         ) : (
           <>
             <Maximize2 className="w-[0.85rem] h-[0.85rem]" />
-            <span className="hidden sm:inline">Modo Foco</span>
+            <span className="hidden sm:inline">Modo de leitura</span>
           </>
         )}
       </Button>

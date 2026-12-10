@@ -1,5 +1,7 @@
 # Sprints — Backend Bíblia App
 
+Prioridade2026-12-02: [S10-T013](S10/T013_FRONTEND_REFINEMENT.md) IN_PROGRESS após libertação de memória e retoma autorizada. Revisão agy/correções aplicadas, seletor RED/GREEN e regressão intermédia474PASS; controlos de leitura corrigidos e gates finais em validação. T012 READY preservada. As referências históricas a Codex sem agy abaixo não substituem esta autorização posterior; não declarar versão final antes dos gates.
+
 Seguimento2026-11-30: [S10-T005 recuperação e testes adicionais](S10/PROVIDER_RECOVERY_TEST_REPORT.md), IN_PROGRESS. Limites/espera corrigidos, cinco inferências Chrome gratuitas PASS incluindo NUMcompleto/revisão, regressões/cobertura e mutação dirigida documentadas; gates globais/encerramento permanecem separados.
 
 Retoma2026-11-30: S10-T005 concentra a aceitação no navegador e os gates finais. [Provas, correções e429preservados](S10/BROWSER_ACCEPTANCE_REPORT.md).

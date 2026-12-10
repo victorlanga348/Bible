@@ -14,6 +14,7 @@
     "test:coverage:transport": "vitest run --config vitest.transport.config.ts --coverage",
     "test:coverage:session": "vitest run --config vitest.session.config.ts --coverage",
     "test:mutation": "stryker run && node scripts/check-mutation.cjs global",
+    "test:mutation:serial": "stryker run stryker.serial.config.cjs && node scripts/check-mutation.cjs global",
     "test:mutation:ci": "stryker run --concurrency 2 --incremental --incrementalFile reports/mutation/global/incremental.json && node scripts/check-mutation.cjs global",
     "test:mutation:ci:force": "stryker run --concurrency 2 --force --incremental --incrementalFile reports/mutation/global/incremental.json && node scripts/check-mutation.cjs global",
     "test:mutation:transport": "stryker run stryker.transport.config.json && node scripts/check-mutation.cjs transport",

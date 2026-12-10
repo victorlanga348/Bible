@@ -21,6 +21,6 @@ it('boots the real application entrypoint and renders authentic scripture withou
     : Response.json({ ...studyFixture().passage, chapter: 1, bookCode: 'GEN', previousChapter: null, nextChapter: null })));
   await act(async () => { await import('../main'); });
   expect(await screen.findByRole('heading', { name: 'Gênesis 1' })).toBeInTheDocument();
-  expect(screen.getByText('Sem sessão')).toBeInTheDocument();
+  expect(screen.getByText('Leitura livre')).toBeInTheDocument();
   expect(screen.getByText(studyFixture().passage.verses[0].text.trim())).toBeInTheDocument();
 });

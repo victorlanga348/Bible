@@ -15,7 +15,7 @@ import {
 } from '../../shared/ui/dialog';
 import {
   Compass,
-  Sparkles,
+  BookMarked,
   BookOpen,
   Layers,
   History,
@@ -29,6 +29,7 @@ import { ApiError } from '../../shared/api/http-client';
 import { StudyReading } from './study-reading';
 import { BookStudyReading } from './book-study-reading';
 import { AuthorshipDetails } from './authorship-details';
+import { AccountAccessButton } from '../../shared/ui/shell';
 
 interface StudyViewProps {
   initialReference?: string;
@@ -37,8 +38,10 @@ interface StudyViewProps {
   onStudyChange?: (study: StudyViewDto | null) => void;
 }
 
+const referencePattern = /^([A-Za-z0-9]{3})(?:\s+([0-9]+)(?::([0-9]+)(?:-([0-9]+))?)?)?$/;
+
 function parseRef(raw: string) {
-  const match = /^([A-Za-z0-9]{3})(?:\s+([0-9]+)(?::([0-9]+)(?:-([0-9]+))?)?)?$/.exec(raw.trim());
+  const match = referencePattern.exec(raw.trim());
   if (!match) return { book: 'GEN', chapter: 1 as number | 'all', verse: 'all' as number | 'all' };
   const book = match[1]!.toUpperCase();
   const ch: number | 'all' = match[2] ? Number(match[2]) : 'all';
@@ -72,6 +75,7 @@ export function StudyView({ initialReference = 'GEN 1:1-3', activeStudyId, activ
   const chapterCount = currentBookObj?.chapterCount ?? 50;
 
   const [referenceInput, setReferenceInput] = useState<string>(initialReference);
+  const [manualReference, setManualReference] = useState(true);
   const [activeStudy, setActiveStudy] = useState<StudyViewDto | null>(null);
   const [selectedEvidence, setSelectedEvidence] = useState<StudyEvidenceDto | null>(null);
   const [versionConflict, setVersionConflict] = useState(false);
@@ -79,6 +83,7 @@ export function StudyView({ initialReference = 'GEN 1:1-3', activeStudyId, activ
   const [setupRequired, setSetupRequired] = useState(false);
 
   useEffect(() => {
+    if (manualReference) return;
     const totalVerses = passage?.verses?.length ?? 0;
     let ref = '';
     if (selectedChapter === 'all') {
@@ -89,23 +94,28 @@ export function StudyView({ initialReference = 'GEN 1:1-3', activeStudyId, activ
       ref = `${selectedBook} ${selectedChapter}:${selectedVerse}`;
     }
     setReferenceInput(ref);
-  }, [selectedBook, selectedChapter, selectedVerse, passage]);
+  }, [selectedBook, selectedChapter, selectedVerse, passage, manualReference]);
 
   const handleReferenceInputChange = (val: string) => {
+    setManualReference(true);
     setReferenceInput(val);
-    const parsed = parseRef(val);
-    if (parsed.book) setSelectedBook(parsed.book);
-    if (parsed.chapter) setSelectedChapter(parsed.chapter);
-    if (parsed.verse) setSelectedVerse(parsed.verse);
+    if (referencePattern.test(val.trim())) {
+      const parsed = parseRef(val);
+      setSelectedBook(parsed.book);
+      setSelectedChapter(parsed.chapter);
+      setSelectedVerse(parsed.verse);
+    }
   };
 
   const handleBookChange = (code: string) => {
+    setManualReference(false);
     setSelectedBook(code);
     setSelectedChapter(1);
     setSelectedVerse('all');
   };
 
   const handleChapterChange = (val: string) => {
+    setManualReference(false);
     if (val === 'all') {
       setSelectedChapter('all');
       setSelectedVerse('all');
@@ -116,6 +126,7 @@ export function StudyView({ initialReference = 'GEN 1:1-3', activeStudyId, activ
   };
 
   const handleVerseChange = (val: string) => {
+    setManualReference(false);
     setSelectedVerse(val === 'all' ? 'all' : Number(val));
   };
 
@@ -186,7 +197,7 @@ export function StudyView({ initialReference = 'GEN 1:1-3', activeStudyId, activ
       onStudyChange?.(study ?? null);
       if (err instanceof ApiError && err.code === 'STUDY_SETUP_REQUIRED') setSetupRequired(true);
       const msg = err instanceof Error ? err.message : 'Falha ao processar o estudo.';
-      toast('Erro ao gerar estudo', { description: msg, type: 'error' });
+      toast('Não foi possível criar o estudo', { description: msg, type: 'error' });
     }
   };
 
@@ -230,17 +241,17 @@ export function StudyView({ initialReference = 'GEN 1:1-3', activeStudyId, activ
     <div className="flex flex-col h-full max-w-[min(100%,76ch)] mx-auto px-[1.25rem] py-[1.5rem]">
       {/* Cabeçalho da Seção de Estudo */}
       <div className="pb-[1.5rem] border-b border-[var(--border)] space-y-[1rem]">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-[0.75rem]">
+        <div className="flex flex-col gap-[1.25rem]">
           <div>
             <h1 className="font-editorial-heading font-semibold text-[clamp(1.5rem,1.35rem+0.8vw,2.2rem)] text-[var(--foreground)]">
-              Estudo Bíblico Estruturado
+              Criar estudo
             </h1>
             <p className="text-[0.8rem] text-[var(--foreground-muted)] font-ui">
-              Compreende a passagem, reflete sobre o seu significado e aplica o que aprendeste.
+              Escolhe o livro e a passagem que queres estudar.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-[0.5rem]" role="group" aria-label="Seletor de passagem bíblica">
+          <div className="grid grid-cols-2 sm:grid-cols-3 items-start gap-[0.75rem]" role="group" aria-label="Seletor de passagem bíblica">
             <select
               aria-label="Livro"
               value={selectedBook}
@@ -255,14 +266,14 @@ export function StudyView({ initialReference = 'GEN 1:1-3', activeStudyId, activ
                   <optgroup label="Antigo Testamento">
                     {oldTestament.map((b) => (
                       <option key={b.code} value={b.code}>
-                        {b.name} ({b.code})
+                        {b.name}
                       </option>
                     ))}
                   </optgroup>
                   <optgroup label="Novo Testamento">
                     {newTestament.map((b) => (
                       <option key={b.code} value={b.code}>
-                        {b.name} ({b.code})
+                        {b.name}
                       </option>
                     ))}
                   </optgroup>
@@ -307,7 +318,7 @@ export function StudyView({ initialReference = 'GEN 1:1-3', activeStudyId, activ
               disabled={createStudyMutation.isPending}
               onChange={(e) => handleReferenceInputChange(e.target.value)}
               placeholder="Ex: GEN 1:1-3, ROM 8:28"
-              className="w-[8.5rem] h-[2.25rem] text-[0.825rem]"
+              className="w-full min-h-[2.75rem] text-[0.875rem]"
             />
 
             {selectedChapter === 'all' && (
@@ -322,10 +333,10 @@ export function StudyView({ initialReference = 'GEN 1:1-3', activeStudyId, activ
               onClick={() => handleGenerateStudy(referenceInput)}
               className="h-[2.25rem]"
             >
-              <Sparkles className="w-[0.9rem] h-[0.9rem]" />
-              Gerar Estudo
+              <BookMarked className="w-[0.9rem] h-[0.9rem]" />
+              Criar estudo
             </Button>
-            {selectedChapter === 'all' && <p id="study-verses-included" className="w-full font-ui text-[0.8rem] text-[var(--foreground-muted)]">
+            {selectedChapter === 'all' && <p id="study-verses-included" className="col-span-full font-ui text-[0.8rem] text-[var(--foreground-muted)]">
               Todos os versículos deste livro já estão incluídos.
             </p>}
           </div>
@@ -334,16 +345,14 @@ export function StudyView({ initialReference = 'GEN 1:1-3', activeStudyId, activ
 
       {/* Conteúdo do Estudo */}
       <div className="flex-1 py-[1.5rem]">
-        {setupRequired && <section aria-label="Configurar estudo gratuito" className="mb-[1.5rem] space-y-[0.75rem] border-b border-[var(--border)] pb-[1.5rem] font-ui text-[0.875rem] leading-relaxed">
-          <h2 className="font-editorial-heading text-[1.25rem] font-semibold">Ativar o estudo gratuito</h2>
-          <p>Cria uma chave em <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noreferrer" className="text-[var(--accent)] underline">openrouter.ai</a>, sem comprar créditos. No terminal desta pasta, executa:</p>
-          <code className="block rounded-[var(--radius-sm)] bg-[var(--surface-muted)] p-[0.75rem] break-words">npm.cmd run configure:study</code>
-          <p>A chave é introduzida de forma oculta no terminal e fica neste computador. Depois, tenta gerar o estudo novamente.</p>
+        {setupRequired && <section aria-label="Configuração necessária" className="mb-[1.5rem] space-y-[0.75rem] border-b border-[var(--border)] pb-[1.5rem] font-ui text-[0.875rem] leading-relaxed">
+          <h2 className="font-editorial-heading text-[1.25rem] font-semibold">Configuração necessária</h2>
+          <p>Este estudo ainda não está disponível neste ambiente. Verifica a configuração local e tenta novamente.</p>
         </section>}
-        {versionConflict && <div role="alert" className="pb-[1rem]"><p>O estudo foi alterado. Consulte a versão atual antes de criar outra versão.</p><Button size="sm" onClick={() => { setActiveStudy(null); setReadLatest(true); setVersionConflict(false); }}>Carregar versão atual</Button></div>}
+        {versionConflict && <div role="alert" className="pb-[1rem]"><p>O estudo foi alterado. Consulta a versão atual antes de criar outra versão.</p><Button size="sm" onClick={() => { setActiveStudy(null); setReadLatest(true); setVersionConflict(false); }}>Carregar versão atual</Button></div>}
         {createStudyMutation.isPending || loadingStudyDetail ? (
           <div className="space-y-[1.25rem]" role="status">
-            {createStudyMutation.isPending && <p role="status" className="font-ui text-[0.875rem]">{selectedChapter === 'all' ? 'A preparar o estudo de todos os capítulos do livro. Pode demorar alguns minutos.' : 'A preparar as seis respostas a partir da passagem. Aguarda a confirmação antes de repetir o pedido.'}</p>}
+            {createStudyMutation.isPending && <p role="status" className="font-ui text-[0.875rem]">{selectedChapter === 'all' ? 'A preparar o estudo de todos os capítulos do livro. Pode demorar alguns minutos.' : 'A preparar o estudo. Aguarda sem repetir o pedido.'}</p>}
             <StudyCardSkeleton />
             <StudyCardSkeleton />
             <StudyCardSkeleton />
@@ -358,8 +367,9 @@ export function StudyView({ initialReference = 'GEN 1:1-3', activeStudyId, activ
                 Entra para guardar os teus estudos
               </h3>
               <p className="text-[0.85rem] text-[var(--foreground-muted)] font-ui max-w-[42ch] mx-auto leading-relaxed">
-                Cria uma conta com email e palavra-passe ou entra na tua conta para criar e consultar estudos estruturados. Usa a opção Entrar na conta no menu da aplicação.
+                Entra na tua conta para criar estudos e retomá-los mais tarde.
               </p>
+              <AccountAccessButton />
             </div>
           </div>
         ) : study ? (
@@ -388,13 +398,13 @@ export function StudyView({ initialReference = 'GEN 1:1-3', activeStudyId, activ
                     Criar nova versão
                   </Button>
                   <span className="text-[0.75rem] text-[var(--foreground-muted)] font-ui">
-                    {new Date(study.createdAt).toLocaleDateString('pt-BR')}
+                    {new Date(study.createdAt).toLocaleDateString('pt-MZ')}
                   </span>
                 </div>
               </div>
 
               {/* Versículos do Estudo */}
-              {study.bookReading ? <p className="font-ui text-[0.875rem] text-[var(--foreground-muted)]">{study.bookReading.context.chapters.length} capítulos · {study.bookReading.context.chapters.reduce((total, chapter) => total + chapter.verses.length, 0)} versículos incluídos</p> : <div className="pt-[0.5rem] border-t border-[var(--border)] text-[0.95rem] font-scripture italic text-[var(--foreground-muted)] leading-relaxed">
+              {study.bookReading ? <p className="font-ui text-[0.875rem] text-[var(--foreground-muted)]">{study.bookReading.context.chapters.length} capítulos · {study.bookReading.context.chapters.reduce((total, chapter) => total + chapter.verses.length, 0)} versículos incluídos</p> : !study.reading && <div className="pt-[0.5rem] border-t border-[var(--border)] text-[0.95rem] font-scripture italic text-[var(--foreground-muted)] leading-relaxed">
                 {study.passage.verses.map((v) => (
                   <span key={v.number} className="mr-[0.35rem]">
                     <sup className="font-ui font-semibold text-[0.7rem] mr-[0.15rem]">{v.number}</sup>
@@ -414,7 +424,7 @@ export function StudyView({ initialReference = 'GEN 1:1-3', activeStudyId, activ
             </>}
 
             <details open={!study.reading && !study.bookReading} className="space-y-[1.25rem]">
-              <summary className="cursor-pointer font-ui text-[0.9rem] text-[var(--accent)]">Consultar investigação complementar e cobertura das fontes</summary>
+              <summary className="cursor-pointer font-ui text-[0.9rem] text-[var(--accent)]">Fontes e investigação complementar</summary>
 
             {/* As 6 Seções Canônicas de Investigação */}
             <div className="space-y-[1.25rem]">
@@ -507,7 +517,7 @@ export function StudyView({ initialReference = 'GEN 1:1-3', activeStudyId, activ
           </div>
         ) : (
           <div className="text-center py-[4rem] text-[var(--foreground-muted)] font-ui">
-            Nenhum estudo ativo. Digite uma passagem e clique em "Gerar Estudo".
+            Escolhe uma passagem acima e seleciona Criar estudo para começar.
           </div>
         )}
       </div>
@@ -520,7 +530,7 @@ export function StudyView({ initialReference = 'GEN 1:1-3', activeStudyId, activ
               <DialogHeader>
                 <DialogTitle>Evidência Histórica Documentada</DialogTitle>
                 <DialogDescription>
-                  Trecho extraído e auditado criptograficamente das fontes homologadas.
+                  Consulta o trecho original e a sua origem.
                 </DialogDescription>
               </DialogHeader>
 
@@ -528,13 +538,14 @@ export function StudyView({ initialReference = 'GEN 1:1-3', activeStudyId, activ
                 <div className="p-[0.75rem] rounded-[var(--radius-md)] bg-[var(--surface-muted)] border border-[var(--border)] space-y-[0.35rem]">
                   <div className="text-[0.75rem] text-[var(--foreground-muted)]">Localizador na Obra:</div>
                   <div className="font-semibold text-[var(--foreground)]">{selectedEvidence.locator}</div>
-                  <div className="text-[0.75rem] text-[var(--foreground-muted)] font-mono">
-                    SHA-256: {selectedEvidence.textSha256.substring(0, 24)}...
-                  </div>
+                  <details className="text-[0.75rem] text-[var(--foreground-muted)]">
+                    <summary className="cursor-pointer">Verificação do texto</summary>
+                    <code className="break-all">SHA-256: {selectedEvidence.textSha256}</code>
+                  </details>
                 </div>
 
                 {selectedEvidence.quote && (
-                  <blockquote className="border-l-2 border-[var(--accent)] pl-[0.85rem] italic text-[0.9rem] font-serif text-[var(--foreground)] leading-relaxed">
+                  <blockquote lang="en" className="border-l border-[var(--accent)] pl-[0.85rem] italic text-[0.9rem] font-serif text-[var(--foreground)] leading-relaxed">
                     "{selectedEvidence.quote}"
                   </blockquote>
                 )}
@@ -551,7 +562,7 @@ export function StudyView({ initialReference = 'GEN 1:1-3', activeStudyId, activ
                 <div className="flex justify-between items-center pt-[0.5rem] border-t border-[var(--border)]">
                   <Badge classification="documented-fact" className="gap-[0.25rem]">
                     <ShieldCheck className="w-[0.8rem] h-[0.8rem]" />
-                    Status: {selectedEvidence.availability}
+                    {{ available: 'Fonte disponível', restricted: 'Acesso restrito', missing: 'Fonte indisponível' }[selectedEvidence.availability]}
                   </Badge>
                   <a
                     href={selectedEvidence.rightsUrl}

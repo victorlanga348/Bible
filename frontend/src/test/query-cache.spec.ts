@@ -14,6 +14,7 @@ describe('query cache separation and retry behavior', () => {
       keys.canon.resolved('porbr2018', 'GEN 1:1'), keys.canon.resolved('porbr2018', 'JHN 3:16'),
       keys.sources.excerpts('source-a'), keys.sources.excerpts('source-a', 'search'),
       keys.studies.detail('study-a'), keys.studies.detail('study-a', 2),
+      keys.studies.questions('study-a', 1), keys.studies.questions('study-a', 2), keys.studies.questions('study-b', 1),
       keys.workspace.studies(), keys.workspace.studies('next-page'),
       keys.workspace.notes('study-a'), keys.workspace.notes('study-a', 2),
       keys.workspace.favorites(), keys.workspace.favorites('next-page'),

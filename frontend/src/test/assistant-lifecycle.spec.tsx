@@ -38,11 +38,11 @@ it('aborts on study change and discards a late result even if transport ignores 
   const view = mount(); await send(); view.changeStudy(); expect(signal?.aborted).toBe(true);
   await act(async () => { complete(result); });
   expect(screen.queryByText('Análise de IA concluída.')).not.toBeInTheDocument();
-  expect(screen.getByText('Nenhuma pergunta realizada para este estudo.')).toBeInTheDocument();
+  expect(screen.getByText('Ainda não há pesquisas neste estudo.')).toBeInTheDocument();
 });
 it('gives submit and cancellation controls accessible names and discards cancelled success', async () => {
   mount(); expect(screen.getByRole('button', { name: 'Enviar pergunta' })).toBeDisabled(); await send();
-  fireEvent.click(screen.getByRole('button', { name: 'Cancelar inferência' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Cancelar pesquisa' }));
   expect(signal?.aborted).toBe(true);
   expect(screen.getByRole('button', { name: 'Enviar pergunta' })).toBeInTheDocument();
   await act(async () => { complete(result); });

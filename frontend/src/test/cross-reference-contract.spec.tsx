@@ -33,7 +33,7 @@ it('uses the backend citation/user-interpretation contract and invalidates the l
   }
   const navigate = vi.fn(); client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   render(<QueryClientProvider client={client}><Consumer /></QueryClientProvider>);
-  await screen.findByText('ok · 0 · 0 · 0'); await screen.findByText('Nenhuma referência cruzada catalogada para esta passagem.');
+  await screen.findByText('ok · 0 · 0 · 0'); await screen.findByText('Ainda não há referências cruzadas para esta passagem.');
   fireEvent.click(screen.getByRole('button', { name: 'Criar relação técnica' }));
   await screen.findByText('Citação Direta');
   expect(screen.getByText('Avaliação: Interpretação do utilizador')).toBeInTheDocument();

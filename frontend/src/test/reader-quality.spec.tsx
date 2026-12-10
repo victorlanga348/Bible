@@ -9,7 +9,7 @@ import { ReadingPreferences } from '../features/canon/reading-preferences';
 // HTTP double with authentic verse excerpts copied from admitted porbr2018 test fixtures.
 const john = [
   { number: 16, text: 'Porque Deus amou ao mundo de tal maneira, que deu o seu Filho unigênito; para que todo aquele que nele crê não pereça, mas tenha a vida eterna. ' },
-  { number: 17, text: 'Porque Deus não mandou seu Filho ao mundo para que condenasse ao mundo; mas sim para que o mundo por ele fosse salvo; ' },
+  { number: 17, text: 'Porque Deus não mandou seu Filho ao mundo para que condenasse ao mundo; mas sim para que o mundo por ele fosse guardado; ' },
 ];
 let failPassage = false, failSearch = false;
 const clients: QueryClient[] = [];
@@ -104,12 +104,12 @@ it('resolves a range, copies its authentic text with attribution, and studies th
   await waitFor(() => expect(navigator.clipboard.writeText).toHaveBeenCalledWith(expect.stringContaining(john[0].text)));
   expect(vi.mocked(navigator.clipboard.writeText).mock.calls[0][0]).toContain('Bíblia Livre');
   expect(vi.mocked(navigator.clipboard.writeText).mock.calls[0][0]).toBe(`João 3:16,17\n16. ${john[0].text}\n17. ${john[1].text}\n(Bíblia Livre — porbr2018)`);
-  await screen.findByText('Versículos copiados com atribuição canônica.');
+  await screen.findByText('Versículos copiados com a referência.');
   await act(async () => { await new Promise(resolve => setTimeout(resolve, 2050)); });
   expect(screen.getByRole('button', { name: 'Copiar' })).toBeInTheDocument();
-  fireEvent.click(screen.getByRole('button', { name: 'Estudar Passagem' })); expect(study).toHaveBeenCalledWith('JHN 3:16-17');
+  fireEvent.click(screen.getByRole('button', { name: 'Estudar passagem' })); expect(study).toHaveBeenCalledWith('JHN 3:16-17');
   fireEvent.keyDown(screen.getByRole('button', { name: /Versículo 16/ }), { key: ' ' });
-  fireEvent.click(screen.getByRole('button', { name: 'Estudar Passagem' })); expect(study).toHaveBeenLastCalledWith('JHN 3:17');
+  fireEvent.click(screen.getByRole('button', { name: 'Estudar passagem' })); expect(study).toHaveBeenLastCalledWith('JHN 3:17');
   expect(search).toHaveValue('');
 });
 it('supports a single resolved verse, chapter-only searches and stable sorted selections', async () => {
@@ -121,7 +121,7 @@ it('supports a single resolved verse, chapter-only searches and stable sorted se
   const resolve = () => { fireEvent.change(search, { target: { value: 'Jo 3:17' } }); fireEvent.submit(search.closest('form')!); };
   resolve(); await screen.findByText('1 versículo selecionado');
   fireEvent.click(await screen.findByRole('button', { name: /Versículo 16/ }));
-  fireEvent.click(screen.getByRole('button', { name: 'Estudar Passagem' })); expect(study).toHaveBeenLastCalledWith('JHN 3:16-17');
+  fireEvent.click(screen.getByRole('button', { name: 'Estudar passagem' })); expect(study).toHaveBeenLastCalledWith('JHN 3:16-17');
   bounds = {}; resolve(); await waitFor(() => expect(screen.queryByText(/versículos? selecionad/)).not.toBeInTheDocument());
   expect(screen.queryByRole('button', { name: 'Copiar' })).not.toBeInTheDocument();
   const first = screen.getByRole('button', { name: /Versículo 16/ });
@@ -129,8 +129,8 @@ it('supports a single resolved verse, chapter-only searches and stable sorted se
 });
 it('offers restoring the reader when focus mode is already enabled', () => {
   const toggle = vi.fn(); render(<ReadingPreferences fontSize="md" readerWidth="normal" isFocusMode onToggleFocusMode={toggle} onFontSizeChange={vi.fn()} onReaderWidthChange={vi.fn()} />);
-  fireEvent.click(screen.getByTitle('Sair do Modo Foco (Esc)')); expect(toggle).toHaveBeenCalledOnce();
-  expect(screen.getByText('Restaurar')).toBeInTheDocument(); expect(screen.queryByText('Modo Foco')).not.toBeInTheDocument();
+  fireEvent.click(screen.getByTitle('Restaurar interface (Esc)')); expect(toggle).toHaveBeenCalledOnce();
+  expect(screen.getByText('Restaurar interface')).toBeInTheDocument(); expect(screen.queryByText('Modo de leitura')).not.toBeInTheDocument();
 });
 it('ignores blank search and recovers from invalid references without changing passage', async () => {
   mount(); await screen.findByRole('heading', { name: 'Gênesis 1' });
@@ -145,15 +145,23 @@ it('ignores blank search and recovers from invalid references without changing p
 it('changes reading size and width without losing selection and exposes focus action', async () => {
   const { focus } = mount(); await screen.findByRole('heading', { name: 'Gênesis 1' });
   const verse = screen.getByRole('button', { name: /Versículo 1/ }); fireEvent.click(verse);
-  for (const size of ['SM', 'LG', 'XL', 'MD']) fireEvent.click(screen.getByRole('button', { name: size }));
+  for (const size of ['Texto pequeno', 'Texto grande', 'Texto muito grande', 'Texto médio']) fireEvent.click(screen.getByRole('button', { name: size }));
   for (const width of ['Estreito', 'Amplo', 'Padrão']) fireEvent.click(screen.getByRole('button', { name: width }));
   expect(verse).toHaveAttribute('aria-pressed', 'true');
-  fireEvent.click(screen.getByTitle('Ativar Modo Foco (Leitura Imersiva)')); expect(focus).toHaveBeenCalledOnce();
+  fireEvent.click(screen.getByTitle('Modo de leitura')); expect(focus).toHaveBeenCalledOnce();
 });
 it('reports API read errors instead of rendering invented scripture', async () => {
-  failPassage = true; mount(); await screen.findByText('Erro ao Carregar o Texto Bíblico');
-  expect(screen.getByText('Leitura indisponível.')).toBeInTheDocument();
+  failPassage = true; mount(); await screen.findByText('Não foi possível carregar a passagem');
+  expect(screen.getByText('Verifica a ligação e tenta novamente.')).toBeInTheDocument();
   expect(screen.queryByRole('button', { name: /Versículo 1/ })).not.toBeInTheDocument();
+});
+it('recovers from a failed chapter load without reloading the application', async () => {
+  failPassage = true; mount();
+  const retry = await screen.findByRole('button', { name: 'Tentar carregar passagem' });
+  expect(screen.getByRole('alert')).toBeInTheDocument();
+  failPassage = false; fireEvent.click(retry);
+  await screen.findByRole('heading', { name: 'Gênesis 1' });
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
 });
 
 it('lets a cross-reference navigation recover after reference resolution fails', async () => {

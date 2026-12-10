@@ -21,14 +21,19 @@ it('propagates the loaded book scope, enables biblical questions, keeps notes an
   vi.stubGlobal('fetch', fetchMock);
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } }); clients.push(client);
   render(<QueryClientProvider client={client}><ThemeProvider><ToastProvider><AccountAccessProvider><AppContent /></AccountAccessProvider></ToastProvider></ThemeProvider></QueryClientProvider>);
-  fireEvent.click(screen.getByRole('button', { name: 'Estudo Estruturado' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Abrir ferramentas do estudo' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Estudar' }));
   fireEvent.click(screen.getByRole('button', { name: 'Report whole-book scope' }));
-  expect(await screen.findByLabelText('Pergunta sobre o estudo')).toBeEnabled();
+  expect(screen.queryByLabelText('Pergunta bíblica')).not.toBeInTheDocument();
   expect(screen.queryByLabelText('Pergunta investigativa')).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole('tab', { name: 'Referências' }));
   expect(screen.getByText(/Consulta as citações de cada resposta e do plano no estudo do livro/)).toBeInTheDocument();
   fireEvent.click(screen.getByRole('tab', { name: 'Anotações' }));
   await waitFor(() => expect(fetchMock).toHaveBeenCalled());
+  fireEvent.click(screen.getByRole('button', { name: 'Assistente' }));
+  expect(await screen.findByLabelText('Pergunta bíblica')).toBeEnabled();
+  fireEvent.click(screen.getByRole('button', { name: 'Anexar estudo aberto' }));
+  expect(await screen.findByText('JON · versão 3')).toBeVisible();
   for (const args of vi.mocked(fetch).mock.calls) {
     const path = new URL(String(args[0])).pathname;
     expect(path).not.toContain('/cross-references');

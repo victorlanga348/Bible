@@ -31,28 +31,31 @@ beforeEach(() => {
 afterEach(() => { cleanup(); clients.forEach(client => client.clear()); clients.length = 0; vi.unstubAllGlobals(); });
 function mount(view: React.ReactNode = <AppContent />) {
   const client = createQueryClient(); clients.push(client);
-  return render(<QueryClientProvider client={client}><ThemeProvider><ToastProvider><AccountAccessProvider>{view}</AccountAccessProvider></ToastProvider></ThemeProvider></QueryClientProvider>);
+  const rendered = render(<QueryClientProvider client={client}><ThemeProvider><ToastProvider><AccountAccessProvider>{view}</AccountAccessProvider></ToastProvider></ThemeProvider></QueryClientProvider>);
+  const tools = screen.queryByRole('button', { name: 'Abrir ferramentas do estudo' });
+  if (tools) fireEvent.click(tools);
+  return rendered;
 }
 
 it('does not create a private study merely by navigating to the study screen', async () => {
-  mount(); fireEvent.click(screen.getByRole('button', { name: 'Estudo Estruturado' }));
-  await screen.findByRole('button', { name: /Gerar Estudo/i });
+  mount(); fireEvent.click(screen.getByRole('button', { name: 'Estudar' }));
+  await screen.findByRole('button', { name: /Criar estudo/i });
   await new Promise(resolve => setTimeout(resolve, 25));
   expect(calls().filter(call => call.options?.method === 'POST')).toHaveLength(0);
 });
 it('reopens the saved id/version without POST and keeps it active across navigation', async () => {
-  mount(); fireEvent.click(screen.getByRole('button', { name: 'Histórico & Workspace' }));
+  mount(); fireEvent.click(screen.getByRole('button', { name: 'Meus estudos' }));
   fireEvent.click(await screen.findByRole('button', { name: 'Abrir' }));
   await waitFor(() => expect(screen.getByTestId('active-context')).toHaveTextContent(`${studyId}:3`));
   expect(calls().some(call => call.path === `/api/studies/${studyId}`)).toBe(true);
   expect(calls().filter(call => call.options?.method === 'POST')).toHaveLength(0);
   fireEvent.click(screen.getByRole('button', { name: 'Bíblia' }));
-  fireEvent.click(screen.getByRole('button', { name: 'Estudo Estruturado' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Estudar' }));
   expect(await screen.findByText('Versão 3')).toBeInTheDocument();
   expect(calls().filter(call => call.options?.method === 'POST')).toHaveLength(0);
 });
 it('creates a new version with the saved version as CAS precondition and updates the assistant', async () => {
-  mount(); fireEvent.click(screen.getByRole('button', { name: 'Histórico & Workspace' }));
+  mount(); fireEvent.click(screen.getByRole('button', { name: 'Meus estudos' }));
   fireEvent.click(await screen.findByRole('button', { name: 'Abrir' }));
   fireEvent.click(await screen.findByRole('button', { name: 'Criar nova versão' }));
   await waitFor(() => expect(screen.getByTestId('active-context')).toHaveTextContent(`${studyId}:4`));
@@ -67,17 +70,17 @@ it('requests the saved version explicitly even when the server has a newer versi
     if (parsed.pathname === `/api/studies/${studyId}`) return Response.json(studyFixture({ version: parsed.searchParams.get('version') === '3' ? 3 : 4 }));
     return original(url, options);
   });
-  mount(); fireEvent.click(screen.getByRole('button', { name: 'Histórico & Workspace' }));
+  mount(); fireEvent.click(screen.getByRole('button', { name: 'Meus estudos' }));
   fireEvent.click(await screen.findByRole('button', { name: 'Abrir' }));
   await waitFor(() => expect(screen.getByTestId('active-context')).toHaveTextContent(`${studyId}:3`));
   expect(await screen.findByText('Versão 3')).toBeInTheDocument();
   expect(vi.mocked(fetch).mock.calls.some(([url]) => new URL(String(url)).searchParams.get('version') === '3')).toBe(true);
 });
 it('writes a note against the selected version instead of silently using version one', async () => {
-  mount(<HistoryView />); fireEvent.click(screen.getByRole('button', { name: 'Anotações Pessoais' }));
+  mount(<HistoryView />); fireEvent.click(screen.getByRole('button', { name: 'Anotações' }));
   await screen.findByRole('option', { name: 'GEN 1:1 (v3)' });
   fireEvent.change(screen.getByRole('combobox'), { target: { value: studyId } });
-  fireEvent.change(await screen.findByPlaceholderText(/Escreva uma nova anotação/), { target: { value: 'Nota técnica de teste.' } });
+  fireEvent.change(await screen.findByPlaceholderText(/Escreve uma nova anotação/), { target: { value: 'Nota técnica de teste.' } });
   fireEvent.click(screen.getByRole('button', { name: 'Adicionar Nota' }));
   await waitFor(() => expect(calls().some(call => call.path.endsWith('/notes') && call.options?.method === 'POST')).toBe(true));
   const request = calls().find(call => call.path.endsWith('/notes') && call.options?.method === 'POST');
@@ -99,7 +102,7 @@ it('does not treat a favorite of another study at the same version as this study
 });
 
 it('clears active study when a new passage is started from the reader and updates input', async () => {
-  mount(); fireEvent.click(screen.getByRole('button', { name: 'Histórico & Workspace' }));
+  mount(); fireEvent.click(screen.getByRole('button', { name: 'Meus estudos' }));
   fireEvent.click(await screen.findByRole('button', { name: 'Abrir' }));
   await waitFor(() => expect(screen.getByTestId('active-context')).toHaveTextContent(`${studyId}:3`));
   fireEvent.click(screen.getByRole('button', { name: 'Bíblia' }));
@@ -111,23 +114,27 @@ it('clears active study when a new passage is started from the reader and update
 it('clears the assistant when the active study is deleted from the workspace', async () => {
   const original = vi.mocked(fetch).getMockImplementation()!;
   vi.mocked(fetch).mockImplementation(async (url, options) => options?.method === 'DELETE' ? new Response(null, { status: 204 }) : original(url, options));
-  mount(); fireEvent.click(screen.getByRole('button', { name: 'Histórico & Workspace' }));
+  mount(); fireEvent.click(screen.getByRole('button', { name: 'Meus estudos' }));
   fireEvent.click(await screen.findByRole('button', { name: 'Abrir' }));
   await waitFor(() => expect(screen.getByTestId('active-context')).toHaveTextContent(`${studyId}:3`));
-  fireEvent.click(screen.getByRole('button', { name: 'Histórico & Workspace' }));
-  fireEvent.click(await screen.findByRole('button', { name: 'Excluir estudo' }));
-  fireEvent.click(await screen.findByRole('button', { name: 'Excluir definitivamente' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Meus estudos' }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Eliminar estudo' }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Eliminar definitivamente' }));
   await waitFor(() => expect(screen.getByTestId('active-context')).toHaveTextContent('none'));
 });
 
-it('does not connect a saved selection whose actual GET fails', async () => {
+it('does not connect a failed saved selection and restores it after an explicit read retry', async () => {
   const original = vi.mocked(fetch).getMockImplementation()!;
   vi.mocked(fetch).mockImplementation(async (url, options) => new URL(String(url)).pathname === `/api/studies/${studyId}`
     ? Response.json({ error: { code: 'STUDY_NOT_FOUND', message: 'Estudo indisponível.' } }, { status: 404 }) : original(url, options));
-  mount(); fireEvent.click(screen.getByRole('button', { name: 'Histórico & Workspace' }));
+  mount(); fireEvent.click(screen.getByRole('button', { name: 'Meus estudos' }));
   fireEvent.click(await screen.findByRole('button', { name: 'Abrir' }));
-  await screen.findByRole('button', { name: /Gerar Estudo/i });
+  await screen.findByRole('button', { name: /Criar estudo/i });
   await waitFor(() => expect(screen.getByTestId('active-context')).toHaveTextContent('none'));
+  vi.mocked(fetch).mockImplementation(original);
+  fireEvent.click(screen.getByRole('button', { name: 'Tentar carregar estudo' }));
+  await waitFor(() => expect(screen.getByTestId('active-context')).toHaveTextContent(`${studyId}:3`));
+  expect(calls().filter(call => call.options?.method === 'POST')).toHaveLength(0);
 });
 
 it('disconnects the old assistant while another study is being created', async () => {
@@ -135,10 +142,10 @@ it('disconnects the old assistant while another study is being created', async (
   let complete: (response: Response) => void = () => {};
   vi.mocked(fetch).mockImplementation(async (url, options) => new URL(String(url)).pathname === '/api/studies' && options?.method === 'POST'
     ? new Promise<Response>(resolve => { complete = resolve; }) : original(url, options));
-  mount(); fireEvent.click(screen.getByRole('button', { name: 'Histórico & Workspace' }));
+  mount(); fireEvent.click(screen.getByRole('button', { name: 'Meus estudos' }));
   fireEvent.click(await screen.findByRole('button', { name: 'Abrir' }));
   await waitFor(() => expect(screen.getByTestId('active-context')).toHaveTextContent(`${studyId}:3`));
-  fireEvent.click(screen.getByRole('button', { name: /Gerar Estudo/i }));
+  fireEvent.click(screen.getByRole('button', { name: /Criar estudo/i }));
   await waitFor(() => expect(screen.getByTestId('active-context')).toHaveTextContent('none'));
   await act(async () => { complete(Response.json(studyFixture({ id: secondStudyId, version: 1 }))); });
   await waitFor(() => expect(screen.getByTestId('active-context')).toHaveTextContent(`${secondStudyId}:1`));

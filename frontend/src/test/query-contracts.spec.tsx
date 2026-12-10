@@ -18,6 +18,7 @@ import {
   useStudy,
   useConversation,
   useCrossReferences,
+  useStudyQuestion,
 } from '../shared/api/hooks';
 import {
   studyId,
@@ -67,6 +68,21 @@ afterEach(() => {
 });
 
 describe('query contracts regression suite', () => {
+  it('keeps legacy study questions bound to their version and abort signal without retrying private failures', async () => {
+    const client = createClient(), controller = new AbortController();
+    const reply = { question: 'Technical question', text: 'Technical transport answer', references: [] };
+    mockRequest.mockResolvedValueOnce(reply);
+    const { result } = renderHook(() => useStudyQuestion(), { wrapper: createWrapper(client) });
+    const input = { studyId, studyVersion: 3, question: 'Technical question', signal: controller.signal };
+    await act(async () => expect(await result.current.mutateAsync(input)).toEqual(reply));
+    expect(mockRequest).toHaveBeenCalledWith(`/studies/${studyId}/questions`, {
+      method: 'POST', token: technicalToken, body: { studyVersion: 3, question: input.question }, signal: controller.signal, timeoutMs: 300000,
+    });
+    const failure = new Error('Technical quota failure');
+    mockRequest.mockRejectedValueOnce(failure);
+    await act(async () => { await expect(result.current.mutateAsync(input)).rejects.toBe(failure); });
+    expect(mockRequest).toHaveBeenCalledTimes(2);
+  });
   describe('1. useCreateStudy e useReviseStudy', () => {
     it('useCreateStudy sends POST with exact body/token, invalidates workspace studies across two pages, and keeps source/canon fresh', async () => {
       const client = createClient();

@@ -40,11 +40,11 @@ export function ConversationPanel({ studyId, studyVersion }: { studyId: string; 
         : await append.mutateAsync({ conversationId: detail.data!.id, expectedRevision: detail.data!.revision, question: draft.trim(), signal: controller.signal });
       if (controller.signal.aborted || pending.current !== controller) return;
       setSelected(result.id); setDraft(''); setConflict(false);
-      toast(kind === 'create' ? 'Conversa criada.' : 'Turno guardado.', { type: 'success' });
+      toast(kind === 'create' ? 'Conversa criada.' : 'Pergunta e resposta guardadas.', { type: 'success' });
     } catch (failure) {
       if (controller.signal.aborted || pending.current !== controller) return;
       if (failure instanceof ApiError && failure.status === 409) setConflict(true);
-      setError(failure instanceof Error ? failure.message : 'Não foi possível concluir a operação. Tente novamente.');
+      setError(failure instanceof Error ? failure.message : 'Não foi possível concluir a operação. Tenta novamente.');
     } finally {
       if (pending.current === controller) { pending.current = null; setBusy(false); }
     }
@@ -58,11 +58,11 @@ export function ConversationPanel({ studyId, studyVersion }: { studyId: string; 
     try {
       await remove.mutateAsync(selected); setSelected(undefined); setConfirmDelete(false); setDraft('');
       toast('Conversa eliminada.', { type: 'success' });
-    } catch { setError('Não foi possível eliminar a conversa. Tente novamente.'); }
+    } catch { setError('Não foi possível eliminar a conversa. Tenta novamente.'); }
   }
   return <section aria-label="Conversas guardadas" className="space-y-[0.75rem] border-t border-[var(--border)] pt-[1rem] font-ui text-[0.8rem]">
     <h3 className="font-semibold">Conversas guardadas</h3>
-    <p className="text-[var(--foreground-muted)]">Retome perguntas do estudo. Uma conversa conserva a versão em que foi criada.</p>
+    <p className="text-[var(--foreground-muted)]">Retoma as perguntas do estudo. Uma conversa conserva a versão em que foi criada.</p>
     <Button size="sm" variant="outline" onClick={() => void run('create')} disabled={busy || remove.isPending}>Nova conversa</Button>
     {list.isLoading && <p role="status">A carregar conversas…</p>}
     {list.error && <p role="alert">Não foi possível listar as conversas. <Button size="sm" onClick={() => void list.refetch()}>Recarregar conversas</Button></p>}
@@ -82,18 +82,18 @@ export function ConversationPanel({ studyId, studyVersion }: { studyId: string; 
             {turn.analysis.limitations.map((limitation, index) => <p key={index}>{limitation}</p>)}
           </>}
         </article>)}
-        {detail.data.revision >= 20 ? <p role="status">Limite de 20 turnos atingido. Crie uma nova conversa para continuar.</p> : <form onSubmit={event => { event.preventDefault(); void run('append'); }} className="space-y-[0.5rem]">
+        {detail.data.revision >= 20 ? <p role="status">Limite de 20 turnos atingido. Cria uma nova conversa para continuar.</p> : <form onSubmit={event => { event.preventDefault(); void run('append'); }} className="space-y-[0.5rem]">
           <label htmlFor="conversation-question">Pergunta na conversa</label>
           <textarea id="conversation-question" value={draft} onChange={event => setDraft(event.target.value)} disabled={busy || remove.isPending} aria-describedby="conversation-question-limit" className="w-full min-h-[4rem] p-[0.5rem] border border-[var(--border)] bg-[var(--surface)] rounded-[var(--radius-sm)]" />
-          <p id="conversation-question-limit">{bytes}/500 bytes UTF-8</p>
+          <p id="conversation-question-limit">{bytes > 500 ? 'A pergunta é demasiado longa. Encurta o texto para enviar.' : 'Faz uma pergunta curta sobre este estudo.'}</p>
           <Button type="submit" size="sm" disabled={!bytes || bytes > 500 || conflict || busy || remove.isPending}>Enviar na conversa</Button>
         </form>}
         <Button size="sm" variant="ghost" disabled={busy || remove.isPending} onClick={() => setConfirmDelete(true)}>Eliminar conversa</Button>
       </>}
     </div>}
-    {busy && <Button size="sm" variant="outline" onClick={() => { cancel(); toast('Pedido cancelado. Recarregue as conversas para consultar o que ficou guardado.', { type: 'info' }); }}>Cancelar resposta da conversa</Button>}
+    {busy && <Button size="sm" variant="outline" onClick={() => { cancel(); toast('Pedido cancelado. Recarrega as conversas para consultar o que ficou guardado.', { type: 'info' }); }}>Cancelar resposta da conversa</Button>}
     {error && <p role="alert">{error}</p>}
-    {conflict && <div role="alert"><p>A conversa foi alterada. A pergunta foi preservada; carregue a revisão atual antes de voltar a enviar.</p><Button size="sm" onClick={() => void reload()}>Carregar conversa atual</Button></div>}
+    {conflict && <div role="alert"><p>A conversa foi alterada. A pergunta foi preservada; carrega a revisão atual antes de voltar a enviar.</p><Button size="sm" onClick={() => void reload()}>Carregar conversa atual</Button></div>}
     <Dialog open={confirmDelete} onOpenChange={open => { if (!remove.isPending) setConfirmDelete(open); }}>
       <DialogContent><DialogHeader><DialogTitle>Eliminar conversa</DialogTitle><DialogDescription>A conversa, os turnos e as análises desses turnos serão eliminados definitivamente. Outras análises independentes permanecem guardadas.</DialogDescription></DialogHeader><DialogFooter><Button variant="ghost" disabled={remove.isPending} onClick={() => setConfirmDelete(false)}>Cancelar</Button><Button variant="destructive" loading={remove.isPending} onClick={() => void deleteSelected()}>Confirmar eliminação da conversa</Button></DialogFooter></DialogContent>
     </Dialog>

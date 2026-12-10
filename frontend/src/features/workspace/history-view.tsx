@@ -39,6 +39,7 @@ import type { WorkspaceNoteDto, WorkspaceStudyItemDto } from '../../shared/api/c
 import { ApiError } from '../../shared/api/http-client';
 import { useCursorPages } from '../../shared/hooks/use-cursor-pages';
 import { CursorControls } from '../../shared/ui/cursor-controls';
+import { AccountAccessButton } from '../../shared/ui/shell';
 
 interface HistoryViewProps {
   onOpenStudy?: (study: WorkspaceStudyItemDto | string) => void;
@@ -100,7 +101,7 @@ export function HistoryView({ onOpenStudy, onStudyDeleted }: HistoryViewProps) {
       toast('Anotação adicionada ao estudo.', { type: 'success' });
     } catch (err: unknown) {
       toast('Erro ao criar anotação', {
-        description: err instanceof Error ? err.message : 'Falha na persistência da nota.',
+        description: err instanceof Error ? err.message : 'Não foi possível guardar a anotação.',
         type: 'error',
       });
     }
@@ -117,11 +118,11 @@ export function HistoryView({ onOpenStudy, onStudyDeleted }: HistoryViewProps) {
       });
       setEditingNote(null);
       setNoteConflict(false);
-      toast('Revisão da anotação salva com garantia CAS.', { type: 'success' });
+      toast('Anotação atualizada.', { type: 'success' });
     } catch (err: unknown) {
       if (err instanceof ApiError && err.status === 409) { setNoteConflict(true); setConflictReady(false); }
       toast('Conflito de revisão', {
-        description: err instanceof Error ? err.message : 'Não foi possível salvar esta revisão da nota.',
+        description: err instanceof Error ? err.message : 'Não foi possível guardar a anotação.',
         type: 'error',
       });
     }
@@ -182,10 +183,10 @@ export function HistoryView({ onOpenStudy, onStudyDeleted }: HistoryViewProps) {
       <div className="pb-[1.5rem] border-b border-[var(--border)] space-y-[0.75rem]">
         <div className="space-y-[0.25rem]">
           <h1 className="font-editorial-heading font-semibold text-[clamp(1.5rem,1.35rem+0.8vw,2.2rem)] text-[var(--foreground)]">
-            Espaço de Estudo & Workspace
+            Meus estudos
           </h1>
           <p className="text-[0.85rem] text-[var(--foreground-muted)] font-ui">
-            Histórico de investigação, anotações atômicas com CAS e favoritos por versão.
+            Retoma os teus estudos, anotações e favoritos.
           </p>
         </div>
 
@@ -193,6 +194,7 @@ export function HistoryView({ onOpenStudy, onStudyDeleted }: HistoryViewProps) {
         <div className="flex flex-wrap gap-[0.5rem] pt-[0.5rem]">
           <button
             onClick={() => setWorkspaceTab('studies')}
+            aria-pressed={workspaceTab === 'studies'}
             className={`flex items-center gap-[0.35rem] px-[0.75rem] py-[0.35rem] rounded-[var(--radius-md)] text-[0.825rem] font-ui font-medium cursor-pointer transition-colors ${
               workspaceTab === 'studies'
                 ? 'bg-[var(--surface-muted)] text-[var(--foreground)] font-semibold shadow-xs'
@@ -200,10 +202,11 @@ export function HistoryView({ onOpenStudy, onStudyDeleted }: HistoryViewProps) {
             }`}
           >
             <Clock className="w-[0.9rem] h-[0.9rem]" />
-            Estudos Recentes ({studies.length})
+            Estudos ({studies.length})
           </button>
           <button
             onClick={() => setWorkspaceTab('notes')}
+            aria-pressed={workspaceTab === 'notes'}
             className={`flex items-center gap-[0.35rem] px-[0.75rem] py-[0.35rem] rounded-[var(--radius-md)] text-[0.825rem] font-ui font-medium cursor-pointer transition-colors ${
               workspaceTab === 'notes'
                 ? 'bg-[var(--surface-muted)] text-[var(--foreground)] font-semibold shadow-xs'
@@ -211,10 +214,11 @@ export function HistoryView({ onOpenStudy, onStudyDeleted }: HistoryViewProps) {
             }`}
           >
             <FileText className="w-[0.9rem] h-[0.9rem]" />
-            Anotações Pessoais
+            Anotações
           </button>
           <button
             onClick={() => setWorkspaceTab('favorites')}
+            aria-pressed={workspaceTab === 'favorites'}
             className={`flex items-center gap-[0.35rem] px-[0.75rem] py-[0.35rem] rounded-[var(--radius-md)] text-[0.825rem] font-ui font-medium cursor-pointer transition-colors ${
               workspaceTab === 'favorites'
                 ? 'bg-[var(--surface-muted)] text-[var(--foreground)] font-semibold shadow-xs'
@@ -234,11 +238,12 @@ export function HistoryView({ onOpenStudy, onStudyDeleted }: HistoryViewProps) {
             <KeyRound className="w-[2.5rem] h-[2.5rem] mx-auto text-[var(--accent)] opacity-80" />
             <div className="space-y-[0.35rem]">
               <h3 className="font-editorial-heading text-[1.2rem] font-semibold text-[var(--foreground)]">
-                Workspace Protegido
+                Os teus estudos ficam guardados na conta
               </h3>
               <p className="text-[0.85rem] text-[var(--foreground-muted)] font-ui max-w-[42ch] mx-auto leading-relaxed">
-                Entra na tua conta para consultar os teus estudos e anotações. Se ainda não tens conta, escolhe Criar conta na janela de acesso.
+                Entra para retomar os teus estudos e anotações.
               </p>
+              <AccountAccessButton />
             </div>
           </div>
         ) : workspaceTab === 'studies' ? (
@@ -255,7 +260,7 @@ export function HistoryView({ onOpenStudy, onStudyDeleted }: HistoryViewProps) {
             ) : studies.length === 0 ? (
               <div className="text-center py-[4rem] text-[var(--foreground-muted)] font-ui space-y-[0.75rem]">
                 <Clock className="w-[3rem] h-[3rem] mx-auto opacity-40" />
-                <p>Nenhum estudo persistido ainda no workspace.</p>
+                <p>Ainda não tens estudos guardados. Escolhe Criar estudo no menu para começar.</p>
               </div>
             ) : (
               <div className="space-y-[0.75rem]">
@@ -275,13 +280,13 @@ export function HistoryView({ onOpenStudy, onStudyDeleted }: HistoryViewProps) {
                           <Badge classification="neutral">v{item.version}</Badge>
                         </div>
                         <p className="text-[0.75rem] text-[var(--foreground-muted)] font-ui">
-                          Criado em {new Date(item.createdAt).toLocaleDateString('pt-BR')} às{' '}
-                          {new Date(item.createdAt).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}
+                          Criado em {new Date(item.createdAt).toLocaleDateString('pt-MZ')} às{' '}
+                          {new Date(item.createdAt).toLocaleTimeString('pt-MZ', { hour: '2-digit', minute: '2-digit' })}
                         </p>
                       </div>
 
                       <div className="flex items-center gap-[0.5rem]">
-                        <Button variant="ghost" size="icon" aria-label="Excluir estudo" onClick={() => setStudyToDelete(item)}><Trash2 className="w-[1rem] h-[1rem]" /></Button>
+                        <Button variant="ghost" size="icon" aria-label="Eliminar estudo" onClick={() => setStudyToDelete(item)}><Trash2 className="w-[1rem] h-[1rem]" /></Button>
                         <Button
                           variant="ghost"
                           size="icon"
@@ -313,7 +318,7 @@ export function HistoryView({ onOpenStudy, onStudyDeleted }: HistoryViewProps) {
             {/* Seletor do Estudo Ativo para Vincular Notas */}
             <div className="space-y-[0.5rem]">
               <label htmlFor="workspace-study" className="text-[0.8rem] font-medium text-[var(--foreground)] font-ui">
-                Selecione o Estudo para Consultar ou Criar Notas:
+                Estudo das anotações
               </label>
               <select
                 id="workspace-study"
@@ -321,7 +326,7 @@ export function HistoryView({ onOpenStudy, onStudyDeleted }: HistoryViewProps) {
                 onChange={(e) => { setSelectedStudy(studies.find(study => study.id === e.target.value) ?? null); notePages.reset(); setNewNoteContent(''); }}
                 className="w-full rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] px-[0.75rem] py-[0.5rem] text-[0.85rem] font-ui text-[var(--foreground)] cursor-pointer"
               >
-                <option value="">Selecione um estudo persistido...</option>
+                <option value="">Escolhe um estudo…</option>
                 {studies.map((s) => (
                   <option key={s.id} value={s.id}>
                     {s.reference.normalized} (v{s.version})
@@ -338,7 +343,7 @@ export function HistoryView({ onOpenStudy, onStudyDeleted }: HistoryViewProps) {
                   <Input
                     value={newNoteContent}
                     onChange={(e) => setNewNoteContent(e.target.value)}
-                    placeholder="Escreva uma nova anotação hermenêutica para este estudo..."
+                    placeholder="Escreve uma nova anotação hermenêutica para este estudo..."
                     disabled={createNoteMutation.isPending}
                   />
                   <div className="flex justify-end">
@@ -384,7 +389,7 @@ export function HistoryView({ onOpenStudy, onStudyDeleted }: HistoryViewProps) {
                                 setEditContent(note.content);
                                 setNoteConflict(false); setConflictReady(false);
                               }}
-                              title="Editar Nota (CAS)"
+                              title="Editar anotação"
                             >
                               <Edit3 className="w-[0.85rem] h-[0.85rem]" />
                             </Button>
@@ -393,7 +398,7 @@ export function HistoryView({ onOpenStudy, onStudyDeleted }: HistoryViewProps) {
                               size="icon"
                               onClick={() => setNoteToDelete(note.id)}
                               title="Eliminar Nota"
-                              className="hover:text-rose-400"
+                              className="hover:text-[var(--danger-foreground)]"
                             >
                               <Trash2 className="w-[0.85rem] h-[0.85rem]" />
                             </Button>
@@ -401,8 +406,8 @@ export function HistoryView({ onOpenStudy, onStudyDeleted }: HistoryViewProps) {
                         </div>
 
                         <div className="flex justify-between items-center text-[0.7rem] text-[var(--foreground-muted)] pt-[0.25rem] border-t border-[var(--border)]/60">
-                          <span className="font-mono">Revisão CAS: r{note.revision}</span>
-                          <span>Atualizado em {new Date(note.updatedAt).toLocaleDateString('pt-BR')}</span>
+                          <span className="font-mono">Revisão {note.revision}</span>
+                          <span>Atualizado em {new Date(note.updatedAt).toLocaleDateString('pt-MZ')}</span>
                         </div>
                       </article>
                     ))}
@@ -411,7 +416,7 @@ export function HistoryView({ onOpenStudy, onStudyDeleted }: HistoryViewProps) {
               </div>
             ) : (
               <div className="p-[2rem] text-center border border-[var(--border)] rounded-[var(--radius-md)] text-[0.85rem] text-[var(--foreground-muted)] font-ui">
-                Selecione um estudo acima para visualizar e editar suas notas contextuais.
+                Escolhe um estudo para ler e editar as tuas anotações.
               </div>
             )}
           </div>
@@ -430,7 +435,7 @@ export function HistoryView({ onOpenStudy, onStudyDeleted }: HistoryViewProps) {
                 {favorites.map((fav) => (
                   <div
                     key={fav.id}
-                    className="p-[1rem] rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] flex items-center justify-between"
+                    className="p-[1rem] rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] flex flex-wrap items-center justify-between gap-[0.75rem]"
                   >
                     <div className="flex items-center gap-[0.5rem]">
                       <Star className="w-[1rem] h-[1rem] fill-amber-400 text-amber-400" />
@@ -462,8 +467,8 @@ export function HistoryView({ onOpenStudy, onStudyDeleted }: HistoryViewProps) {
       {((workspaceTab === 'notes' && notesQuery.error) || (workspaceTab === 'favorites' && favoritesQuery.error)) && <p role="alert">Não foi possível carregar esta página. <Button size="sm" onClick={() => void (workspaceTab === 'notes' ? notesQuery.refetch() : favoritesQuery.refetch())}>Tentar novamente</Button></p>}
 
       <Dialog open={!!studyToDelete} onOpenChange={open => { if (!open && !deleteStudyMutation.isPending) setStudyToDelete(null); }}>
-        <DialogContent><DialogHeader><DialogTitle>Excluir estudo</DialogTitle><DialogDescription>Eliminar {studyToDelete?.reference.normalized}, todas as suas versões, notas, favoritos, análises e conversas? Esta ação é definitiva.</DialogDescription></DialogHeader>
-          <DialogFooter><Button variant="ghost" onClick={() => setStudyToDelete(null)} disabled={deleteStudyMutation.isPending}>Cancelar</Button><Button variant="destructive" loading={deleteStudyMutation.isPending} onClick={() => void confirmDeleteStudy()}>Excluir definitivamente</Button></DialogFooter>
+        <DialogContent><DialogHeader><DialogTitle>Eliminar estudo</DialogTitle><DialogDescription>Eliminar {studyToDelete?.reference.normalized}, todas as suas versões, notas, favoritos, análises e conversas? Esta ação é definitiva.</DialogDescription></DialogHeader>
+          <DialogFooter><Button variant="ghost" onClick={() => setStudyToDelete(null)} disabled={deleteStudyMutation.isPending}>Cancelar</Button><Button variant="destructive" loading={deleteStudyMutation.isPending} onClick={() => void confirmDeleteStudy()}>Eliminar definitivamente</Button></DialogFooter>
         </DialogContent>
       </Dialog>
 
@@ -473,9 +478,9 @@ export function HistoryView({ onOpenStudy, onStudyDeleted }: HistoryViewProps) {
           {editingNote && (
             <>
               <DialogHeader>
-                <DialogTitle>Editar Anotação (Revisão CAS r{editingNote.revision})</DialogTitle>
+                <DialogTitle>Editar anotação</DialogTitle>
                 <DialogDescription>
-                  O backend valida se a revisão esperada confere com a base de dados para evitar conflitos concorrentes.
+                  Guarda as alterações à tua anotação. Se houver uma versão mais recente, podes compará-la antes de guardar.
                 </DialogDescription>
               </DialogHeader>
 
@@ -488,14 +493,14 @@ export function HistoryView({ onOpenStudy, onStudyDeleted }: HistoryViewProps) {
                   placeholder="Conteúdo revisado da anotação..."
                 />
               </div>
-              {noteConflict && <div role="alert"><p>A nota foi alterada noutro local. O seu rascunho foi preservado. Carregue a revisão atual e compare antes de guardar.</p><Button size="sm" variant="outline" onClick={() => void reloadNoteRevision()}>Carregar revisão atual</Button>{conflictReady && <p>Revisão atual r{editingNote.revision}: {editingNote.content}</p>}</div>}
+              {noteConflict && <div role="alert"><p>A nota foi alterada noutro local. O teu rascunho foi preservado. Carrega a revisão atual e compare antes de guardar.</p><Button size="sm" variant="outline" onClick={() => void reloadNoteRevision()}>Carregar revisão atual</Button>{conflictReady && <p>Revisão atual r{editingNote.revision}: {editingNote.content}</p>}</div>}
 
               <DialogFooter>
                 <Button variant="ghost" onClick={() => setEditingNote(null)}>
                   Cancelar
                 </Button>
                 <Button disabled={noteConflict && !conflictReady} loading={reviseNoteMutation.isPending} onClick={handleSaveRevision}>
-                  Salvar Revisão
+                  Guardar alterações
                 </Button>
               </DialogFooter>
             </>
@@ -507,12 +512,12 @@ export function HistoryView({ onOpenStudy, onStudyDeleted }: HistoryViewProps) {
       <Dialog open={!!noteToDelete} onOpenChange={(open) => !open && setNoteToDelete(null)}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle className="flex items-center gap-[0.5rem] text-rose-400">
+            <DialogTitle className="flex items-center gap-[0.5rem] text-[var(--danger-foreground)]">
               <AlertTriangle className="w-[1.25rem] h-[1.25rem]" />
-              Confirmar Exclusão de Anotação
+              Eliminar anotação?
             </DialogTitle>
             <DialogDescription>
-              Tem certeza que deseja remover esta nota do estudo? Esta ação é definitiva e removerá a nota do banco PostgreSQL local.
+              Esta anotação será eliminada definitivamente. Os restantes dados do estudo serão mantidos.
             </DialogDescription>
           </DialogHeader>
 
@@ -525,7 +530,7 @@ export function HistoryView({ onOpenStudy, onStudyDeleted }: HistoryViewProps) {
               loading={deleteNoteMutation.isPending}
               onClick={handleConfirmDeleteNote}
             >
-              Excluir Definitivamente
+              Eliminar anotação
             </Button>
           </DialogFooter>
         </DialogContent>

@@ -59,7 +59,7 @@ describe('S10-T003: Assistente de IA — Cancelamento e Sinal de Abort', () => {
       </QueryClientProvider>
     );
 
-    expect(screen.getByText(/Estudo Conectado/i)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Anexar estudo aberto' })).not.toBeInTheDocument();
 
     const input = screen.getByPlaceholderText(/O que Josefo relata/i);
     fireEvent.change(input, { target: { value: 'Qual a evidência histórica para este relato?' } });
@@ -77,7 +77,7 @@ describe('S10-T003: Assistente de IA — Cancelamento e Sinal de Abort', () => {
     expect(capturedSignal?.aborted).toBe(false);
 
     // Clicar no botão de parada
-    const stopButton = screen.getByRole('button', { name: 'Cancelar inferência' });
+    const stopButton = screen.getByRole('button', { name: 'Cancelar pesquisa' });
     fireEvent.click(stopButton);
 
     expect(capturedSignal?.aborted).toBe(true);
@@ -85,7 +85,7 @@ describe('S10-T003: Assistente de IA — Cancelamento e Sinal de Abort', () => {
     // Deve voltar ao estado pronto sem exibir erro de servidor
     await waitFor(() => {
       expect(screen.queryByText('A procurar uma resposta nos textos de Josefo…')).not.toBeInTheDocument();
-      expect(screen.queryByText(/Erro no assistente de IA/i)).not.toBeInTheDocument();
+      expect(screen.queryByText(/Não foi possível concluir a pesquisa/i)).not.toBeInTheDocument();
     });
   });
 });

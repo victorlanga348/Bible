@@ -94,8 +94,26 @@
     background-color: var(--background);
     color: var(--foreground);
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
   }
+
+  html { color-scheme: light; }
+  html.dark { color-scheme: dark; }
+  input, textarea { caret-color: var(--accent); }
+  select { min-width: 0; max-width: 100%; min-height: 2.75rem; }
+  a { text-underline-offset: 0.2em; }
+  ::selection { background: var(--highlight); color: var(--foreground); }
+
+  @media (pointer: coarse) {
+    button, summary { min-height: 2.75rem; }
+  }
+}
+
+/* Keep touch text legible even when a component uses a smaller desktop utility. */
+@media (pointer: coarse) {
+  input, textarea, select { font-size: 1rem; }
+  button { min-width: 2.75rem; }
 }
 
 /* Custom utility classes for fluid typography and responsive reading */

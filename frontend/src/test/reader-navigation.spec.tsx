@@ -31,7 +31,7 @@ it('names canonical selectors and makes verse selection operable from the keyboa
   const verse = screen.getByRole('button', { name: /Versículo 1/ });
   expect(verse).toHaveAttribute('tabindex', '0'); fireEvent.keyDown(verse, { key: 'Enter' });
   expect(verse).toHaveAttribute('aria-pressed', 'true');
-  fireEvent.click(screen.getByRole('button', { name: 'Estudar Passagem' })); expect(view.study).toHaveBeenCalledWith('GEN 1:1');
+  fireEvent.click(screen.getByRole('button', { name: 'Estudar passagem' })); expect(view.study).toHaveBeenCalledWith('GEN 1:1');
 });
 it('resolves an external cross reference and displays its actual chapter and selection', async () => {
   const view = mount(); await screen.findByRole('heading', { name: 'Gênesis 1' }); view.navigate();

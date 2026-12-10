@@ -102,10 +102,10 @@ it('opens evidence with its rights and digest, preserves epistemic labels, and r
   const dialog = screen.getByRole('dialog');
   expect(within(dialog).getByRole('link', { name: 'Ver Licença' })).toHaveAttribute('href', evidence.rightsUrl);
   expect(within(dialog).getByText(evidence.rightsStatement)).toBeInTheDocument();
-  expect(within(dialog).getByText(`SHA-256: ${evidence.textSha256.slice(0, 24)}...`)).toBeInTheDocument();
+  expect(within(dialog).getByText(`SHA-256: ${evidence.textSha256}`)).toBeInTheDocument();
   expect(within(dialog).getByText(`"${evidence.quote}"`)).toBeInTheDocument();
   expect(within(dialog).getByText(evidence.locator)).toBeInTheDocument();
-  expect(within(dialog).getByText(`Status: ${evidence.availability}`)).toBeInTheDocument();
+  expect(within(dialog).getByText('Fonte disponível')).toBeInTheDocument();
   fireEvent.click(within(dialog).getByRole('button', { name: 'Fechar' }));
   await screen.findByText('Hipótese técnica de apresentação, não afirmação histórica.');
   expect(screen.getByRole('heading', { name: '3. História e Cultura' })).toBeInTheDocument();
@@ -144,11 +144,11 @@ it('keeps the study input after a failed creation and permits an explicit succes
   mount(false);
   creationFails = true;
   fireEvent.change(screen.getByLabelText('Referência do estudo'), { target: { value: 'GEN 1:1' } });
-  fireEvent.click(screen.getByRole('button', { name: 'Gerar Estudo' }));
-  await screen.findByText('Erro ao gerar estudo');
+  fireEvent.click(screen.getByRole('button', { name: 'Criar estudo' }));
+  await screen.findByText('Não foi possível criar o estudo');
   expect(screen.getByLabelText('Referência do estudo')).toHaveValue('GEN 1:1');
   creationFails = false;
-  fireEvent.click(screen.getByRole('button', { name: 'Gerar Estudo' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Criar estudo' }));
   await screen.findByText('Versão 3');
 });
 
@@ -167,7 +167,7 @@ it('explains access requirements and refuses an unauthenticated write', async ()
   authenticated = false;
   mount(false);
   await screen.findByText('Entra para guardar os teus estudos');
-  fireEvent.click(screen.getByRole('button', { name: 'Gerar Estudo' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Criar estudo' }));
   await screen.findByText('Autenticação necessária');
   const writeCalls = vi.mocked(fetch).mock.calls.filter(([url, opts]) => {
     const path = new URL(String(url)).pathname;

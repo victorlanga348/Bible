@@ -150,6 +150,17 @@ export interface StudyQuestionAnswerDto {
   authorship?: BookAuthorshipDto;
 }
 
+export interface BibleChatStudyDto { id: string; version: number; reference: string }
+export interface BibleChatAnswerDto {
+  question: string;
+  text: string;
+  references: { bookCode: string; chapter: number; verse: number; text: string }[];
+  warnings: string[];
+  modelId: string;
+  promptVersion: string;
+  study?: BibleChatStudyDto;
+}
+
 export interface StudyViewDto {
   id: string;
   version: number;

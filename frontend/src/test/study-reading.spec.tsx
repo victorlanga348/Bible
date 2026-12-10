@@ -167,6 +167,19 @@ describe('StudyView - Six Questions Reading Display & Guided Flag (S10-T008)', (
     // Verify title updated for 6 questions
     expect(await screen.findByRole('heading', { level: 2, name: /Estudo pelas seis perguntas/i })).toBeInTheDocument();
 
+    // Keep the complete source accessible without repeating it above the answers.
+    const studyHeader = document.querySelector('header');
+    expect(studyHeader).toBeInTheDocument();
+    expect(studyHeader).not.toHaveTextContent(GEN1_1_TEXT.trim());
+    const contextSummary = screen.getByText('Ler o contexto usado no estudo', { exact: true });
+    const contextDetails = contextSummary.closest('details');
+    expect(contextDetails).not.toHaveAttribute('open');
+    expect(contextDetails).toHaveTextContent(GEN1_1_TEXT.trim());
+    expect(contextDetails).toHaveTextContent(PORBR2018_ATTRIBUTION);
+    fireEvent.click(contextSummary);
+    expect(contextDetails).toHaveAttribute('open');
+    expect(screen.getByRole('link', { name: 'Licença da edição' })).toHaveAttribute('href', PORBR2018_LICENSE_URL);
+
     // Verify 6 questions in order with authorship first and renumbered 1..6
     expect(screen.getByText(/1\.\s+Quem escreveu\?/i)).toBeInTheDocument();
     expect(screen.getByText(/2\.\s+Qual é o contexto\?/i)).toBeInTheDocument();
@@ -271,7 +284,7 @@ describe('StudyView - Six Questions Reading Display & Guided Flag (S10-T008)', (
       </QueryClientProvider>
     );
 
-    const generateBtn = screen.getByRole('button', { name: /Gerar Estudo/i });
+    const generateBtn = screen.getByRole('button', { name: /Criar estudo/i });
     fireEvent.click(generateBtn);
 
     await waitFor(() => {
@@ -312,7 +325,7 @@ describe('StudyView - Six Questions Reading Display & Guided Flag (S10-T008)', (
       </QueryClientProvider>
     );
 
-    const generateBtn = screen.getByRole('button', { name: /Gerar Estudo/i });
+    const generateBtn = screen.getByRole('button', { name: /Criar estudo/i });
     fireEvent.click(generateBtn);
 
     // 1. Guidance must appear with exact CLI command and exact link
@@ -324,7 +337,7 @@ describe('StudyView - Six Questions Reading Display & Guided Flag (S10-T008)', (
     expect(screen.queryByPlaceholderText(/key|chave|token|sk-/i)).not.toBeInTheDocument();
     expect(screen.queryByLabelText(/chave|api key/i)).not.toBeInTheDocument();
 
-    // 3. Repeat Gerar Estudo successfully -> guidance disappears
+    // 3. Repeat Criar estudo successfully -> guidance disappears
     await waitFor(() => expect(generateBtn).not.toBeDisabled());
     fireEvent.click(generateBtn);
 

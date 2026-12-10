@@ -82,11 +82,11 @@ it.each(['email', 'google'])('keeps %s identity validation and its recoverable f
   expect(screen.getByRole('dialog')).toBeInTheDocument();
   expect(screen.getByText('A confirmar acesso…')).toBeInTheDocument();
   if (method === 'email') expect(screen.getByRole('button', { name: 'Entrar com email' })).toBeDisabled();
-  expect(screen.queryByText('Sessão Ativa')).not.toBeInTheDocument();
+  expect(screen.queryByText('Conta ligada')).not.toBeInTheDocument();
   await act(async () => { finish(new Response('{}', { status: 401 })); });
   expect(await screen.findByRole('alert')).toHaveTextContent('Não foi possível');
   expect(screen.getByRole('dialog')).toBeInTheDocument();
-  expect(screen.queryByText('Sessão Ativa')).not.toBeInTheDocument();
+  expect(screen.queryByText('Conta ligada')).not.toBeInTheDocument();
   const original = vi.mocked(fetch).getMockImplementation()!;
   vi.mocked(fetch).mockImplementation(async (url, options) => String(url).endsWith('/auth/me')
     ? Response.json({ ownerId: 'recovered-owner' }) : original(url, options));

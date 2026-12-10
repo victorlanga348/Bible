@@ -46,9 +46,10 @@ export function ReferenceSearch({ onPassageResolved, translationId = 'porbr2018'
 
   return (
     <form onSubmit={handleSearch} className="flex items-center gap-[0.5rem] w-full max-w-[22rem]">
-      <div className="relative flex-1">
+      <div className="relative min-w-0 flex-1">
         <Input
           value={query}
+          aria-label="Pesquisar passagem"
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Ir para passagem (ex: Jo 3:16, Gn 1)..."
           icon
