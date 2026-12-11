@@ -32,7 +32,7 @@ Não repetir chamadas nativas/modelo para matar mutantes de schemas; usar as int
 
 ## T006 — revisão preliminar dos cinco shards atuais
 
-CI40900841329/6a5142e, cinco SUCCESS e parte3 ainda em curso. ZIPs oficiais12909597682/12909582031/12909381787/12908458618/12907719939 baixados e SHA-256 conferidos, originais fora de OneDrive em LOCALAPPDATA/BibleAI/quality-artifacts/40900841329; só ficheiros de relatório da partição extraídos para revisão. Digests e83sobreviventes do recorte novo em reports/s07-t006-completed-shards-audit.json, sem URLs de download. Não há score global aprovado antes do agregado.
+CI40900841329/6a5142e, cinco SUCCESS e parte3 ainda em curso. ZIPs oficiais12909597682/12909582031/12909381787/12908458618/12907719939 baixados e SHA-256 conferidos, originais fora de OneDrive em <PRIVATE_RUNTIME_DIR>/quality-artifacts/40900841329; só ficheiros de relatório da partição extraídos para revisão. Digests e83sobreviventes do recorte novo em reports/s07-t006-completed-shards-audit.json, sem URLs de download. Não há score global aprovado antes do agregado.
 
 Foram lidas as83assinaturas/replacements/linhas do recorte workspace/history/write-scope. Nenhuma foi reclassificada, excluída ou declarada equivalente sem prova. Famílias encontradas:
 

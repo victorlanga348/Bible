@@ -80,11 +80,11 @@ Todos executados no repositório local, Windows/PowerShell, em 2026-10-20. Scrip
 | `rtk git ls-remote --symref origin HEAD refs/heads/main refs/heads/feat/biblia-backend` | Exit 0; main em d1d25b7; nenhuma branch backend publicada |
 | Verificação inline Python por RTK em T002 | Exit 0: sete gates, limites, branch, trilhas e mensagens prescritas |
 | Verificação inline Python por RTK em T003 | Exit 0: seis módulos e dois hashes ADR preservados |
-| `rtk proxy python C:/Users/victo/AppData/Local/Temp/bible_s00_roadmap.py` | Exit 0: edição documental, 28 tarefas históricas preservadas e 34 futuras novas; verificação real na linha seguinte |
+| `rtk proxy python <TEMP_DIR>/bible_s00_roadmap.py` | Exit 0: edição documental, 28 tarefas históricas preservadas e 34 futuras novas; verificação real na linha seguinte |
 | Verificação inline Python por RTK em T004 | Exit 0: 9 sprints, 45 artefactos, 41 tarefas, 28 históricas, 777 links relativos e sem ciclos/erros |
 | Verificação inline Python por RTK em T005 | Exit 0: 6 ações e 11 campos por ação |
 | Verificação inline Python por RTK em T006 | Exit 0: 15 marcadores do PLAN S01 e nenhum ficheiro não documental na raiz |
-| `rtk proxy python C:/Users/victo/AppData/Local/Temp/bible_s00_validate.py` | Primeira passagem transversal exit 0: 194 documentos, 799 links, 9 hashes, zero erros/candidatos; T007 ainda IN_PROGRESS |
+| `rtk proxy python <TEMP_DIR>/bible_s00_validate.py` | Primeira passagem transversal exit 0: 194 documentos, 799 links, 9 hashes, zero erros/candidatos; T007 ainda IN_PROGRESS |
 | Comando reproduzível abaixo, após sincronização final | Resultado final arquivado abaixo, sem depender dos ficheiros temporários |
 | `rtk git diff --check` e checks Git do verificador | Exit 0; avisos LF/CRLF do Git não são erros de whitespace; configuração global não alterada |
 

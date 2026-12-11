@@ -2,7 +2,7 @@
 
 Execução [CI41126297344](https://github.com/victorlanga348/Bible/actions/runs/41126297344), revisão8e748b9; backend e workflow backend idênticos em6c6f2cd. Nove jobs SUCCESS, incluindo seis partições e consolidação. Conta Google pessoal não foi usada nem fica validada por estes resultados.
 
-Artefacto13013107571/backend-mutation-verified: ZIP SHA256aa32462fa762b4476f50be2127653ebe4fb7103adb13fc2d134d881107ce265b; JSON SHA256b33a4061722912518c2f6736d8371541f3804f52debc98a5b376e7ae00a39416. Auditoria local independente reinstrumentou138fontes, comparou fontes locais/commit, inventário113ficheiros mutáveis e todas as assinaturas/estados. Scripts de auditoria e brutos conservados em backend/reports e LOCALAPPDATA/BibleAI/quality-artifacts/41126297344; não se alterou um estado para obter aprovação.
+Artefacto13013107571/backend-mutation-verified: ZIP SHA256aa32462fa762b4476f50be2127653ebe4fb7103adb13fc2d134d881107ce265b; JSON SHA256b33a4061722912518c2f6736d8371541f3804f52debc98a5b376e7ae00a39416. Auditoria local independente reinstrumentou138fontes, comparou fontes locais/commit, inventário113ficheiros mutáveis e todas as assinaturas/estados. Scripts de auditoria e brutos conservados em backend/reports e <PRIVATE_RUNTIME_DIR>/quality-artifacts/41126297344; não se alterou um estado para obter aprovação.
 
 Resultado:6890mutantes,4467Killed64Timeout464Survived1895CompileError, zeroRuntimeError/NoCoverage. Denominador bruto4995;4531detetados/90,7107107%global. IA2136/2370=90,1265823%. CompileError permanece identificado e fora do denominador conforme política; Timeout continua contado como deteção observada, sem ser reclassificado como Killed.
 

@@ -6,7 +6,7 @@ Auditoria independente: fontes retiradas de Git na revisão exata e reinstrument
 
 Checker TypeScript real classificou CompileError: exemplos incluem ToastType vazio, componente mutado retornando void incompatível com JSX e possível undefined. Não são RuntimeError convertidos nem mutantes removidos manualmente. Incremental oficial reutilizou 2136 e revalidou 650; seed completo anterior e identidade da toolchain verificados antes. Duração Stryker 32min00s; CI build/lint/Chrome/coverage/seed/mutação/upload SUCCESS.
 
-Artefacto frontend-global-quality 13043160745: ZIP SHA256 **371c245afb39c05893c353853b0c6fc5f54bc72b0661f2df90dbf968ef8771c9**, conferido contra digest publicado. mutation.json SHA256 **ecbd6138f801bf471af081f306d474b247e42557f9b9906ac2c1f9578bbe9ac0**. Brutos intactos e sidecar de auditoria em LOCALAPPDATA/BibleAI/quality-artifacts/41198918785. Não versionar caches/dados privados.
+Artefacto frontend-global-quality 13043160745: ZIP SHA256 **371c245afb39c05893c353853b0c6fc5f54bc72b0661f2df90dbf968ef8771c9**, conferido contra digest publicado. mutation.json SHA256 **ecbd6138f801bf471af081f306d474b247e42557f9b9906ac2c1f9578bbe9ac0**. Brutos intactos e sidecar de auditoria em <PRIVATE_RUNTIME_DIR>/quality-artifacts/41198918785. Não versionar caches/dados privados.
 
 Comandos reais: `npm run test:mutation:ci` na CI; `node backend/reports/audit-s10-global-baseline.cjs <raw-json> 6bc6fea86e67a869fdef5d2860848ca67360b419` no checkout candidato (auditor local ignorado), mais comparação Node de coverage-final com git ls-tree. [Configuração/decisões](QUALITY_PLAN.md) e [baselines FAIL preservados](T003_MUTATION_BASELINES.md).
 

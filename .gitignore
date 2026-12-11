@@ -1,5 +1,6 @@
 # Root tooling may create local Vitest/Vite caches; no root dependencies are needed.
 node_modules/
+frontend-ai-scan.txt
 /reports/
 /stryker.log
 backend/node_modules/

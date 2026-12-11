@@ -96,7 +96,7 @@ Se as origens já estiverem corretas, não tens de as voltar a alterar. [Instru�
 Num PowerShell, executar exatamente:
 
 ```powershell
-Set-Location "C:\Users\victo\OneDrive\Documentos\Github\Bible"
+Set-Location "<PROJECT_ROOT>"
 npm.cmd run dev
 ```
 
@@ -125,7 +125,7 @@ Resultado esperado: `biblia-ai-index-development` com estado `Up` e porta local 
 Abrir uma janela do PowerShell e executar:
 
 ```powershell
-Set-Location "C:\Users\victo\OneDrive\Documentos\Github\Bible\backend"
+Set-Location "<PROJECT_ROOT>\backend"
 npm.cmd run build
 npm.cmd start
 ```
@@ -140,7 +140,7 @@ Antes de tentar autenticação, abrir `http://127.0.0.1:3000/health/ready` no na
 Abrir uma segunda janela do PowerShell e executar:
 
 ```powershell
-Set-Location "C:\Users\victo\OneDrive\Documentos\Github\Bible\frontend"
+Set-Location "<PROJECT_ROOT>\frontend"
 npm.cmd run build
 npm.cmd run preview
 ```

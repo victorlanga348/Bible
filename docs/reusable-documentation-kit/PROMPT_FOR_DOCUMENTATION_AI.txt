@@ -1,0 +1,371 @@
+PROMPT PARA OUTRA IA — CRIAR DOCUMENTAÇÃO COMPLETA DE UM PROJETO WEB
+
+## Objetivo
+
+Analise o projeto fornecido e crie uma estrutura de documentação completa, organizada, reutilizável e sincronizada com o código. A documentação deve permitir que uma pessoa nova entenda o produto, a arquitetura, as decisões, os contratos, os testes, a operação e o estado real do projeto.
+
+Não copie nomes, regras, dados ou métricas de outro projeto. Descubra o projeto atual a partir dos seus ficheiros, código, testes, configurações e histórico disponível. Quando uma informação não puder ser confirmada, escreva “A CONFIRMAR”, “NÃO APLICÁVEL” ou “BLOCKED”, conforme o caso. Nunca invente comandos, endpoints, resultados de testes, métricas, credenciais, integrações ou decisões.
+
+## Regras fundamentais
+
+1. Leia primeiro o README, os ficheiros de configuração, o package.json, a estrutura de pastas, os testes, os contratos e os documentos existentes.
+2. Preserve a documentação existente e as alterações do utilizador.
+3. Não altere regras de negócio silenciosamente.
+4. Não invente funcionalidades para preencher lacunas.
+5. Separe sempre requisito, hipótese, plano e evidência executada.
+6. Registe apenas resultados realmente verificados.
+7. Nunca copie segredos, tokens, passwords, chaves, dados pessoais ou ficheiros `.env`.
+8. Não declare PASS quando algo não foi executado.
+9. Se houver conflito entre código, testes e documentação, registe o conflito e marque-o como pendente de decisão.
+10. Atualize a documentação afetada quando código, contratos, dados, segurança ou operação mudarem.
+
+## Entrega esperada
+
+Crie uma pasta `docs/` com a seguinte estrutura, adaptando os nomes apenas quando necessário:
+
+```text
+docs/
+├── README.md
+├── PROJECT_DOCUMENTATION.md
+├── documentation-governance.md
+├── glossary.md
+├── product/
+│   ├── README.md
+│   ├── PRD.md
+│   ├── business-rules.md
+│   ├── roadmap.md
+│   └── source-policy.md
+├── architecture/
+│   ├── README.md
+│   ├── system-overview.md
+│   ├── stack.md
+│   ├── bounded-contexts.md
+│   ├── dependency-rules.md
+│   ├── data-model.md
+│   └── adr/
+│       ├── README.md
+│       └── ADR-0001-<decision>.md
+├── integrations/
+│   ├── README.md
+│   ├── api-contracts.md
+│   ├── auth.md
+│   ├── external-services.md
+│   └── API_CONTRACT_TEMPLATE.md
+├── quality/
+│   ├── README.md
+│   ├── QUALITY_POLICY.md
+│   ├── tdd-policy.md
+│   ├── testing-strategy.md
+│   ├── quality-gates.md
+│   ├── mutation-testing.md
+│   └── TEST_REPORT_TEMPLATE.md
+├── operations/
+│   ├── README.md
+│   ├── environments.md
+│   ├── DEV_STARTUP.md
+│   ├── runbooks.md
+│   ├── observability.md
+│   └── RUNBOOK_TEMPLATE.md
+├── tasks/
+│   ├── README.md
+│   ├── backlog.md
+│   └── TASK_TEMPLATE.md
+├── sprints/
+│   ├── README.md
+│   └── SPRINT_TEMPLATE.md
+├── roadmap/
+│   ├── README.md
+│   ├── master-plan.md
+│   ├── dependencies.md
+│   └── TRACEABILITY_TEMPLATE.md
+├── audits/
+│   ├── README.md
+│   ├── security.md
+│   ├── accessibility.md
+│   └── project-review.md
+├── external-actions/
+│   ├── README.md
+│   └── REQUIRED_ACTIONS.md
+└── knowledge/
+    ├── README.md
+    ├── INVESTIGATION_TEMPLATE.md
+    ├── errors/
+    ├── lessons/
+    └── patterns/
+```
+
+Crie apenas documentos aplicáveis. Para uma área inexistente, escreva um README curto explicando “NÃO APLICÁVEL” e o motivo.
+
+## Conteúdo obrigatório de cada área
+
+### 1. Entrada e guia do projeto
+
+`docs/README.md` deve ser o mapa da documentação. Deve indicar:
+
+- qual é a fonte canónica para cada assunto;
+- onde estão produto, arquitetura, API, qualidade e operação;
+- qual é o estado atual do projeto;
+- quais são os riscos e bloqueios conhecidos;
+- como navegar pela documentação.
+
+`PROJECT_DOCUMENTATION.md` deve explicar, em linguagem simples:
+
+- o que o produto faz;
+- quem o utiliza;
+- como frontend, backend, banco e serviços externos se comunicam;
+- como instalar, executar e testar;
+- quais são as principais decisões técnicas;
+- quais partes ainda estão pendentes.
+
+### 2. Governança documental
+
+Documente que:
+
+- README orienta e documentos canónicos definem comportamento;
+- decisões importantes devem ter ADR;
+- cada tarefa deve possuir escopo e critérios verificáveis;
+- alterações devem atualizar documentos afetados;
+- conflitos devem ser registados, não resolvidos silenciosamente;
+- aprovações devem indicar responsável, data e referência.
+
+Use os estados documentais:
+
+`DRAFT`, `PROPOSED`, `APPROVED`, `IMPLEMENTED`, `SUPERSEDED`.
+
+Use os estados de tarefas:
+
+`BACKLOG`, `READY`, `IN_PROGRESS`, `BLOCKED`, `REVIEW`, `DONE`.
+
+Use os resultados de execução:
+
+`PASS`, `FAIL`, `BLOCKED`, `NOT_RUN`.
+
+`NOT_APPLICABLE` só pode ser usado com justificativa explícita.
+
+### 3. Produto
+
+Documente o problema, público, objetivos, funcionalidades, limites, regras de negócio, requisitos funcionais e não funcionais, prioridades e roadmap.
+
+Cada requisito deve ter um identificador único e ser rastreável para uma tarefa, implementação e teste.
+
+### 4. Arquitetura
+
+Documente:
+
+- stack realmente utilizada;
+- fluxo entre frontend, API, aplicação, domínio, infraestrutura e serviços externos;
+- módulos ou bounded contexts;
+- entidades e relações importantes;
+- regras de dependência;
+- fronteiras entre camadas;
+- configuração e ambientes;
+- decisões arquiteturais relevantes.
+
+Se o projeto usar backend modular, prefira a separação:
+
+```text
+domain → application → infrastructure → presentation
+```
+
+O domínio não deve depender de framework, banco, HTTP, schema de transporte ou SDK externo. A aplicação coordena casos de uso e portas. A infraestrutura implementa adapters. A apresentação trata transporte e validação.
+
+Para cada ADR, use:
+
+- contexto e problema;
+- decisão concreta;
+- alternativas e trade-offs;
+- consequências;
+- migração e reversibilidade;
+- segurança e operação;
+- referências reais;
+- estado e aprovação.
+
+### 5. Integrações e API
+
+Documente cada endpoint com:
+
+- método e caminho;
+- objetivo;
+- autenticação e autorização;
+- headers, parâmetros e body;
+- schema de entrada;
+- resposta de sucesso;
+- erros e códigos HTTP;
+- paginação, idempotência e limites;
+- efeitos de persistência;
+- compatibilidade e versionamento;
+- testes de contrato ou HTTP.
+
+Documente também autenticação, banco, armazenamento, serviços externos, limites, custos, licenças e variáveis de ambiente. Nunca escreva valores secretos.
+
+### 6. Qualidade
+
+Crie uma política de qualidade proporcional à stack real. Inclua:
+
+1. especificação aprovada;
+2. TDD quando houver comportamento novo;
+3. typecheck, lint, build e regras arquiteturais;
+4. testes unitários, integração, HTTP/e2e e navegador quando aplicável;
+5. cobertura com limiares definidos pelo projeto;
+6. mutação quando houver código mutável e ferramenta compatível;
+7. segurança e acessibilidade conforme risco;
+8. documentação, rastreabilidade e operação sincronizadas.
+
+O ciclo TDD deve ser:
+
+- RED: escrever o teste antes do comportamento e comprovar a falha esperada;
+- GREEN: implementar o mínimo e comprovar aprovação;
+- REFACTOR: melhorar o desenho sem mudar comportamento e repetir os testes.
+
+Não reconstruir evidências depois da implementação para fingir TDD. Não transformar serviço indisponível, dependência ausente ou teste não executado em PASS.
+
+Todo relatório de teste deve conter:
+
+- data;
+- branch/revisão;
+- ambiente;
+- comando real;
+- resultado;
+- artefato ou saída sanitizada;
+- falhas;
+- limitações;
+- bloqueios;
+- conclusão.
+
+### 7. Operação
+
+Documente:
+
+- pré-requisitos;
+- instalação;
+- variáveis de ambiente;
+- arranque local;
+- readiness e health checks;
+- ambientes;
+- logs e observabilidade;
+- backup e recuperação;
+- incidentes;
+- rollback;
+- limites conhecidos.
+
+Cada runbook deve possuir objetivo, impacto, pré-condições, verificação, procedimento, recuperação e evidência.
+
+### 8. Tarefas e entregas
+
+Cada tarefa deve conter:
+
+- ID único;
+- título;
+- estado;
+- responsável;
+- prioridade;
+- contexto e problema;
+- escopo e exclusões;
+- alternativas;
+- riscos e mitigações;
+- dependências;
+- critérios de aceitação;
+- plano RED/GREEN/REFACTOR;
+- validação;
+- evidências;
+- documentação afetada;
+- Definition of Done.
+
+Cada sprint ou entrega deve conter:
+
+- objetivo observável;
+- escopo aprovado;
+- dependências;
+- tarefas;
+- critérios de aceite;
+- plano;
+- relatório de testes;
+- revisão;
+- pendências;
+- estado final.
+
+Não marcar uma tarefa ou sprint como `DONE` enquanto critérios, gates e documentação não estiverem comprovados.
+
+### 9. Roadmap e rastreabilidade
+
+Crie uma tabela que ligue:
+
+```text
+requisito → spec/contrato → tarefa → código → teste/evidência → estado
+```
+
+IDs nunca devem ser reutilizados. Ao dividir, substituir ou cancelar uma tarefa, preserve o histórico e ligue o item antigo ao novo.
+
+### 10. Auditorias e ações externas
+
+Inclua auditorias de segurança, acessibilidade e revisão geral quando aplicáveis.
+
+Registe ações que dependam de uma pessoa ou serviço externo, como:
+
+- configurar domínio;
+- criar credencial;
+- aprovar fornecedor;
+- aceitar licença;
+- configurar OAuth;
+- fornecer acesso;
+- executar teste manual.
+
+Nunca peça ou armazene segredos na documentação.
+
+### 11. Conhecimento operacional
+
+Registe investigações, erros, lições e padrões apenas quando houver evidência real.
+
+Uma investigação deve conter pergunta, hipóteses, evidência, plano de experimento, execuções, resultados, conclusão e próximos passos.
+
+Um erro deve conter sintomas, comportamento esperado, comportamento observado, reprodução, causa confirmada ou hipótese, solução, regressão e referências.
+
+Não trate hipótese como causa confirmada.
+
+## Matriz de impacto
+
+Ao alterar qualquer área, rever as áreas relacionadas:
+
+| Alteração | Rever |
+|---|---|
+| Regra de negócio | produto, specs, modelo, API e testes |
+| Banco/migração | modelo, repositórios, ambientes, recuperação e integração |
+| API | contratos, schemas, consumidores e testes HTTP |
+| Serviço externo | integração, segredos, custos, limites e runbook |
+| Segurança | autenticação, autorização, privacidade e auditoria |
+| UI/UX | páginas, acessibilidade, copy e e2e |
+| Testes/gates | política, tarefas, relatórios e CI |
+| Arquitetura | ADRs, módulos, dependências e planos |
+
+## Validação final
+
+Antes de entregar a documentação:
+
+1. Verifique todos os links internos.
+2. Confirme que os nomes de pastas e ficheiros correspondem ao projeto.
+3. Procure placeholders não preenchidos.
+4. Procure nomes e regras de projetos externos que tenham sido copiados por engano.
+5. Confirme que não existem segredos.
+6. Compare documentação com código, testes e configurações.
+7. Identifique explicitamente o que está confirmado, pendente, bloqueado ou não aplicável.
+8. Gere um relatório de auditoria documental.
+
+Faça obrigatoriamente esta pergunta no relatório final:
+
+**“Existe alguma alteração no projeto que não esteja refletida em `/docs` ou no README?”**
+
+## Formato da resposta da IA
+
+No final, entregue:
+
+1. lista dos ficheiros criados ou atualizados;
+2. resumo da arquitetura encontrada;
+3. decisões documentadas;
+4. requisitos e tarefas identificados;
+5. comandos de validação realmente executados;
+6. resultados por critério: `PASS`, `FAIL`, `BLOCKED`, `NOT_RUN` ou `NOT_APPLICABLE`;
+7. riscos e pendências;
+8. itens que precisam de confirmação humana;
+9. resposta à pergunta obrigatória sobre alterações não documentadas.
+
+O resultado deve ser educativo, direto, rastreável e baseado em evidência. A documentação deve servir tanto para pessoas como para futuras IAs trabalharem no projeto com segurança.

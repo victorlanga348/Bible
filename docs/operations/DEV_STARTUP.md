@@ -32,7 +32,7 @@ O launcher procura Docker Desktop nas instalações existentes de sistema (`Prog
 Validação real 2026-11-20, Windows/Node24.16.0: `npm.cmd run dev` em `backend` compilou, abriu o Docker existente, verificou artefactos/índice e iniciou API, TypeScript watch e Vite8.3.5. Frontend `/` HTTP200; API `:3000/health/ready` e proxy `:5173/api/health/ready` HTTP200 com `status: ok`, `database: up`. A recompilação inicial em watch produziu uma breve janela de `502` no proxy antes da recuperação confirmada; não foi tratada como sucesso nessa janela. `node --check scripts/dev.cjs` e `git diff --check` PASS (avisos de normalização CRLF apenas). A instância frontend anterior deste repositório foi identificada pelo caminho executável antes de libertar5173. Sem instalação, alteração de bases ou inferência. Ag y: revisão inicial devolveu SUCCESS e recomendou o atalho directo; revisão adicional da localização Docker terminou por timeout, sem resultado aprovável, revista pelo Codex. Auditoria: existe alguma alteração no projeto que não esteja refletida em /docs ou no README? Não no âmbito deste ajuste; guias actualizados. Encerramento Ctrl+C não foi repetido nesta execução; a instância foi deixada activa para uso.
 
 ```powershell
-Set-Location "C:\Users\victo\OneDrive\Documentos\Github\Bible"
+Set-Location "<PROJECT_ROOT>"
 npm.cmd run dev
 ```
 

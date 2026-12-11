@@ -2,7 +2,7 @@
 
 [CI41131759411](https://github.com/victorlanga348/Bible/actions/runs/41131759411), revisão6c6f2cd. Build strict/lint/cobertura/Stryker/auditoria SUCCESS.182testes/22ficheiros23,78s;262/262linhas100%,266/270branches98,51%,85/85funções. Dez módulos runtime presentes; configuração Vite mantém prova estrutural/browser/mutação conforme QUALITY_PLAN.
 
-Artefacto13014431592: ZIP SHA25654ca96c1e2c56d379518950139a10bea59bd9a23ba604fd862d84e3350019053. Relatório JSON SHA2560051c48ae9bb719f738fb8e530384e0c1e29a66cdbf0e7af1d9ff289a7a7cfaa. Reinstrumentação local independente comparou onze fontes atuais/commit, todas as871assinaturas, estados, cobertura e auditoria remota. Brutos e auditoria estão conservados em LOCALAPPDATA/BibleAI/quality-artifacts/41131759411 e backend/reports.
+Artefacto13014431592: ZIP SHA25654ca96c1e2c56d379518950139a10bea59bd9a23ba604fd862d84e3350019053. Relatório JSON SHA2560051c48ae9bb719f738fb8e530384e0c1e29a66cdbf0e7af1d9ff289a7a7cfaa. Reinstrumentação local independente comparou onze fontes atuais/commit, todas as871assinaturas, estados, cobertura e auditoria remota. Brutos e auditoria estão conservados em <PRIVATE_RUNTIME_DIR>/quality-artifacts/41131759411 e backend/reports.
 
 Resultado completo:530Killed2Timeout85Survived254CompileError, zeroRuntimeError/NoCoverage.532/617=86,2236628849%bruto, acima85%. O primeiro relatório FAIL foi entrada incremental intacta e verificada:323resultados reaproveitados/548revalidados de871. Não se mudou estado nem se retirou fonte/operador. Novo inventário reflete os dois TSX corrigidos; o score antigo72,80% permanece histórico FAIL.
 

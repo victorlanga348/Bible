@@ -22,7 +22,7 @@ PASS2026-10-29 para a release pessoal local da [SPEC](SPEC.md), revisão execut�
 | Preservação/cleanup | PASS | Todos os dados anteriores idênticos; só recursos técnicos próprios eliminados; container removido e zero modelos próprios |
 | Desempenho | PASS | Todas as metas congeladas satisfeitas, medições abaixo |
 
-ZIP foundation12914242664/381592bytes/SHAf6732a10c425898c025e96ff88e78e875924cf59fa9c96601d43ced8a6c1e198; agregado12916142991/1268765bytes/SHA2044327c24792dcbc04ceb1a2f272073874541e159b47de5db8bdca8cd6eb6b0. Digests oficiais comparados e originais privados conservados em LOCALAPPDATA/BibleAI/quality-artifacts/40912125811; cópia remota expira2026-11-12. `node reports/audit-s08-ci.cjs` em backend PASS: fontes embutidas/current/commit, inventário e operadores padrão conferidos, JSON bruto SHA1e8864535e7cf6cb72a3ad4c0bec411a4634670ef05d64eb96ce0677ea50e5bc. Compatibilidade Jest30.5.2/Stryker10 demonstrada, sem reduzir thresholds/checkers/escopo.
+ZIP foundation12914242664/381592bytes/SHAf6732a10c425898c025e96ff88e78e875924cf59fa9c96601d43ced8a6c1e198; agregado12916142991/1268765bytes/SHA2044327c24792dcbc04ceb1a2f272073874541e159b47de5db8bdca8cd6eb6b0. Digests oficiais comparados e originais privados conservados em <PRIVATE_RUNTIME_DIR>/quality-artifacts/40912125811; cópia remota expira2026-11-12. `node reports/audit-s08-ci.cjs` em backend PASS: fontes embutidas/current/commit, inventário e operadores padrão conferidos, JSON bruto SHA1e8864535e7cf6cb72a3ad4c0bec411a4634670ef05d64eb96ce0677ea50e5bc. Compatibilidade Jest30.5.2/Stryker10 demonstrada, sem reduzir thresholds/checkers/escopo.
 
 ## TDD e provas nativas
 

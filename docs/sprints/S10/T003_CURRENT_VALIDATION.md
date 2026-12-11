@@ -50,7 +50,7 @@ Plano de reforço depois da auditoria: testar estados negativos/ausência de men
 
 A disponibilidade da geração neste PC continua um risco material: duas falhas504 anteriores e gerações medidas a106,88s e94,655s/limite120s. Pressão de memória observada numa tentativa não demonstra causa exclusiva; a tentativa sem suites/modelos concorrentes também falhou. Não aumentar timeouts nem mudar perfil/modelo/fontes nesta tarefa para esconder o resultado. A prova combinada posterior passou sem alteração de budgets/modelo; isso valida esse percurso funcional, não uma garantia geral de latência. Preservar tanto as falhas como os sucessos e a sua proveniência.
 
-Artefacto global13031998989: ZIP SHA9305b72cc4866e07ae2777dca9f0b4aaf286917f91d0225abe2a47d8410f5368; raw JSON ac03bfac0714c4ef7231f291e442f4bb8398e948ccc3a573e533211688877680. Cópias/audit sidecar privados em LOCALAPPDATA/BibleAI/quality-artifacts/41168600897; raw intacto. [Plano incremental e fallback](QUALITY_PLAN.md).
+Artefacto global13031998989: ZIP SHA9305b72cc4866e07ae2777dca9f0b4aaf286917f91d0225abe2a47d8410f5368; raw JSON ac03bfac0714c4ef7231f291e442f4bb8398e948ccc3a573e533211688877680. Cópias/audit sidecar privados em <PRIVATE_RUNTIME_DIR>/quality-artifacts/41168600897; raw intacto. [Plano incremental e fallback](QUALITY_PLAN.md).
 
 Isolamento de cache: node_modules/.tmp ainda era junction para a árvore original. Depois de terminar o build, removido somente o link privado não recursivamente e criada pasta própria com cópia dos caches. Target original e hashes dos ficheiros conferidos invariantes. Não afirmar isolamento anterior desse cache. Nenhum source original editado; o banco/serviços e os outros caches já eram próprios.
 

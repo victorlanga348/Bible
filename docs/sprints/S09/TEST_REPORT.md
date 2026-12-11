@@ -33,7 +33,7 @@
 
 ```text
 > vitest run
- RUN  v5.0.5 C:/Users/victo/OneDrive/Documentos/Github/Bible/frontend
+ RUN  v5.0.5 <PROJECT_ROOT>/frontend
  ✓ src/test/reader.spec.tsx (3 tests) 11ms
  ✓ src/test/http-client.spec.ts (8 tests) 34ms
  ✓ src/test/ui-primitives.spec.tsx (7 tests) 506ms

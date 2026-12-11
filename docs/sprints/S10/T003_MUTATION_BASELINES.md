@@ -2,7 +2,7 @@
 
 Resultado seguinte concluído: CI41198918785/6bc6fea PASS85,0243902439%, inventário completo e307Survived/2Timeout revistos em [revisão final](T003_MUTATION_REVIEW.md). As três medições abaixo permanecem FAIL históricos, sem reclassificação. A nota de execução pendente no final é o estado observado antes desse resultado.
 
-Análises oficiais do mesmo escopo global32fontes/31ficheiros mutáveis, comparadas por fontes Git e reinstrumentação independente. Somente testes/d.ts fora conforme QUALITY_PLAN; sem redução de operadores ou exclusão de componentes. O inventário PASS não é PASS de qualidade. Brutos e ZIPs conservados fora de Git em LOCALAPPDATA/BibleAI/quality-artifacts.
+Análises oficiais do mesmo escopo global32fontes/31ficheiros mutáveis, comparadas por fontes Git e reinstrumentação independente. Somente testes/d.ts fora conforme QUALITY_PLAN; sem redução de operadores ou exclusão de componentes. O inventário PASS não é PASS de qualidade. Brutos e ZIPs conservados fora de Git em <PRIVATE_RUNTIME_DIR>/quality-artifacts.
 
 | CI / revisão | Mutantes | Killed | Timeout | Survived | NoCoverage | CompileError | Detetados/válidos | Resultado |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |

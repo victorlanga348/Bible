@@ -14,7 +14,7 @@ Para entender o recorte de IA existente e as escolhas necessárias para estudos 
 
 ## Backup consistente e privado
 
-1. Confirmar identidades do inventário. Gerar diretório exclusivo LOCALAPPDATA/BibleAI/backups/release-s08-<nonce>, fora Git/OneDrive. Inventariar revisão/pacotes/perfil/admissões/modelos/migrações e TimeZone de cada conexão antes de a normalizar para auditoria. Principal Africa/Johannesburg; índice Etc/UTC. Não incluir passwords no manifesto.
+1. Confirmar identidades do inventário. Gerar diretório exclusivo <PRIVATE_RUNTIME_DIR>/backups/release-s08-<nonce>, fora Git/OneDrive. Inventariar revisão/pacotes/perfil/admissões/modelos/migrações e TimeZone de cada conexão antes de a normalizar para auditoria. Principal Africa/Johannesburg; índice Etc/UTC. Não incluir passwords no manifesto.
 2. Suspender novas escritas da própria aplicação durante os dois dumps e snapshots. Não parar o servidor PostgreSQL nem serviços alheios. Os dumps coordenados não constituem transação distribuída.
 3. Principal: cliente PostgreSQL16 instalado, pg_dump.exe com --host/--port/--username/--dbname vindos da URL guardada, --format=custom --no-owner --no-privileges. Password somente em PGPASSWORD do subprocesso, nunca argumento ou stdout. Na prova, alvo bible_db/postgres/5432. Usar arquivo binário aberto diretamente, sem pipeline textual PowerShell.
 4. Índice: docker exec no ID confirmado de biblia-ai-index-development/imagem pinada, pg_dump --host=127.0.0.1 --username=bible_ai_owner --dbname=bible_ai --format=custom --no-owner --no-privileges; PGPASSWORD só no ambiente do subprocesso. Gravar stdout binário diretamente.
@@ -30,7 +30,7 @@ Para entender o recorte de IA existente e as escolhas necessárias para estudos 
 5. Com token técnico próprio, verificar por HTTP cânone, estudos/versões, nota revista, favoritos, relação/duas citações, histórico e conversa/análise persistida idênticos aos corpos congelados. Guardar cada corpo antes do assert. Sem nova geração/embedding. Conferir novamente hashes após HTTP para provar leitura sem mutação.
 6. Guardar artefactos, listar e eliminar somente recursos técnicos criados na origem por APIs públicas do respetivo owner; comparar integralmente15tabelas main+3AI com baseline anterior. Conferir conexões/modelos/leases próprios encerrados. Antes de parar/remover cópia verificar novamente o ID e labels; não usar prune/down-v/remoção por wildcard. Confirmar ausência do ID. Conservar backups/brutos/código do auditor e revisão semântica separada. Um wrapper FAIL/BLOCKED anterior permanece tal, mesmo que prova posterior independente passe.
 
-A prova completa está em LOCALAPPDATA/BibleAI/quality-artifacts/release-s08-21dadbbe-1d11-499a-9a52-1ca0007c54f2-restore-ab679f7b-6724-4e50-bdf3-80f29d874494; código administrativo e SHA no subdiretório audit-code. Esses diagnósticos são locais/ignorados, não comandos npm distribuídos. As instruções acima descrevem ferramentas reais executadas; uma máquina nova precisa provisionar/admitir recursos, não receber fixtures de teste como corpus operacional.
+A prova completa está em <PRIVATE_RUNTIME_DIR>/quality-artifacts/release-s08-21dadbbe-1d11-499a-9a52-1ca0007c54f2-restore-ab679f7b-6724-4e50-bdf3-80f29d874494; código administrativo e SHA no subdiretório audit-code. Esses diagnósticos são locais/ignorados, não comandos npm distribuídos. As instruções acima descrevem ferramentas reais executadas; uma máquina nova precisa provisionar/admitir recursos, não receber fixtures de teste como corpus operacional.
 
 ## Retenção, fontes e incidentes
 

@@ -4,7 +4,7 @@ CI41078164874, revisão executável `db7f08d4825fef20e28e0462dcca55902b53cc7e`, 
 
 4452Killed62Timeout466Survived1894CompileError, zeroRuntimeError/NoCoverage. Bruto global4514/4980=90,6425702811%; IA2132/2370=89,9578059072%. Ambos estritamente>85%. CompileError excluído do denominador e Timeout detetado conforme política vigente. Comparar pontuações não substitui a revisão dos casos abaixo.
 
-Artefacto agregado12990349681:1317543bytes/SHA `9f66201a6eb8d9382b00f511f8875ac6b551ca92d00111cce5c4cf9f0d0ee776`; mutation.json SHA `6b248269b77c5aaa77b64ecb515cc9f307a15920c3e111283836da6192af778c`. Artefacto coverage12988482670:398531bytes/SHA `871ce7b5a250c025c182dd0e54f0d013ada44b5138c04514dc66868828445531`,100%linhas/97,82%branches. Downloads reais/bytes/digests/revisão do workflow conferidos; recebidos em LOCALAPPDATA/BibleAI/quality-artifacts/41078164874.
+Artefacto agregado12990349681:1317543bytes/SHA `9f66201a6eb8d9382b00f511f8875ac6b551ca92d00111cce5c4cf9f0d0ee776`; mutation.json SHA `6b248269b77c5aaa77b64ecb515cc9f307a15920c3e111283836da6192af778c`. Artefacto coverage12988482670:398531bytes/SHA `871ce7b5a250c025c182dd0e54f0d013ada44b5138c04514dc66868828445531`,100%linhas/97,82%branches. Downloads reais/bytes/digests/revisão do workflow conferidos; recebidos em <PRIVATE_RUNTIME_DIR>/quality-artifacts/41078164874.
 
 O primeiro auditor diagnóstico serializou objetos location inteiros e falhou por ordem de propriedades end/start, embora os valores coincidissem. Corrigido para comparar campos explícitos start.line/start.column/end.line/end.column, como o merge oficial. Nova auditoria PASS; não houve alteração do relatório, inventário ou código de produto. Não é RED de comportamento de autenticação.
 
